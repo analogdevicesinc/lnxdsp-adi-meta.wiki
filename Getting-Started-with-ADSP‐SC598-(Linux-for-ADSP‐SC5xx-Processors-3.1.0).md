@@ -330,9 +330,9 @@ OK
 At this point the U-Boot binary is stored in flash. You can now disconnect the ICE-1000 or ICE-2000 from the development board and make sure to switch the BMODE to position 1. You will only need to reconnect this if your board fails to boot and you need to re-follow these instructions.
 
 
-## Booting Linux
+# Booting Linux
 
-### Booting the minimal image from QSPI
+## Booting the minimal image from QSPI
 The U-Boot console is used to copy U-Boot (SPL and Proper), the minimal root filesystem image and the fitImage (which contains the kernel image and dtb file) into RAM and then write them to Flash. Copy the required files from ``<BUILD DIR>/tmp/deploy/images`` to your ``/tftpboot`` directory.
 
 ```Shell
@@ -496,9 +496,9 @@ root@adsp-sc598-som-ezkit:~#
 ```
 The username is **root** and the password is **adi**.
 
-### Booting Linux Using SD Card
+## Booting Linux Using SD Card
 
-#### Setting up U-boot to boot from SD Card
+### Setting up U-boot to boot from SD Card
 
 Setup Yocto for changes in U-boot
 
@@ -551,7 +551,7 @@ Rebuild U-boot in Yocto
 $ devtool build u-boot-adi
 ```
 
-#### Formatting the SD Card
+### Formatting the SD Card
 In order to use an SD Card with Linux we need to prepare it by formatting it in the correct format. 
 This section of instructions requires you to correctly identify the SD Card and format the card. If you select the wrong drive you may cause irreversible damage to you Host PC. 
 To format the SD Card, follow the commands below. The example code in this section assumes that the SD Card device is reported to be /dev/sdb. Ensure that you change these commands to use your device.
@@ -575,7 +575,7 @@ Format the SD card to EXT filesystem
 $ sudo mkfs.ext4 /dev/sdb1
 ```
 
-#### Writing the kernel and file system to the SD Card
+### Writing the kernel and file system to the SD Card
 
 Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
 
@@ -592,7 +592,7 @@ $ sudo umount ~/mnt
 
 The file system and kernel image are now installed on to the SD Card. The SD Card can now be safely removed from the Host PC.
 
-#### Booting Linux from the SD card
+### Booting Linux from the SD card
 
 Set U-boot environment variables
 
@@ -611,7 +611,7 @@ $ run mmcboot
 
 The linux kernel will then boot up using the file system stored in SD card.
 
-#### Booting rootfs from SD card
+### Booting rootfs from SD card
 
 Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
 
@@ -659,9 +659,9 @@ $ devtool build linux-adi
 
 Copy the new generated fitImage to boot folder on SD card. 
 
-### Booting Linux from USB Mass Storage
+## Booting Linux from USB Mass Storage
 
-#### Formatting USB stick
+### Formatting USB stick
 First step is to format USB stick to U-Boot supported formats. 
 
 To format the USB stick, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device. 
@@ -683,7 +683,7 @@ Format the USB stick to EXT4 filesystem
 ```Shell
 $ sudo mkfs.ext4 /dev/sdb1
 ```
-#### Writing kernel and rootfs image to USB Mass Storage
+### Writing kernel and rootfs image to USB Mass Storage
 
 ```Shell
 $ mkdir ~/mnt
@@ -695,7 +695,7 @@ $ sudo umount ~/mnt
 ```
 
 
-#### Booting Linux from the USB Mass Storage device
+### Booting Linux from the USB Mass Storage device
 
 To boot from ADSP-SC598-EZKIT run in u-boot
 
@@ -705,7 +705,7 @@ To boot from ADSP-SC598-EZKIT run in u-boot
 => run usbboot
 ```
 
-#### Booting rootfs from USB Mass Storage
+### Booting rootfs from USB Mass Storage
 
 Follow the step how to setup USB stick in chapter above [[resources:tools-software:linuxdsp:docs:quickstartguide:quickstart_sc598_3_0_0##booting_linux_from_the_usb_mass_storage|Yocto Linux 3.1.0 Quickstart Guide for ADSP-SC598]]. Set environment variables in U-boot
 
@@ -722,7 +722,7 @@ And type to boot
 
 Now the rootfs is set to your USB stick and amount of space equals of size of partition on USB stick. 
 
-### Booting Linux Using TFTP
+## Booting Linux Using TFTP
 
 In order to boot Linux, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
 
@@ -730,7 +730,7 @@ In order to boot Linux, the TFTP server should be setup as indicated in the [Set
 $ cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tftpboot/
 ```
 
-#### NFS Boot
+### NFS Boot
 
 For NFS boot we use the Network File System which is stored in local Ubuntu Host. This is suggested when you do application development. To setup the NFS server:
 
