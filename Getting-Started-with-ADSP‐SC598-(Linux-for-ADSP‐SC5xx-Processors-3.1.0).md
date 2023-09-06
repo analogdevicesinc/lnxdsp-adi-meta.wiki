@@ -77,7 +77,7 @@ The ``adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc598-som-
 
 ## Installing the SDK
 Invoke the self-extracting archive.
-It will default to installing to ''/opt/adi-distro-glibc/3.1.0'' but gives you the option to select your own install folder during the installation.
+It will default to installing to ``/opt/adi-distro-glibc/3.1.0`` but gives you the option to select your own install folder during the installation.
 For the minimal image on SC598
 ```Shell
 $ ./adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc598-som-ezkit-toolchain-3.1.0.sh
