@@ -347,19 +347,17 @@ If your network **supports** DHCP, run:
 ```Shell
 => run update_spi
 ```
-<details open>
+<details closed>
   <summary>If your network does NOT support DHCP</summary>
-in the U-Boot console configure the board IP address and remove the ``"run init_ethernet;"`` from the ``"start_update_spi"`` command.
+in the U-Boot console configure the board IP address and remove "run init_ethernet;" from the "start_update_spi" command.
 
 ```Shell
 => setenv ipaddr <IPADDR>
 => edit start_update_spi
 => edit: <remove "run init_ethernet;" from here> sf probe ${sfdev}; sf erase 0 ${sfsize}; run update_spi_uboot; run update_spi_fit; run update_spi_rfs; sleep 3; saveenv
-
-If your network **does NOT support** DHCP, 
-=> run update_spi 
 ```
-After removing ``"run init_ethernet;"`` from update_spi, issue the ``"run update_spi"`` command as above.
+
+After editing ``start_update_spi``, proceed to running as ``update_spi``, as above.
 </details>
 
 You should see output similar to the following.
@@ -495,6 +493,95 @@ Password: adi
 root@adsp-sc598-som-ezkit:~# 
 ```
 The username is **root** and the password is **adi**.
+
+
+## Network Booting
+
+In order to boot Linux via the network, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
+
+```Shell
+$ cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tftpboot/
+```
+
+### NFS Boot
+
+For NFS boot we use the Network File System which is stored in local Ubuntu Host. This is suggested when you do application development. To setup the NFS server:
+
+```Shell
+$ sudo apt-get install nfs-kernel-server
+$ sudo vi /etc/exports
+
+#Add following commands
+/romfs *(rw,sync,no_root_squash,no_subtree_check)
+
+$ sudo mkdir /romfs/
+$ sudo chmod 777 /romfs/
+$ sudo service nfs-kernel-server start
+```
+We can verify that the NFS service is running by executing
+
+```Shell
+$ sudo service nfs-kernel-server status
+```
+The output will indicate that the server is active, i.e.
+
+```Shell
+● nfs-server.service - NFS server and services
+     Loaded: loaded (/lib/systemd/system/nfs-server.service; enabled; vendor preset: enabled)
+    Drop-In: /run/systemd/generator/nfs-server.service.d
+             └─order-with-mounts.conf
+     Active: active (exited) since Tue 2022-09-06 14:38:31 BST; 3 months 14 days ago
+   Main PID: 953 (code=exited, status=0/SUCCESS)
+      Tasks: 0 (limit: 18797)
+     Memory: 0B
+     CGroup: /system.slice/nfs-server.service
+
+Sep 06 14:38:29 $YOUR_HOSTNAME systemd[1]: Starting NFS server and services...
+Sep 06 14:38:31 $YOUR_HOSTNAME systemd[1]: Finished NFS server and services.
+```
+
+If it's reported as inactive, wait a few moments and check the status again.
+
+The root filesystem should then be copied to /romfs.
+```Shell
+$ sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-full-adsp-sc598-som-ezkit.tar.xz -C /romfs
+```
+
+Next, on the target, from u-boot, run the following command:
+```Shell
+=> run nfsboot
+......
+......
+         Starting Update UTMP about System Runlevel Changes...
+[  OK  ] Started Update UTMP about System Runlevel Changes.
+
+
+     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@            @@@@@@@@@@@@@@@@@@@
+     @@@@@@@@               @@@@@@@@@@@@@@@@
+     @@@@@@@@                   @@@@@@@@@@@@
+     @@@@@@@@                     @@@@@@@@@@
+     @@@@@@@@                        @@@@@@@
+     @@@@@@@@                     @@@@@@@@@@
+     @@@@@@@@                   @@@@@@@@@@@@
+     @@@@@@@@               @@@@@@@@@@@@@@@@
+     @@@@@@@@            @@@@@@@@@@@@@@@@@@@
+     @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+        Analog Devices Yocto Distribution
+                 www.analog.com
+              www.yoctoproject.org
+
+adsp-sc598-som-ezkit login: root
+Password: adi
+root@adsp-sc598-som-ezkit:~# 
+```
 
 ## Booting Linux Using SD Card
 
@@ -721,91 +808,3 @@ And type to boot
 ```
 
 Now the rootfs is set to your USB stick and amount of space equals of size of partition on USB stick. 
-
-## Booting Linux Using TFTP
-
-In order to boot Linux, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
-
-```Shell
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tftpboot/
-```
-
-### NFS Boot
-
-For NFS boot we use the Network File System which is stored in local Ubuntu Host. This is suggested when you do application development. To setup the NFS server:
-
-```Shell
-$ sudo apt-get install nfs-kernel-server
-$ sudo vi /etc/exports
-
-#Add following commands
-/romfs *(rw,sync,no_root_squash,no_subtree_check)
-
-$ sudo mkdir /romfs/
-$ sudo chmod 777 /romfs/
-$ sudo service nfs-kernel-server start
-```
-We can verify that the NFS service is running by executing
-
-```Shell
-$ sudo service nfs-kernel-server status
-```
-The output will indicate that the server is active, i.e.
-
-```Shell
-● nfs-server.service - NFS server and services
-     Loaded: loaded (/lib/systemd/system/nfs-server.service; enabled; vendor preset: enabled)
-    Drop-In: /run/systemd/generator/nfs-server.service.d
-             └─order-with-mounts.conf
-     Active: active (exited) since Tue 2022-09-06 14:38:31 BST; 3 months 14 days ago
-   Main PID: 953 (code=exited, status=0/SUCCESS)
-      Tasks: 0 (limit: 18797)
-     Memory: 0B
-     CGroup: /system.slice/nfs-server.service
-
-Sep 06 14:38:29 $YOUR_HOSTNAME systemd[1]: Starting NFS server and services...
-Sep 06 14:38:31 $YOUR_HOSTNAME systemd[1]: Finished NFS server and services.
-```
-
-If it's reported as inactive, wait a few moments and check the status again.
-
-The root filesystem should then be copied to /romfs.
-```Shell
-$ sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-full-adsp-sc598-som-ezkit.tar.xz -C /romfs
-```
-
-Next, on the target, from u-boot, run the following command:
-```Shell
-=> run nfsboot
-......
-......
-         Starting Update UTMP about System Runlevel Changes...
-[  OK  ] Started Update UTMP about System Runlevel Changes.
-
-
-     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@            @@@@@@@@@@@@@@@@@@@
-     @@@@@@@@               @@@@@@@@@@@@@@@@
-     @@@@@@@@                   @@@@@@@@@@@@
-     @@@@@@@@                     @@@@@@@@@@
-     @@@@@@@@                        @@@@@@@
-     @@@@@@@@                     @@@@@@@@@@
-     @@@@@@@@                   @@@@@@@@@@@@
-     @@@@@@@@               @@@@@@@@@@@@@@@@
-     @@@@@@@@            @@@@@@@@@@@@@@@@@@@
-     @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-
-        Analog Devices Yocto Distribution
-                 www.analog.com
-              www.yoctoproject.org
-
-adsp-sc598-som-ezkit login: root
-Password: adi
-root@adsp-sc598-som-ezkit:~# 
-```
