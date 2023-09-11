@@ -17,7 +17,7 @@ The following boards are supported on this release.
 | [ADSP-SC589-MINI](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/sharc-audio-module.html) | 1.5 or later |    Getting Started with ADSP-SC589 MINI |
 | [ADSP-SC589 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC589.html) | 1.5 or later |    Getting Started with ADSP-SC589 EZ-KIT |
 | [ADSP-SC584 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC584.html) | 1.5 or later |    [Getting Started with ADSP-SC584 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC584-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
-| [ADSP-SC573 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC573.html) | 1.5 or later |    Getting Started with ADSP-SC573 EZ-KIT |
+| [ADSP-SC573 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC573.html) | 1.5 or later |    [Getting Started with ADSP-SC573 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC573-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
 
 
 Building of the Linux software requires a host PC running a recent flavour Linux.
