@@ -798,7 +798,7 @@ To boot from ADSP-SC594-EZKIT run in u-boot
 
 ### Booting rootfs from USB Mass Storage
 
-Follow the step how to setup USB stick in chapter above [[resources:tools-software:linuxdsp:docs:quickstartguide:quickstart_sc594_3_0_0##booting_linux_from_the_usb_mass_storage|Yocto Linux 3.1.0 Quickstart Guide for ADSP-SC594]]. Set environment variables in U-boot
+Follow the step how to setup USB stick in chapter above. Set environment variables in U-boot
 
 ```Shell
 => setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
