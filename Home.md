@@ -15,6 +15,6 @@ This new version of Linux is Yocto based and replaced the Linux Add-In for Cross
 ## Documentation, Help and Frequently Asked Questions
 Help for this product can be sought and found on the [Linux for ADSP Processors](https://ez.analog.com/dsp/software-and-development-tools/linux-for-adsp-sc5xx-processors/f/q-a) Engineer Zone forum.
 
-Examples for the Linux for ADSP-SC5xx Processors product can be found on the [Examples page](https://wiki.analog.com/resources/tools-software/linuxdsp/examples).
+Examples for the Linux for ADSP-SC5xx Processors product can be found on the [Examples page](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Examples).
 
 For a summary of the most common questions and answers related to Linux for ADSP-SC5xx see https://wiki.analog.com/resources/tools-software/linuxdsp/docs/qa/start
