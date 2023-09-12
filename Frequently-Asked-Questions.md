@@ -1,2 +1,2 @@
 * How do I add packages to my own Linux filesystem?
-* How do I debug a SHARC application whilst running Linux on the ARM core?
+* [How do I debug a SHARC application whilst running Linux on the ARM core?](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/How-to-Debug-SHARC-Applications-While-Running-Linux-on-the-ARM-Core-of-the-ADSP%E2%80%90SC5xx-Processor)
