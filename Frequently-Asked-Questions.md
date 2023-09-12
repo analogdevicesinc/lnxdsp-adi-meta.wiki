@@ -1,10 +1,15 @@
 <details closed>
   <summary>How do I add packages to my own Linux filesystem?</summary>
 
+----------------------
+
 </details>
 
 <details closed>
   <summary>How do I debug a SHARC application whilst running Linux on the ARM core?</summary>
+
+----------------------
+
 When attempting to debug SHARC applications using CrossCore Embedded Studio, it is important to ensure that the debug session does not interfere with execution of Linux running on the ARM core of the processor.
 
 Since the ARM is the booting core for the SC5xx processors, Linux will be running when you connect to the Cross Core Embedded Studio debugger.
