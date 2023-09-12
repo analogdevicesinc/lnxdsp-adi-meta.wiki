@@ -35,4 +35,7 @@ When creating a debug session for SC5xx processors by default CrossCore Embedded
 When creating the debug session you will need to uncheck the **“Use semihosting”** checkbox from the debug session settings.
 
 This will ensure that the emulator does not halt the board for each execution of the SVC instruction.
+
+----------------------
+
 </details>
