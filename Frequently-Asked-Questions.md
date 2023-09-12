@@ -17,7 +17,7 @@ The below picture demonstrates how to find the package ``gstreamer`` in this web
 **Method 1**: After finding the specific recipe name, users need to add it to the image by adding this line to ``conf/local.conf``, which is highly recommended:
 
 ```Shell
-IMAGE_INSTALL_append = "ethtool"
+IMAGE_INSTALL:append = "ethtool"
 ```
 
 **Method 2**: Users can also add the package into their own custom-recipe.bb file directly. For example, applying the below patch would add the ``ethtool`` package into the ``adsp-custom-ramdisk``'s filesystem.
