@@ -25,12 +25,5 @@ Analog Devices uses [64-bit Ubuntu 20.04 LTS](https://wiki.ubuntu.com/BionicBeav
 If you are new to Linux development we strongly recommend using a host PC with this installation of Linux.
 If you are confident in resolving variant specific problems feel free to use your [favourite distro](https://www.techradar.com/uk/best/best-linux-distros).
 
-## Documentation, Help and Frequently Asked Questions
-Help for this product can be found on the [Linux for ADSP Processors](https://ez.analog.com/dsp/software-and-development-tools/linux-for-adsp-sc5xx-processors/f/q-a) Engineer Zone forum.
-
-For a summary of the most common questions and answers related to Linux for ADSP-SC5xx see https://wiki.analog.com/resources/tools-software/linuxdsp/docs/qa/start
-
-For all documentation see https://wiki.analog.com/resources/tools-software/linuxdsp/docs
-
 ## Release Notes
 Release Notes for the 3.1.0 release will be available in due course, as it's currently under development.
