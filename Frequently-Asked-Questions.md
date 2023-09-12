@@ -20,7 +20,7 @@ The below picture demonstrates how to find the package ``gstreamer`` in this web
 IMAGE_INSTALL_append = "ethtool"
 ```
 
-**Method 2**: Users can also add the package into their own custom-recipe.bb file directly. For example, applying the below patch would add the ``ethtool`` package into the ``ramdisk`` filesystem.
+**Method 2**: Users can also add the package into their own custom-recipe.bb file directly. For example, applying the below patch would add the ``ethtool`` package into the ``adsp-custom-ramdisk``'s filesystem.
 
 ```diff
 diff --git a/meta-custom/recipes-custom/images/adsp-custom-ramdisk.bb b/meta-custom/recipes-custom/images/adsp-custom-ramdisk.bb
