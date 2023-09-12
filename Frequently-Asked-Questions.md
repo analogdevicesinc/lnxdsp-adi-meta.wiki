@@ -2,7 +2,47 @@
   <summary>How do I add packages to my own Linux filesystem?</summary>
 
 ----------------------
+Let's try, for example, to add the package ``ethtool`` to your own target adsp-custom-ramdisk image.
 
+### Find the Yocto Project recipe
+
+Users could add their own packages instead of the ``ethtool``, the first step is to find out the Yocto Project recipe that includes ``ethtool``. The way to find recipes is to go to the [Openembedded Layer Index](https://layers.openembedded.org/layerindex/branch/master/recipes/) web site.
+
+The below picture demonstrates how to find the package ``gstreamer`` in this website.
+
+<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/7bfec7fc-df8f-4bad-819c-a7484dbb2075" width="600">
+
+### Add the Package to the filesystem
+
+**Method 1**: After finding the specific recipe name, users need to add it to the image by adding this line to ``conf/local.conf``, which is highly recommended:
+
+```Shell
+IMAGE_INSTALL_append = "ethtool"
+```
+
+**Method 2**: Users can also add the package into their own custom-recipe.bb file directly. For example, applying the below patch would add the ``ethtool`` package into the ``ramdisk`` filesystem.
+
+```diff
+diff --git a/meta-custom/recipes-custom/images/adsp-custom-ramdisk.bb b/meta-custom/recipes-custom/images/adsp-custom-ramdisk.bb
+index a98b1f9..e070e6f 100644
+--- a/meta-custom/recipes-custom/images/adsp-custom-ramdisk.bb
++++ b/meta-custom/recipes-custom/images/adsp-custom-ramdisk.bb
+@@ -6,6 +6,8 @@ IMAGE_INSTALL = " \
+     packagegroup-core-boot \
+     linux-firmware-fastboot \
+     fastboot-listener \
++    ethtool \
+"
+DISTRO_FEATURES = " ram"
+```
+
+### Build the Target Images
+
+Run the below command to bitbake the ramdisk filesystem. The package ``ethtool`` will be deployed into the Linux filesystem directly.
+
+```Shell
+bitbake adsp-custom-ramdisk
+```
 
 ----------------------
 
