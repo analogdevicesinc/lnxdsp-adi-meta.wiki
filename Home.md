@@ -17,4 +17,4 @@ Help for this product can be sought and found on the [Linux for ADSP Processors]
 
 Examples for the Linux for ADSP-SC5xx Processors product can be found on the [Examples page](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Examples).
 
-For a summary of the most common questions and answers related to Linux for ADSP-SC5xx see https://wiki.analog.com/resources/tools-software/linuxdsp/docs/qa/start
+For a summary of the most common questions and answers related to Linux for ADSP-SC5xx see the [Frequently Asked Questions](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Frequently-Asked-Questions) page.
