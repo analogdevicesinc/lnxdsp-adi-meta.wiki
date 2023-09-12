@@ -82,3 +82,114 @@ This will ensure that the emulator does not halt the board for each execution of
 ----------------------
 
 </details>
+
+
+
+<details closed>
+  <summary>How do I develop Linux for ADSP-SC5xx with my own repositories?</summary>
+
+----------------------
+
+### Host PC setup
+
+Covered in [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC).
+
+### Source Code Preparation
+#### Download Source code
+
+```Shell
+$ mkdir ~/linux-dsp-own-repos
+$ cd ~/linux-dsp-own-repos
+$ mkdir bin
+$ curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/repo
+$ chmod a+x ./bin/repo
+$ ./bin/repo init \
+ -u https://github.com/analogdevicesinc/lnxdsp-repo-manifest.git \
+ -b release/yocto-3.0.0 \
+ -m release-yocto-3.0.0.xml
+```
+
+#### Change ``lnxdsp-adi-meta`` and ``lnxdsp-scripts`` to point to your own repo
+
+```Shell
+$ cd ~/linux-dsp-own-repos/.repo/manifests/
+```
+
+Apply the below modifications into the ``lnxdsp-repo-manifest``
+
+```diff
+diff --git a/default.xml b/default.xml
+index 244bf04..45abdf8 100644
+--- a/default.xml
++++ b/default.xml
+@@ -5,12 +5,12 @@
+ 
+   <remote fetch="https://git.yoctoproject.org/git" name="yocto"/>
+   <remote fetch="https://github.com/openembedded" name="oe"/>
+-  <remote fetch="https://github.com/analogdevicesinc" name="adigithub"/>
++  <remote fetch="$YOUR_REPO_PATH" name="dte"/>
+ 
+   <project remote="yocto" revision="50f33d3bfebcbfb1538d932fb487cfd789872026" name="poky" path="sources/poky"/> <!-- thud revision -->
+   <project remote="oe" revision="4cd3a39f22a2712bfa8fc657d09fe2c7765a4005" name="meta-openembedded" path="sources/meta-openembedded"/> <!-- thud revision -->
+-  <project remote="adigithub" revision="release/yocto-3.0.0" name="lnxdsp-adi-meta" path="sources/meta-adi"/>
+-  <project remote="adigithub" revision="release/yocto-3.0.0" name="lnxdsp-scripts" path="sources">
++  <project remote="dte" revision="release/yocto-3.0.0" name="lnxdsp-adi-meta" path="sources/meta-adi"/>
++  <project remote="dte" revision="release/yocto-3.0.0" name="lnxdsp-scripts" path="sources">
+ 	  <linkfile dest="setup-environment" src="setup-environment"/>
+   </project>>
+```
+
+and sync the repo:
+
+```Shell
+$ ./bin/repo sync
+```
+
+#### Change u-boot and linux-kernel URI to point to your own repo
+
+```Shell
+$ cd ~/linux-dsp-own-repos/sources/
+```
+
+Apply the below modifications into your own build script, take ``adsp-sc589-ezkit`` as an example, the same patch should be applied into adsp-sc589-mini, adsp-sc584-ezkit, adsp-sc573-ezkit etc.
+
+```diff
+diff --git a/base/adsp-sc589-ezkit/local.conf b/base/adsp-sc589-ezkit/local.conf
+index 260a16b..b3c69f1 100644
+--- a/base/adsp-sc589-ezkit/local.conf
++++ b/base/adsp-sc589-ezkit/local.conf
+@@ -21,6 +21,11 @@
+ # This sets the default machine to be adsp-sc589-ezkit if no other machine is selected:
+ MACHINE ?= "adsp-sc589-ezkit"
+ 
++UBOOT_GIT_URI ?= "git://$YOUR_REPO_PATH/u-boot.git"
++UBOOT_BRANCH ?= "release/yocto-3.0.0"
++KERNEL_GIT_URI ?= "git://$YOUR_REPO_PATH/lnxdsp-linux.git"
++KERNEL_BRANCH ?= "release/yocto-3.0.0"
++
+ #
+ # Where to place downloads
+ #
+```
+
+Then you can start your development based on your own repos:
+
+```Shell
+$ cd ~/linux-dsp-own-repos/
+$ source setup-environment -m adsp-sc589-ezkit
+Your build environment has been configured with:
+
+MACHINE=adsp-sc589-ezkit
+
+You can now run 'bitbake <target>'
+Some of common targets are:
+u-boot-adi
+linux-adi
+adsp-sc5xx-full
+adsp-sc5xx-minimal
+
+$ bitbake ...
+```
+----------------------
+
+</details>
