@@ -5,9 +5,12 @@
   * [3.0.0 Landing Page (wiki.analog.com)][3.0.0 landing page]
   * [3.1.0 Landing Page][3.1.0 landing page]
 * [Examples][examples]
+* [FAQ][faq]
 
 [home]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki
 [examples]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Examples
+[faq]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Frequently-Asked-Questions
+
 [releases]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki#releases
 [2.1.0 landing page]: https://wiki.analog.com/resources/tools-software/linuxdsp/releaselandingpages/2.1.0
 [3.0.0 landing page]: https://wiki.analog.com/resources/tools-software/linuxdsp/releaselandingpages/3.0.0
