@@ -158,20 +158,21 @@ When successful you should see a message similar to the console output below
 ``Terminal2: OpenOCD``
 
 ```Shell
-Open On-Chip Debugger (PKGVERSION)  OpenOCD 0.10.0-g40378454d (2023-04-05-10:35)
+Open On-Chip Debugger (PKGVERSION)  OpenOCD 0.10.0-gf73da81ab (2023-09-12-15:44)
 Licensed under GNU GPL v2
 Report bugs to <processor.tools.support@analog.com>
 Info : only one transport option; autoselect 'jtag'
 adapter speed: 5000 kHz
 
-Info : halt and restart using CTI
+Info : halt and restart using CTI enabled
 Info : Listening on port 6666 for tcl connections
 Info : Listening on port 4444 for telnet connections
 Info : ICE-1000 firmware version is 1.0.2
 Info : clock speed 5000 kHz
-Info : JTAG tap: adspsc59x.adjc tap/device found: 0x028240cb (mfg: 0x065 (Analog Devices), part: 0x2824, ver: 0x0)
+Info : JTAG tap: adspsc59x.adjc tap/device found: 0x0282e0cb (mfg: 0x065 (Analog Devices), part: 0x282e, ver: 0x0)
 Info : JTAG tap: adspsc59x.cpu enabled
-Info : DAP adspsc59x.cpu DPIDR indicates ADIv5 protocol is being used
+Info : DAP adspsc59x.cpu DPIDR indicates ADIv6 protocol is being used
+Info : adspsc59x.cpu: hardware has 6 breakpoints, 4 watchpoints
 Info : starting gdb server for adspsc59x.cpu on 3333
 Info : Listening on port 3333 for gdb connections
 ```
@@ -206,7 +207,7 @@ You will see a message on Terminal 1 running minicom, informing you that you can
 ``Terminal1: minicom``
 
 ```Shell
-U-Boot SPL 2020.10 (Mar 16 2023 - 13:07:24 +0000)
+U-Boot SPL 2023.04 (Aug 31 2023 - 12:08:50 +0000)
 ADI Boot Mode: 0x0 (JTAG/BOOTROM)
 SPL execution has completed.  Please load U-Boot Proper via JTAG
 ```
@@ -217,20 +218,20 @@ Now, load U-Boot Proper into RAM.
 
 ```Shell
 (gdb) load u-boot-proper-sc598-som-ezkit.elf
-Loading section .text, size 0x150 lma 0x96000000
-Loading section .efi_runtime, size 0x1068 lma 0x96000150
-Loading section .text_rest, size 0x60ec0 lma 0x96001800
-Loading section .rodata, size 0x13b5d lma 0x960626c0
-Loading section .hash, size 0x18 lma 0x96076220
-Loading section .dtb.init.rodata, size 0x2260 lma 0x96076240
-Loading section .data, size 0x41b0 lma 0x960784a0
-Loading section .got, size 0x8 lma 0x9607c650
-Loading section .got.plt, size 0x18 lma 0x9607c658
-Loading section .u_boot_list, size 0x3318 lma 0x9607c670
-Loading section .efi_runtime_rel, size 0x1b0 lma 0x9607f988
-Loading section .rela.dyn, size 0xbfd0 lma 0x9607fb38
-Start address 0x96000000, load size 570549
-Transfer rate: 28 KB/sec, 12967 bytes/write.
+Loading section .text, size 0x188 lma 0x96000000
+Loading section .efi_runtime, size 0xb80 lma 0x96000188
+Loading section .text_rest, size 0x6c348 lma 0x96001000
+Loading section .rodata, size 0x15e55 lma 0x9606d348
+Loading section .hash, size 0x18 lma 0x960831a0
+Loading section .dtb.init.rodata, size 0x2290 lma 0x960831c0
+Loading section .data, size 0x4678 lma 0x96085450
+Loading section .got, size 0x8 lma 0x96089ac8
+Loading section .got.plt, size 0x18 lma 0x96089ad0
+Loading section __u_boot_list, size 0x3b40 lma 0x96089ae8
+Loading section .efi_runtime_rel, size 0x1b0 lma 0x9608d628
+Loading section .rela.dyn, size 0xd8f0 lma 0x9608d7d8
+Start address 0x0000000096000000, load size 634309
+Transfer rate: 28 KB/sec, 13214 bytes/write.
 (gdb) c
 Continuing.
 ```
@@ -240,14 +241,14 @@ At this point U-Boot will now be running in RAM on your target board. You should
 ``Terminal1: minicom``
 
 ```Shell
-U-Boot 2020.10 (Mar 16 2023 - 13:07:24 +0000)
+U-Boot 2023.04 (Aug 31 2023 - 12:08:50 +0000)
 
 CPU:   ADSP ADSP-SC598-0.0 (spi slave boot)
 Model: ADI sc598-som-ezkit
 DRAM:  224 MiB
-WDT:   Started with servicing (30s timeout)
+Core:  142 devices, 22 uclasses, devicetree: embed
 MMC:   mmc@310C7000: 0
-Loading Environment from SPIFlash... SF: Detected is25lp512 with page size 256 Bytes, erase size 64 KiB, total 64 MiB
+Loading Environment from SPIFlash... SF: Detected is25lp512 with page size 256 Bytes, erase size 4 KiB, total 64 MiB
 OK
 In:    serial@0x31003000
 Out:   serial@0x31003000
