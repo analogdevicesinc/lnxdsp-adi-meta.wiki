@@ -511,7 +511,7 @@ $ cp tmp/deploy/images/adsp-sc594-som-ezkit/fitImage /tftpboot/
 
 In order to boot Linux via NFS, the NFS server should be setup as indicated in [Setting Up Your Host PC: Configure NFS Server](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-nfs-server).
 
-The root filesystem should then be copied to /romfs.
+The root filesystem should then be copied to ``/romfs``.
 
 ```Shell
 $ sudo tar -xf tmp/deploy/images/adsp-sc594-som-ezkit/adsp-sc5xx-full-adsp-sc594-som-ezkit.tar.xz -C /romfs
