@@ -468,44 +468,10 @@ $ cp tmp/deploy/images/adsp-sc589-mini/fitImage /tftpboot/
 
 ### NFS Boot
 
-For NFS boot we use the Network File System which is stored in local Ubuntu Host. This is suggested when you do application development. To setup the NFS server:
+In order to boot Linux via NFS, the NFS server should be setup as indicated in [Setting Up Your Host PC: Configure NFS Server](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-nfs-server).
 
-```Shell
-$ sudo apt-get install nfs-kernel-server
-$ sudo vi /etc/exports
+The root filesystem should then be copied to ``/romfs``.
 
-#Add following commands
-/romfs *(rw,sync,no_root_squash,no_subtree_check)
-
-$ sudo mkdir /romfs/
-$ sudo chmod 777 /romfs/
-$ sudo service nfs-kernel-server start
-```
-We can verify that the NFS service is running by executing
-
-```Shell
-$ sudo service nfs-kernel-server status
-```
-The output will indicate that the server is active, i.e.
-
-```Shell
-● nfs-server.service - NFS server and services
-     Loaded: loaded (/lib/systemd/system/nfs-server.service; enabled; vendor preset: enabled)
-    Drop-In: /run/systemd/generator/nfs-server.service.d
-             └─order-with-mounts.conf
-     Active: active (exited) since Tue 2022-09-06 14:38:31 BST; 3 months 14 days ago
-   Main PID: 953 (code=exited, status=0/SUCCESS)
-      Tasks: 0 (limit: 18797)
-     Memory: 0B
-     CGroup: /system.slice/nfs-server.service
-
-Sep 06 14:38:29 $YOUR_HOSTNAME systemd[1]: Starting NFS server and services...
-Sep 06 14:38:31 $YOUR_HOSTNAME systemd[1]: Finished NFS server and services.
-```
-
-If it's reported as inactive, wait a few moments and check the status again.
-
-The root filesystem should then be copied to /romfs.
 ```Shell
 $ sudo tar -xf tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-full-adsp-sc589-mini.tar.xz -C /romfs
 ```
