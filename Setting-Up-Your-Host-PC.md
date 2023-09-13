@@ -27,7 +27,7 @@ TFTP_OPTIONS="--secure"
 ```Shell
 $ sudo mkdir /tftpboot
 $ sudo chmod 777 /tftpboot
-$ sudo service tftpd-hpa restart
+$ sudo systemctl restart tftpd-hpa
 ```
 
 # Configure Minicom
