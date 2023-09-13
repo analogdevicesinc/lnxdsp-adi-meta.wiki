@@ -9,27 +9,6 @@ $ sudo apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib
 ```
 
 
-# Configure TFTP Service
-A TFTP server on the host is used to transfer images to the development board.
-Install and configure.
-
-```Shell
-$ sudo vi /etc/default/tftpd-hpa
-
-#Replace the existing file with the following
-TFTP_USERNAME="tftp"
-TFTP_DIRECTORY="/tftpboot"
-TFTP_ADDRESS="0.0.0.0:69"
-TFTP_OPTIONS="--secure"
-#End of File
-```
-
-```Shell
-$ sudo mkdir /tftpboot
-$ sudo chmod 777 /tftpboot
-$ sudo systemctl restart tftpd-hpa
-```
-
 # Configure Minicom
 In order to communicate with the U-Boot bootloader, a UART connection must be made between the host PC and the development board. It is recommended that you use minicom to do this. Minicom must be configured to connect to U-Boot correctly.
 
@@ -66,3 +45,63 @@ $ sudo minicom -s
 | :point_up:    | `/dev/ttyUSB0` might not correspond to the serial port of the board on every system. You can determine which `/dev` entry your board uses by running `ls -l /dev/ttyUSB*` twice, once when the serial port of the board is plugged in, and once when it isn't. |
 |---------------|:------------------------|
 
+
+# Configure TFTP Service
+A TFTP server on the host is used to transfer images to the development board.
+Install and configure.
+
+```Shell
+$ sudo vi /etc/default/tftpd-hpa
+
+#Replace the existing file with the following
+TFTP_USERNAME="tftp"
+TFTP_DIRECTORY="/tftpboot"
+TFTP_ADDRESS="0.0.0.0:69"
+TFTP_OPTIONS="--secure"
+#End of File
+```
+
+```Shell
+$ sudo mkdir /tftpboot
+$ sudo chmod 777 /tftpboot
+$ sudo systemctl restart tftpd-hpa
+```
+
+# Configure NFS Server
+
+For NFS boot we use the Network File System which is stored in local Ubuntu Host. This is suggested when you do application development. To setup the NFS server:
+
+```Shell
+$ sudo apt-get install nfs-kernel-server
+$ sudo vi /etc/exports
+
+#Add following commands
+/romfs *(rw,sync,no_root_squash,no_subtree_check)
+
+$ sudo mkdir /romfs/
+$ sudo chmod 777 /romfs/
+$ sudo systemctl start nfs-kernel-server
+```
+We can verify that the NFS service is running by executing
+
+```Shell
+$ sudo systemctl status nfs-kernel-server
+```
+The output will indicate that the server is active, i.e.
+
+```Shell
+● nfs-server.service - NFS server and services
+     Loaded: loaded (/lib/systemd/system/nfs-server.service; enabled; vendor preset: enabled)
+    Drop-In: /run/systemd/generator/nfs-server.service.d
+             └─order-with-mounts.conf
+     Active: active (exited) since Tue 2022-09-06 14:38:31 BST; 3 months 14 days ago
+   Main PID: 953 (code=exited, status=0/SUCCESS)
+      Tasks: 0 (limit: 18797)
+     Memory: 0B
+     CGroup: /system.slice/nfs-server.service
+
+Sep 06 14:38:29 $YOUR_HOSTNAME systemd[1]: Starting NFS server and services...
+Sep 06 14:38:31 $YOUR_HOSTNAME systemd[1]: Finished NFS server and services.
+```
+
+If it's reported as inactive, wait a few moments and check the status again.
