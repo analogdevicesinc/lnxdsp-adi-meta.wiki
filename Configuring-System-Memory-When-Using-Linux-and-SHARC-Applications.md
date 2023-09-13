@@ -91,7 +91,7 @@ This is immediately followed by the description for L3 as follows:
 ## Altering L2 allocation on ARM
 ### U-Boot
 
-All of L2 can be addressed directly from U-Boot and no specific allocation is necessary. To run U-Boot from L2 it is necessary to modify ``CONFIG_SYS_TEXT_BASE`` in ``/include/configs/<BOARD>.h``. See Allocating L3 to ARM for further instructions.
+All of L2 can be addressed directly from U-Boot and no specific allocation is necessary. To run U-Boot from L2 it is necessary to modify ``CONFIG_SYS_TEXT_BASE`` in ``/include/configs/<BOARD>.h``. See [Altering the L3 allocation on ARM](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Configuring-System-Memory-When-Using-Linux-and-SHARC-Applications#altering-the-l3-allocation-on-arm) for further instructions.
 
 ### Linux
 
