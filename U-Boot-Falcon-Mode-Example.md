@@ -7,7 +7,7 @@ This page provides instructions for using U-Boot Falcon Mode on ADSP-SC59X board
 
 ## What is Falcon Mode?
 
-It is described in the upstream repo of U-Boot: [U-Boot Falcon Mode](https://github.com/u-boot/u-boot/blob/master/doc/README.falcon). In short, it's a way to shorten the boot time by allowing the SPL (Secondary Program Loader) to boot the kernel directly, without loading the full bootloader.
+It is described in the upstream repo of U-Boot: [U-Boot Falcon Mode](https://github.com/ARM-software/u-boot/blob/master/doc/README.falconhttps://github.com/ARM-software/u-boot/blob/master/doc/README.falcon). In short, it's a way to shorten the boot time by allowing the SPL (Secondary Program Loader) to boot the kernel directly, without loading the full bootloader.
 
 ## Requirements
 
