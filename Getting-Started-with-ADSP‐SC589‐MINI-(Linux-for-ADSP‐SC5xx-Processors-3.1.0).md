@@ -339,12 +339,6 @@ $ cp tmp/deploy/images/adsp-sc589-mini/fitImage /tftpboot/
 $ cp tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-minimal-adsp-sc589-mini.jffs2 /tftpboot
 ```
 
-Next, you have to change a U-Boot environment variable in order to flash the minimal image's root filesystem:
-
-```Shell
-=> setenv jffs2file adsp-sc5xx-minimal-adsp-sc589-mini.jffs2
-```
-
 If your network **supports** DHCP, run:
 ```Shell
 => run update_spi
