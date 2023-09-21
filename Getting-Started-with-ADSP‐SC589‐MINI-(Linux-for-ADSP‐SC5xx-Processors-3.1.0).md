@@ -141,7 +141,7 @@ In a separate console launch OpenOCD and connect to the development board.
 
 ```Shell
 $ sdk_usr=/opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/
-$ $sdk_usr/bin/openocd -f $sdk_usr/share/openocd/scripts/interface/<ICE>.cfg -f $sdk_usr/share/openocd/scripts/target/adspsc59x.cfg
+$ $sdk_usr/bin/openocd -f $sdk_usr/share/openocd/scripts/interface/<ICE>.cfg -f $sdk_usr/share/openocd/scripts/target/adspsc58x.cfg
 ```
 
 Where ``<ICE>`` should be replaced with ``ice1000`` or ``ice2000`` depending on your hardware.
