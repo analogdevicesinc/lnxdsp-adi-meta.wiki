@@ -271,7 +271,6 @@ In the U-Boot console, set the IP address of the Linux PC that hosts the U-Boot 
 
 ```Shell
 => setenv serverip <SERVERIP>
-=> setenv tftpserverip <SERVERIP>
 ``` 
 
 | :memo:        | To find the IP address of your host Linux PC you can issue the ``ip addr`` command from the shell or console. |
