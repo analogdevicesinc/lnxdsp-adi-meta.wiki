@@ -321,7 +321,7 @@ device 0 offset 0x20000, size 0x99b70
 SF: 629616 bytes @ 0x20000 Written: OK
 ```
 
-In order to store the ''tftpserverip'' and the DHCP or otherwise assigned IP address of the board and have them available on next boot, you can run the following command:
+In order to store the ``tftpserverip`` and the DHCP or otherwise assigned IP address of the board and have them available on next boot, you can run the following command:
 ```Shell
 => saveenv
 Saving Environment to SPIFlash... Erasing SPI flash...Writing to SPI flash...done
