@@ -460,14 +460,13 @@ The U-Boot image, root filesystem and Linux kernel are now stored in QSPI. Adjus
 
 ```Shell
 ...
-[  OK  ] Started Login Service.
 [  OK  ] Reached target Multi-User System.
-         Starting Update UTMP about System Runlevel Changes...
-[  OK  ] Started Update UTMP about System Runlevel Changes.
+         Starting Record Runlevel Change in UTMP...
+[  OK  ] Finished Record Runlevel Change in UTMP.
 
 
      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@     
      @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
      @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
      @@@@@@@@            @@@@@@@@@@@@@@@@@@@
@@ -487,9 +486,18 @@ The U-Boot image, root filesystem and Linux kernel are now stored in QSPI. Adjus
         Analog Devices Yocto Distribution
                  www.analog.com
               www.yoctoproject.org
+     
+     ***************************************
+     ************* PLEASE NOTE *************
+     ***************************************
+     * This is an evaluation system with   *
+     * default username/password           *
+     ***************************************
+     ******* NOT FIT FOR PRODUCTION ********
+     ***************************************
 
 adsp-sc598-som-ezkit login: root
-Password: adi
+Password: 
 root@adsp-sc598-som-ezkit:~# 
 ```
 The username is **root** and the password is **adi**.
