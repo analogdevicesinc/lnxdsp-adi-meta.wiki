@@ -634,7 +634,7 @@ Number  Start  End     Size    Type     File system  Flags
 Information: You may need to update /etc/fstab.
 ```
 
-Format the SD card to EXT filesystem
+Format the SD card to ext4 file system
 
 ```Shell
 $ sudo mkfs.ext4 -F /dev/sda1
