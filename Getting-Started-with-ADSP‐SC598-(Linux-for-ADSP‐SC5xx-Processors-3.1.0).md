@@ -558,57 +558,18 @@ root@adsp-sc598-som-ezkit:~#
 
 ## Booting Linux Using SD Card
 
-### Setting up U-boot to boot from SD Card
+### Setting up U-boot and Linux kernel to boot from SD Card
 
-Setup Yocto for changes in U-boot
+Please uncomment the following line from `conf/local.conf`
 
 ```Shell
-$ devtool modify u-boot-adi
+# ADSP_SC598_SDCARD = "1"
 ```
 
-Edit ``workspace/source/u-boot-adi/arch/arm/dts/sc598-som.dtsi``
+Rebuild U-boot and Linux kernel in Yocto
 
 ```Shell
---- a/arch/arm/dts/sc598-som.dtsi
-+++ b/arch/arm/dts/sc598-som.dtsi
-@@ -60,8 +60,11 @@
- 			pinctrl-0 = <&mmc_defaults>;
- 			clocks = <&emmcclk>;
- 			clock-names = "core";
--			max-frequency = <50000000>;
--			bus-width = <8>;
-+			//max-frequency = <50000000>;
-+			max-frequency = <44000000>;
-+			no-1-8-v;
-+			//bus-width = <8>;
-+			bus-width = <4>;
- 			u-boot,dm-pre-reloc;
- 		};
- 	};
-@@ -203,7 +206,7 @@
- 		emmc {
- 			gpio-hog;
- 			gpios = <8 GPIO_ACTIVE_HIGH>;
--			output-low;
-+			output-high;
- 			line-name = "emmc-en";
- 			u-boot,dm-pre-reloc;
- 		};
-@@ -211,7 +214,7 @@
- 		emmc-som-en {
- 			gpio-hog;
- 			gpios = <9 GPIO_ACTIVE_HIGH>;
--			output-high;
-+			output-low;
- 			line-name = "emmc-som-en";
- 			u-boot,dm-pre-reloc;
- 		};
-```
-
-Rebuild U-boot in Yocto
-
-```Shell
-$ devtool build u-boot-adi
+$ bitbake u-boot-adi linux-adi -c cleanall && bitbake u-boot-adi linux-adi -f 
 ```
 
 ### Formatting the SD Card
@@ -680,55 +641,7 @@ Run Linux from SD card
 $ run mmcboot
 ```
 
-The linux kernel will then boot up using the file system stored in SD card.
-
-### Booting rootfs from SD card
-
-Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
-
-```Shell
-$ devtool modify linux-adi
-```
-
-Modify build/workspace/source/linux-adi/arch/arm64/boot/dts/adi/sc598-som.dtsi 
-
-```Shell
-@@ -297,14 +297,14 @@ uart0-flow-en {
-                emmc {
-                        gpio-hog;
-                        gpios = <8 0x0>;
--                       output-low;
-+                       output-high;
-                        line-name = "emmc-en";
-                };
- 
-                emmc-som-en {
-                        gpio-hog;
-                        gpios = <9 0x0>;
--                       output-high;
-+                       output-low;
-                        line-name = "emmc-som-en";
-                };
-        };
-@@ -313,8 +313,9 @@ emmc-som-en {
- &mmc0{
-        pinctrl-names = "default";
-        pinctrl-0 = <&mmc0_8bgrp>;
--       bus-width = <8>;
--       max-frequency = <50000000>;
-+       bus-width = <4>;
-+       no-1-8-v;
-+       max-frequency = <44000000>;
-        non-removable;
-        status = "okay";
- };
-```
-Rebuild the Linux kernel
-```Shell
-$ devtool build linux-adi
-```
-
-Copy the new generated fitImage to boot folder on SD card. 
+The Linux kernel will then boot up using the file system stored in SD card.
 
 ## Booting Linux from USB Mass Storage
 
