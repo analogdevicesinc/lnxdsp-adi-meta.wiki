@@ -71,13 +71,24 @@ $ sudo systemctl restart tftpd-hpa
 
 For NFS boot we use the Network File System which is stored in local Ubuntu Host. This is suggested when you do application development. To setup the NFS server:
 
+First, create a directory to store the file system for the target:
+
+```Shell
+$ sudo mkdir /romfs/
+$ sudo chmod 777 /romfs/
+$ sudo systemctl start nfs-kernel-server
+```
+Then, install the required package:
+
 ```Shell
 $ sudo apt-get install nfs-kernel-server
 $ sudo vi /etc/exports
 
 #Add following commands
 /romfs *(rw,sync,no_root_squash,no_subtree_check)
+```
 
+```Shell
 $ sudo mkdir /romfs/
 $ sudo chmod 777 /romfs/
 $ sudo systemctl start nfs-kernel-server
