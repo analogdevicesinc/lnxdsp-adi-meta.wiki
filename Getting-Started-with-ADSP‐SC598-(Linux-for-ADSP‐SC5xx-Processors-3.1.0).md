@@ -631,7 +631,7 @@ Set U-boot environment variables
 ```Shell
 => setenv mmcargs 'setenv bootargs root=/dev/mmcblk0p1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
 => setenv mmcboot 'mmc rescan; run mmcload; run mmcargs; bootm ${loadaddr};'
-=> setenv mmcload 'ext4load mmc 0:1  ${loadaddr} /boot/${imagefile};'
+=> setenv mmcload 'ext4load mmc 0:1 ${loadaddr} /boot/${imagefile};'
 => saveenv
 ```
 
