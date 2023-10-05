@@ -83,6 +83,7 @@ Then, install the required package:
 ```Shell
 $ sudo apt-get install nfs-kernel-server
 $ sudo vi /etc/exports
+```
 
 Add the following line:
 ```Shell
