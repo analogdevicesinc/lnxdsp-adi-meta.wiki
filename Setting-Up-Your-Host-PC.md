@@ -84,14 +84,9 @@ Then, install the required package:
 $ sudo apt-get install nfs-kernel-server
 $ sudo vi /etc/exports
 
-#Add following commands
-/romfs *(rw,sync,no_root_squash,no_subtree_check)
-```
-
+Add the following line:
 ```Shell
-$ sudo mkdir /romfs/
-$ sudo chmod 777 /romfs/
-$ sudo systemctl start nfs-kernel-server
+/romfs *(rw,sync,no_root_squash,no_subtree_check)
 ```
 We can verify that the NFS service is running by executing
 
