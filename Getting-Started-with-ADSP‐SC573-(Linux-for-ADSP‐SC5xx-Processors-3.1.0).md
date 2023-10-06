@@ -11,16 +11,16 @@ The source is fully contained in the [Analog Devices Linux for ADSP repositories
 To install the sources: 
 
 ```Shell
-$ mkdir ~/sc573-ezkit
-$ cd ~/sc573-ezkit
-$ mkdir bin
-$ curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/repo
-$ chmod a+x ./bin/repo
-$ ./bin/repo init \
+mkdir ~/sc573-ezkit
+cd ~/sc573-ezkit
+mkdir bin
+curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/repo
+chmod a+x ./bin/repo
+./bin/repo init \
    -u https://github.com/analogdevicesinc/lnxdsp-repo-manifest.git \
    -b develop/yocto-3.1.0 \
    -m develop-yocto-3.1.0.xml
-$ ./bin/repo sync
+./bin/repo sync
 ```
 
 # Building the Image
@@ -28,7 +28,7 @@ $ ./bin/repo sync
 Yocto requires the environment to be configured before building is possible.  A setup-environment script in the sc573-ezkit folder contains all the required environment settings for your build target.
 Source the setup script for your board:
 ```Shell
-$ source setup-environment -m adsp-sc573-ezkit
+source setup-environment -m adsp-sc573-ezkit
 ```
 
 Sourcing the script will configure your build environment and create a build folder along with a local build configuration file.  See the Yocto Manual for further details.
@@ -42,8 +42,8 @@ You can build two different versions of the root file system; minimal and full.
 To build the example images invoke bitbake from within the build directory created previously.
 
 ```Shell
-$ bitbake adsp-sc5xx-minimal
-$ bitbake adsp-sc5xx-full
+bitbake adsp-sc5xx-minimal
+bitbake adsp-sc5xx-full
 ```
 
 When the build completes you will see a warning that the ELF binary has relocations in .text. It is OK to ignore this warning
@@ -57,16 +57,16 @@ The SDK will provide you with the cross toolchain needed to develop application 
 The SDK can be built for the ``adsp-sc5xx-minimal`` image or the ``adsp-sc5xx-full`` image. To build the SDK for the ``adsp-sc5xx-minimal`` image invoke bitbake from within the build directory created previously.
 
 ```Shell
-$ bitbake adsp-sc5xx-minimal -c populate_sdk
+bitbake adsp-sc5xx-minimal -c populate_sdk
 ```
 or for the adsp-sc5xx-full image
 ```Shell
-$ bitbake adsp-sc5xx-full -c populate_sdk
+bitbake adsp-sc5xx-full -c populate_sdk
 ```
 
 When the build has completed you will find a set of files in the ``<BUILD_DIR>/tmp/deploy/sdk`` directory. For example, the minimal image on SC594:
 ```Shell
-$ ls tmp/deploy/sdk
+ls tmp/deploy/sdk
 adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa5t2hf-neon-adsp-sc573-ezkit-toolchain-3.1.0.host.manifest
 adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa5t2hf-neon-adsp-sc573-ezkit-toolchain-3.1.0.sh
 adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa5t2hf-neon-adsp-sc573-ezkit-toolchain-3.1.0.target.manifest
@@ -80,7 +80,7 @@ Invoke the self-extracting archive.
 It will default to installing to ``/opt/adi-distro-glibc/3.1.0`` but gives you the option to select your own install folder during the installation.
 For the minimal image on SC594
 ```Shell
-$ ./adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc573-ezkit-toolchain-3.1.0.sh
+./adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc573-ezkit-toolchain-3.1.0.sh
 Analog Devices Inc Reference Distro (glibc) SDK installer version 3.1.0
 =======================================================================
 Enter target directory for SDK (default: /opt/adi-distro-glibc/3.1.0):
@@ -120,10 +120,10 @@ Before installing the software on to the development board, ensure that the foll
 Copy the U-Boot binary & loader files to the tftp directory:
 
 ```Shell
-$ cp tmp/deploy/images/adsp-sc573-ezkit/u-boot-proper-sc573-ezkit.elf /tftpboot/
-$ cp tmp/deploy/images/adsp-sc573-ezkit/u-boot-spl-sc573-ezkit.elf /tftpboot/
-$ cp tmp/deploy/images/adsp-sc573-ezkit/stage1-boot.ldr /tftpboot/
-$ cp tmp/deploy/images/adsp-sc573-ezkit/stage2-boot.ldr /tftpboot/
+cp tmp/deploy/images/adsp-sc573-ezkit/u-boot-proper-sc573-ezkit.elf /tftpboot/
+cp tmp/deploy/images/adsp-sc573-ezkit/u-boot-spl-sc573-ezkit.elf /tftpboot/
+cp tmp/deploy/images/adsp-sc573-ezkit/stage1-boot.ldr /tftpboot/
+cp tmp/deploy/images/adsp-sc573-ezkit/stage2-boot.ldr /tftpboot/
 ```
 
 The console output from U-Boot and later on Linux will appear on the USB serial port configured in minicom earlier so open up minicom.
@@ -131,7 +131,7 @@ The console output from U-Boot and later on Linux will appear on the USB serial 
 ``Terminal1: minicom``
 
 ```Shell
-$ sudo minicom
+sudo minicom
 ```
   
 In a separate console launch OpenOCD and connect to the development board.
@@ -140,8 +140,8 @@ In a separate console launch OpenOCD and connect to the development board.
 ``Terminal2: OpenOCD``
 
 ```Shell
-$ sdk_usr=/opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/
-$ $sdk_usr/bin/openocd -f $sdk_usr/share/openocd/scripts/interface/<ICE>.cfg -f $sdk_usr/share/openocd/scripts/target/adspsc57x.cfg
+sdk_usr=/opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/
+$sdk_usr/bin/openocd -f $sdk_usr/share/openocd/scripts/interface/<ICE>.cfg -f $sdk_usr/share/openocd/scripts/target/adspsc57x.cfg
 ```
 
 Where ``<ICE>`` should be replaced with ``ice1000`` or ``ice2000`` depending on your hardware.
@@ -171,8 +171,8 @@ In a third console window launch GDB and type ``target extended-remote :3333``. 
 ``Terminal3: GDB``
 
 ```Shell
-$ cd /tftpboot
-$ /opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/bin/arm-adi_glibc-linux-gnueabi/arm-adi_glibc-linux-gnueabi-gdb u-boot-spl-sc573-ezkit.elf
+cd /tftpboot
+/opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/bin/arm-adi_glibc-linux-gnueabi/arm-adi_glibc-linux-gnueabi-gdb u-boot-spl-sc573-ezkit.elf
 ...
 (gdb) target extended-remote :3333
 Remote debugging using :3333
@@ -333,7 +333,7 @@ At this point the U-Boot binary is stored in flash. You can now disconnect the I
 In order to boot Linux via the network, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
 
 ```Shell
-$ cp tmp/deploy/images/adsp-sc573-ezkit/fitImage /tftpboot/
+cp tmp/deploy/images/adsp-sc573-ezkit/fitImage /tftpboot/
 ```
 
 ### NFS Boot
@@ -342,7 +342,7 @@ In order to boot Linux via NFS, the NFS server should be setup as indicated in [
 
 The root filesystem should then be copied to ``/romfs``.
 ```Shell
-$ sudo tar -xf tmp/deploy/images/adsp-sc573-ezkit/adsp-sc5xx-full-adsp-sc573-ezkit.tar.xz -C /romfs
+sudo tar -xf tmp/deploy/images/adsp-sc573-ezkit/adsp-sc5xx-full-adsp-sc573-ezkit.tar.xz -C /romfs
 ```
 
 Next, on the target, from u-boot, run the following command:
@@ -388,7 +388,7 @@ root@adsp-sc573-ezkit:~#
 Setup Yocto for changes in U-boot
 
 ```Shell
-$ devtool modify u-boot-adi
+devtool modify u-boot-adi
 ```
 
 Edit ``workspace/source/u-boot-adi/arch/arm/dts/sc573.dtsi``
@@ -433,7 +433,7 @@ Edit ``workspace/source/u-boot-adi/arch/arm/dts/sc573.dtsi``
 Rebuild U-boot in Yocto
 
 ```Shell
-$ devtool build u-boot-adi
+devtool build u-boot-adi
 ```
 
 ### Formatting the SD Card
@@ -442,7 +442,7 @@ This section of instructions requires you to correctly identify the SD Card and 
 To format the SD Card, follow the commands below. The example code in this section assumes that the SD Card device is reported to be /dev/sdb. Ensure that you change these commands to use your device.
 
 ```Shell
-$ sudo fdisk /dev/sdb
+sudo fdisk /dev/sdb
 /* Create primary partition 1, 256M size*/
 Command (m for help): n
 Select (default p): p
@@ -457,7 +457,7 @@ Command (m for help): w
 Format the SD card to EXT filesystem
 
 ```Shell
-$ sudo mkfs.ext4 /dev/sdb1
+sudo mkfs.ext4 /dev/sdb1
 ```
 
 ### Writing the kernel and file system to the SD Card
@@ -465,14 +465,14 @@ $ sudo mkfs.ext4 /dev/sdb1
 Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
 
 ```Shell
-$ mkdir ~/mnt
-$ sudo mount -t ext4 /dev/sdb1 ~/mnt
-$ sudo mkdir ~/mnt/boot
-$ sudo cp tmp/deploy/images/adsp-sc573-ezkit/adsp-sc5xx-ramdisk-adsp-sc573-ezkit.cpio.xz.u-boot ~/mnt/boot/ramdisk.cpio.xz.u-boot
-$ sudo cp tmp/deploy/images/adsp-sc573-ezkit/sc594-ezkit.dtb ~/mnt/boot/
-$ sudo cp tmp/deploy/images/adsp-sc573-ezkit/fitImage ~/mnt/boot/
-$ sudo tar -xf tmp/deploy/images/adsp-sc573-ezkit/adsp-sc5xx-minimal-adsp-sc573-ezkit.tar.xz -C ~/mnt
-$ sudo umount ~/mnt
+mkdir ~/mnt
+sudo mount -t ext4 /dev/sdb1 ~/mnt
+sudo mkdir ~/mnt/boot
+sudo cp tmp/deploy/images/adsp-sc573-ezkit/adsp-sc5xx-ramdisk-adsp-sc573-ezkit.cpio.xz.u-boot ~/mnt/boot/ramdisk.cpio.xz.u-boot
+sudo cp tmp/deploy/images/adsp-sc573-ezkit/sc594-ezkit.dtb ~/mnt/boot/
+sudo cp tmp/deploy/images/adsp-sc573-ezkit/fitImage ~/mnt/boot/
+sudo tar -xf tmp/deploy/images/adsp-sc573-ezkit/adsp-sc5xx-minimal-adsp-sc573-ezkit.tar.xz -C ~/mnt
+sudo umount ~/mnt
 ```
 
 The file system and kernel image are now installed on to the SD Card. The SD Card can now be safely removed from the Host PC.
@@ -491,7 +491,7 @@ Set U-boot environment variables
 Run Linux from SD card
 
 ```Shell
-$ run mmcboot
+run mmcboot
 ```
 
 The linux kernel will then boot up using the file system stored in SD card.
@@ -501,7 +501,7 @@ The linux kernel will then boot up using the file system stored in SD card.
 Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
 
 ```Shell
-$ devtool modify linux-adi
+devtool modify linux-adi
 ```
 
 Modify build/workspace/source/linux-adi/arch/arm64/boot/dts/adi/sc573.dtsi 
@@ -539,7 +539,7 @@ Modify build/workspace/source/linux-adi/arch/arm64/boot/dts/adi/sc573.dtsi
 ```
 Rebuild the Linux kernel
 ```Shell
-$ devtool build linux-adi
+devtool build linux-adi
 ```
 
 Copy the new generated fitImage to boot folder on SD card. 
