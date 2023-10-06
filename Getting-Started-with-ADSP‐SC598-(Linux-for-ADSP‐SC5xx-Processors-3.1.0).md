@@ -11,16 +11,16 @@ The source is fully contained in the [Analog Devices Linux for ADSP repositories
 To install the sources: 
 
 ```Shell
-$ mkdir ~/gxp2
-$ cd ~/gxp2
-$ mkdir bin
-$ curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/repo
-$ chmod a+x ./bin/repo
-$ ./bin/repo init \
+mkdir ~/gxp2
+cd ~/gxp2
+mkdir bin
+curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/repo
+chmod a+x ./bin/repo
+./bin/repo init \
    -u https://github.com/analogdevicesinc/lnxdsp-repo-manifest.git \
    -b develop/yocto-3.1.0 \
    -m develop-yocto-3.1.0.xml
-$ ./bin/repo sync
+./bin/repo sync
 ```
 
 # Building the Image
@@ -28,7 +28,7 @@ $ ./bin/repo sync
 Yocto requires the environment to be configured before building is possible.  A setup-environment script in the gxp2 folder contains all the required environment settings for your build target.
 Source the setup script for your board:
 ```Shell
-$ source setup-environment -m adsp-sc598-som-ezkit
+source setup-environment -m adsp-sc598-som-ezkit
 ```
 
 Sourcing the script will configure your build environment and create a build folder along with a local build configuration file.  See the Yocto Manual for further details.
@@ -42,8 +42,8 @@ You can build two different versions of the root file system; minimal and full.
 To build the example images invoke bitbake from within the build directory created previously.
 
 ```Shell
-$ bitbake adsp-sc5xx-minimal
-$ bitbake adsp-sc5xx-full
+bitbake adsp-sc5xx-minimal
+bitbake adsp-sc5xx-full
 ```
 
 When the build completes you will see a warning that the ELF binary has relocations in .text. It is OK to ignore this warning
@@ -57,16 +57,16 @@ The SDK will provide you with the cross toolchain needed to develop application 
 The SDK can be built for the ``adsp-sc5xx-minimal`` image or the ``adsp-sc5xx-full`` image. To build the SDK for the ``adsp-sc5xx-minimal`` image invoke bitbake from within the build directory created previously.
 
 ```Shell
-$ bitbake adsp-sc5xx-minimal -c populate_sdk
+bitbake adsp-sc5xx-minimal -c populate_sdk
 ```
 or for the adsp-sc5xx-full image
 ```Shell
-$ bitbake adsp-sc5xx-full -c populate_sdk
+bitbake adsp-sc5xx-full -c populate_sdk
 ```
 
 When the build has completed you will find a set of files in the ``<BUILD_DIR>/tmp/deploy/sdk`` directory. For example, the minimal image on SC598:
 ```Shell
-$ ls tmp/deploy/sdk
+ls tmp/deploy/sdk
 adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc598-som-ezkit-toolchain-3.1.0.host.manifest
 adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc598-som-ezkit-toolchain-3.1.0.sh
 adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc598-som-ezkit-toolchain-3.1.0.target.manifest
@@ -80,7 +80,7 @@ Invoke the self-extracting archive.
 It will default to installing to ``/opt/adi-distro-glibc/3.1.0`` but gives you the option to select your own install folder during the installation.
 For the minimal image on SC598
 ```Shell
-$ ./adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc598-som-ezkit-toolchain-3.1.0.sh
+./adi-distro-glibc-glibc-x86_64-adsp-sc5xx-minimal-cortexa55-adsp-sc598-som-ezkit-toolchain-3.1.0.sh
 Analog Devices Inc Reference Distro (glibc) SDK installer version 3.1.0
 =======================================================================
 Enter target directory for SDK (default: /opt/adi-distro-glibc/3.1.0):
@@ -129,10 +129,10 @@ On the carrier board is a set of micro switches labelled SW1.  These should all 
 Copy the U-Boot binary & loader files to the tftp directory:
 
 ```Shell
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/u-boot-proper-sc598-som-ezkit.elf /tftpboot/
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/u-boot-spl-sc598-som-ezkit.elf /tftpboot/
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/stage1-boot.ldr /tftpboot/
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/stage2-boot.ldr /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/u-boot-proper-sc598-som-ezkit.elf /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/u-boot-spl-sc598-som-ezkit.elf /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/stage1-boot.ldr /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/stage2-boot.ldr /tftpboot/
 ```
 
 The console output from U-Boot and later on Linux will appear on the USB serial port configured in minicom earlier so open up minicom.
@@ -140,7 +140,7 @@ The console output from U-Boot and later on Linux will appear on the USB serial 
 ``Terminal1: minicom``
 
 ```Shell
-$ sudo minicom
+sudo minicom
 ```
   
 In a separate console launch OpenOCD and connect to the development board.
@@ -149,8 +149,8 @@ In a separate console launch OpenOCD and connect to the development board.
 ``Terminal2: OpenOCD``
 
 ```Shell
-$ sdk_usr=/opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/
-$ $sdk_usr/bin/openocd -f $sdk_usr/share/openocd/scripts/interface/<ICE>.cfg -f $sdk_usr/share/openocd/scripts/target/adspsc59x_a55.cfg
+sdk_usr=/opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/
+$sdk_usr/bin/openocd -f $sdk_usr/share/openocd/scripts/interface/<ICE>.cfg -f $sdk_usr/share/openocd/scripts/target/adspsc59x_a55.cfg
 ```
 Where ``<ICE>`` should be replaced with ``ice1000`` or ``ice2000`` depending on your hardware.
 When successful you should see a message similar to the console output below
@@ -182,8 +182,8 @@ In a third console window launch GDB and type ``target extended-remote :3333``. 
 ``Terminal3: GDB``
 
 ```Shell
-$ cd /tftpboot
-$ /opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/bin/aarch64-adi_glibc-linux/aarch64-adi_glibc-linux-gdb u-boot-spl-sc598-som-ezkit.elf
+cd /tftpboot
+/opt/adi-distro-glibc/3.1.0/sysroots/x86_64-adi_glibc_sdk-linux/usr/bin/aarch64-adi_glibc-linux/aarch64-adi_glibc-linux-gdb u-boot-spl-sc598-som-ezkit.elf
 ...
 (gdb) target extended-remote :3333
 Remote debugging using :3333
@@ -336,10 +336,10 @@ At this point the U-Boot binary is stored in flash. You can now disconnect the I
 The U-Boot console is used to copy U-Boot (SPL and Proper), the minimal root filesystem image and the fitImage (which contains the kernel image and dtb file) into RAM and then write them to Flash. Copy the required files from ``<BUILD DIR>/tmp/deploy/images`` to your ``/tftpboot`` directory.
 
 ```Shell
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/stage1-boot.ldr /tftpboot/
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/stage2-boot.ldr /tftpboot/
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tftpboot/
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.jffs2 /tftpboot
+cp tmp/deploy/images/adsp-sc598-som-ezkit/stage1-boot.ldr /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/stage2-boot.ldr /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.jffs2 /tftpboot
 ```
 
 
@@ -508,7 +508,7 @@ The username is **root** and the password is **adi**.
 In order to boot Linux via the network, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
 
 ```Shell
-$ cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tftpboot/
+cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tftpboot/
 ```
 
 ### NFS Boot
@@ -517,7 +517,7 @@ In order to boot Linux via NFS, the NFS server should be setup as indicated in [
 
 The root filesystem should then be copied to ``/romfs``.
 ```Shell
-$ sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-full-adsp-sc598-som-ezkit.tar.xz -C /romfs
+sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-full-adsp-sc598-som-ezkit.tar.xz -C /romfs
 ```
 
 Next, on the target, from u-boot, run the following command:
@@ -569,7 +569,7 @@ Please uncomment the following line from `conf/local.conf`
 Rebuild U-boot and Linux kernel in Yocto
 
 ```Shell
-$ bitbake u-boot-adi linux-adi -c cleanall && bitbake u-boot-adi linux-adi -f 
+bitbake u-boot-adi linux-adi -c cleanall && bitbake u-boot-adi linux-adi -f 
 ```
 
 ### Formatting the SD Card
@@ -578,7 +578,7 @@ This section of instructions requires you to correctly identify the SD Card and 
 To format the SD Card, follow the commands below. The example code in this section assumes that the SD Card device is reported to be /dev/sdb. Ensure that you change these commands to use your device.
 
 ```Shell
-$ sudo parted /dev/sda  
+sudo parted /dev/sda  
 GNU Parted 3.3
 Using /dev/sda
 Welcome to GNU Parted! Type 'help' to view a list of commands.
@@ -606,7 +606,7 @@ Information: You may need to update /etc/fstab.
 Format the SD card to ext4 file system
 
 ```Shell
-$ sudo mkfs.ext4 -F /dev/sda1
+sudo mkfs.ext4 -F /dev/sda1
 ```
 
 ### Writing the kernel and file system to the SD Card
@@ -614,12 +614,12 @@ $ sudo mkfs.ext4 -F /dev/sda1
 Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
 
 ```Shell
-$ mkdir /tmp/sdcard
-$ sudo mount -t ext4 /dev/sda1 /tmp/sdcard
-$ sudo mkdir /tmp/sdcard/boot
-$ sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tmp/sdcard/boot
-$ sudo tar -C /tmp/sdcard -xf ./tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz
-$ sudo umount /tmp/sdcard
+mkdir /tmp/sdcard
+sudo mount -t ext4 /dev/sda1 /tmp/sdcard
+sudo mkdir /tmp/sdcard/boot
+sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tmp/sdcard/boot
+sudo tar -C /tmp/sdcard -xf ./tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz
+sudo umount /tmp/sdcard
 ```
 
 The file system and kernel image are now installed on to the SD Card. The SD Card can now be safely removed from the Host PC.
@@ -638,7 +638,7 @@ Set U-boot environment variables
 Run Linux from SD card
 
 ```Shell
-$ run mmcboot
+run mmcboot
 ```
 
 The Linux kernel will then boot up using the file system stored in SD card.
@@ -651,7 +651,7 @@ First step is to format USB stick to U-Boot supported formats.
 To format the USB stick, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device. 
 
 ```Shell
-$ sudo fdisk /dev/sdb
+sudo fdisk /dev/sdb
 /* Create primary partition 1, 256M size*/
 Command (m for help): n
 Select (default p): p
@@ -665,17 +665,17 @@ Command (m for help): w
 
 Format the USB stick to EXT4 filesystem
 ```Shell
-$ sudo mkfs.ext4 /dev/sdb1
+sudo mkfs.ext4 /dev/sdb1
 ```
 ### Writing kernel and rootfs image to USB Mass Storage
 
 ```Shell
-$ mkdir ~/mnt
-$ sudo mount -t ext4 /dev/sdb1 ~/mnt
-$ sudo mkdir ~/mnt/boot
-$ sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz -C ~/mnt
-$ sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage ~/mnt/boot/
-$ sudo umount ~/mnt
+mkdir ~/mnt
+sudo mount -t ext4 /dev/sdb1 ~/mnt
+sudo mkdir ~/mnt/boot
+sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz -C ~/mnt
+sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage ~/mnt/boot/
+sudo umount ~/mnt
 ```
 
 
