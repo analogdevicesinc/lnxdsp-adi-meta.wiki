@@ -166,7 +166,7 @@ Info : adspsc59x.dap: hardware has 3 breakpoints, 2 watchpoints
 Info : adspsc59x.dap: but you can only set 1 watchpoint
 ```
 
-In a third console window launch GDB and type ``target extended-remote :3333``. This will make GDB to connect to the gdbserver on the local host using port 3333. Then, load the U-Boot SPL into RAM by typing ``load u-boot-proper-sc573-ezkit.elf``. Hit ``Ctrl+C`` to interrupt thereafter.
+In a third console window launch GDB and type ``target extended-remote :3333``. This will make GDB to connect to the gdbserver on the local host using port 3333. Then, load the U-Boot SPL into RAM by typing ``load``. Hit ``Ctrl+C`` to interrupt thereafter.
 
 ``Terminal3: GDB``
 
