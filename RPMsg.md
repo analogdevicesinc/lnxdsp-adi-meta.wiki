@@ -1,13 +1,12 @@
-# !!!UNDER CONSTUCTION!!!
 # What is RPMsg?
 RPMsg is a communication protocol for heterogeneous inter-processor communication. These processors are often on the same SoC but isolated from each other via software (for instance, a board may boot up Linux with an arm processor while additional microcontrollers (remote processors) run an RTOS or some bare-metal application). 
 
 This page aims to establish an introduction to the inner workings of RPMsg and how to execute a basic test for it. Please note that this is by no means a definitive guide on any RPMsg implementation (eg Linux, OpenAMP, RPMsgLite, etc) and for a deeper understanding, it is encouraged to go through the respective project's dedicated documentation.
 
-## RPMsg Working
-Considering one of ADI's DSP offerings as an example: the [ADSP-SC598](https://www.analog.com/en/products/adsp-sc598.html). This board contains 2 SHARC+ processing cores and 1 Arm Cortex A55, where the Arm processor is used to run Linux and is isolated, via software, from both the SHARC+ cores. All processors however share the memory provided to the system (L2 and L3). 
+# RPMsg Working
+Considering one of ADI's DSP offerings as an example: the [ADSP-SC598](https://www.analog.com/en/products/adsp-sc598.html). This board contains 2 SHARC+ processing cores and 1 Arm Cortex A55, where the Arm processor is used to run Linux and is isolated, via software, from both the SHARC cores. All processors however share the memory provided to the system (L2 and L3). 
 
-In this scenario, we will aim to establish communication between a SHARC+ core and the cortex-A55. Both sides will require clients to handle RPMsg related activity. For the arm processor, since it is running Linux, the kernel includes support for RPMsg via a [dedicated driver](https://docs.kernel.org/staging/rpmsg.html). 
+In this scenario, we will aim to establish communication between a SHARC core and the cortex-A55. Both sides will require clients to handle RPMsg related activity. For the arm processor, since it is running Linux, the kernel includes support for RPMsg via a [dedicated driver](https://docs.kernel.org/staging/rpmsg.html). 
 
 The latter, however, is currently assumed to be running bare-metal applications/RTOS only. Due to this, a lightweight, bare-metal library called [rpmsg-lite](https://github.com/analogdevicesinc/rpmsg-lite.git) is utilized. It implements a subset of features from Linux's RPMsg implementation to allow devices such as small MCUs to utilize this framework.
 
@@ -15,7 +14,7 @@ Although RPMsg-based communication is possible between any combination of proces
 
 ### Fundamental workings
  
-The communication takes place via shared memory, and hence, these processors share and know certain regions in the common memory space to search for the relevant data structures. Depending on which processor gets access to the memory first, it will assume the role of the "main" processor, while the other assumes the role of the "sub" processor. The main processor populates the MCAPI region with relevant data structures indicating its presence as well as determines the memory regions to be used for the inter-processor communication. Once the "sub" boots up, it discovers the MCAPI region has already been populated, parses the data structures and sets a flag in the region to indicate that it is ready to establish communication.
+The communication takes place via shared memory, and hence, these processors share and know certain regions in the common memory space to search for the relevant data structures. Depending on which processor gets access to the memory first, it will assume the role of the "main" processor, while the other assumes the role of the "sub" processor. The main processor populates the MCAPI region with relevant data structures (such as the resource table) indicating its presence as well as determines the memory regions to be used for the inter-processor communication. Once the "sub" boots up, it discovers the MCAPI region has already been populated, parses the data structures and sets a flag in the region to indicate that it is ready to establish communication.
 
 We now assume that the role of the main processor was assumed by the arm chip. Now, when the arm processor needs to communicate to the SHARC core, it will  have to go through the following steps and establish a channel:
 * Establish an RPMsg endpoint
@@ -26,13 +25,13 @@ It should be noted that a channel is a software concept and hence, a single devi
 
 ![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/9e08142a-147c-4aed-8c1f-48e48a80a461)
 
-When the ARM processor wants to communicate via the abovementioned channel, it populates the shared memory region associated with the channel and triggers and interrupt on the SHARC core via the TRU, notifying it about the change made. The SHARC+ core can now update its values and process the new changes accordingly. The inverse is also true when a SHARC core wants to communicate to the arm processor.
+When the ARM processor wants to communicate via the abovementioned channel, it populates the shared memory region associated with the channel and triggers and interrupt on the SHARC core via the TRU, notifying it about the change made. The SHARC core can now update its values and process the new changes accordingly. The inverse is also true when a SHARC core wants to communicate to the arm processor.
 
-### RPMsg and Linux 
+## RPMsg and Linux 
 
 Before discussing the RPMsg interaction between a SHARC core running a baremetal application and an arm core running linux, it is essential that the boot process of the machine in focus is discussed since it also provides a couple of options to the user, allowing changing the "main" and "sub" processors. 
 
-## Boot process
+### Boot process
 When a board is powered up, the following takes place:
 * The processors reads the bootrom and runs some pre-requisite tasks before each boot
 * The processor then loads the first stage bootloader(SPL) from a fixed memory address
@@ -42,7 +41,7 @@ When a board is powered up, the following takes place:
 After this point, there are two paths that the user can take:
 1. Let linux boot as normal
 > During initialization of the remoteproc driver, MCAPI region is populated, and the SHARC processor is initialized, forcing it to take the role of "sub"
-2. Load the firmware for the SHARC core and run it
+2. Parse and Load the firmware for the SHARC core and run it
 > This will enable the MCAPI region to be populated by the SHARC core and will allow it to assume the role of "main"
 
 ![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/91878af4-f654-4d0d-bfb3-92e94b6763f8)
@@ -50,7 +49,9 @@ After this point, there are two paths that the user can take:
 
 NOTE: In both cases, the SHARC core is initialized by sending a binary to it and running it.
 
-Once the MCAPI interface has been populated and metadata exchanged, the RPMsg driver initializes similarly to the previous section. For security purposes, Linux creates RPMsg devices for each RPMsg channel. These are dynamically created.
+Once the MCAPI interface has been populated and metadata exchanged, the RPMsg driver initializes similarly to the previous section. For security purposes, Linux creates RPMsg devices for each RPMsg channel. These are dynamically created, following which, the system continues to boot as usual.
+
+It is recommended that the source code for the respective driver is referred to from [ADI's ADSP Linux repository](https://github.com/analogdevicesinc/lnxdsp-linux) for a deeper understanding.
 
 # Testing
 
@@ -61,6 +62,61 @@ Testing can be conducted via following methods:
 Since this is an introductory guide, it will only document the former approach. For a more in-depth usage, it is encouraged for the user to refer to the abovementioned repositories.
 
 ## RPMsg with yocto
-1. In your local.conf file, append the following: `INSTALL_IMAGE:append = " rpmsg-utils"`
+1. In your local.conf file, append the following: `INSTALL_IMAGE:append = " rpmsg-utils "`
 > NOTE: Make sure `DISTRO_FEATURES:append = " linux_only_audio "` is present in your local.conf
+2. Booting into Linux, the following messages should be visible in the kernel boot log:<br>
 
+```console
+[    2.153877] adi_remoteproc 28240000.core1-rproc: Resource table set, enable rpmsg
+[    2.161710] adi_remoteproc 28240000.core1-rproc: Load verification enabled
+[    2.168504] mmc0: SDHCI controller on 310c7000.mmc [310c7000.mmc] using ADMA
+[    2.175711] remoteproc remoteproc0: core1-rproc is available
+[    2.182065] adi_remoteproc 28a40000.core2-rproc: Resource table set, enable rpmsg
+[    2.189794] remoteproc remoteproc0: powering up core1-rproc
+[    2.195336] remoteproc remoteproc0: Booting fw image adi_adsp_core1_fw.ldr, size 32228
+[    2.203461] adi_remoteproc 28a40000.core2-rproc: Load verification enabled
+[    2.212513] remoteproc remoteproc1: core2-rproc is available
+[    2.220244] remoteproc remoteproc1: powering up core2-rproc
+[    2.228828] remoteproc remoteproc1: Booting fw image adi_adsp_core2_fw.ldr, size 3222
+```
+> NOTE: As it can be seen, the first boot method (as documented above) is utilized here, where remoteproc is responsible for populating the MCAPI region, load and execute the required firmware into the SHARC cores.
+
+```console
+[    2.246718] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
+[    2.253692] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0xa1
+[    2.261025] virtio_rpmsg_bus virtio0: rpmsg host is online
+[    2.266446]  remoteproc0#vdev0buffer: registered virtio0 (type 7)
+[    2.272483] virtio_rpmsg_bus virtio1: rpmsg host is online
+[    2.272524] virtio_rpmsg_bus virtio1: creating channel sharc-echo addr 0x98
+[    2.284931] virtio_rpmsg_bus virtio1: creating channel sharc-echo-cap addr 0xa2
+[    2.292355]  remoteproc1#vdev0buffer: registered virtio1 (type 7)
+[    2.298370] remoteproc remoteproc0: remote processor core1-rproc is now up
+[    2.305218] remoteproc remoteproc1: remote processor core2-rproc is now up
+```
+> NOTE: These messages indicate that RPMsg has now created channels dynamically with the SHARC cores using the virtio framework (establishing shared memory communication).
+
+3. Run the following commands to bind an RPMsg device to the rpmsg-char driver:
+
+```console
+root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo.-1.151))
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 50
+root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo-cap.-1.161))
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 61
+root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo.-1.152))
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 51
+root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo-cap.-1.162))
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 62
+```
+
+4. Test the mechanism with an echo example
+
+```console
+root@adsp-sc598-som-ezkit:~# echo hello | rpmsg-xmit -n 5 /dev/rpmsg0
+hello => echo from Core1
+root@adsp-sc598-som-ezkit:~# echo hello | rpmsg-xmit -n 5 /dev/rpmsg1
+HELLO => capitalized echo from Core1
+root@adsp-sc598-som-ezkit:~# echo hello | rpmsg-xmit -n 5 /dev/rpmsg2
+hello => echo from Core2
+root@adsp-sc598-som-ezkit:~# echo hello | rpmsg-xmit -n 5 /dev/rpmsg3
+HELLO => capitalized echo from Core2
+```
