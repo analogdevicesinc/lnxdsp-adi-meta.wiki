@@ -2,7 +2,7 @@
 # What is RPMsg?
 RPMsg is a communication protocol for heterogeneous inter-processor communication. These processors are often on the same SoC but isolated from each other via software (for instance, a board may boot up Linux with an arm processor while additional microcontrollers (remote processors) run an RTOS or some bare-metal application). 
 
-This page aims to establish an introduction to the inner workings of RPMsg and how [rpmsg-utils](???) relates to it. Please note that this is by no means a definitive guide on any RPMsg implementation (eg Linux, OpenAMP, RPMsgLite, etc) and for a deeper understanding, it is encouraged to go through the respective project's dedicated documentation.
+This page aims to establish an introduction to the inner workings of RPMsg and how to execute a basic test for it. Please note that this is by no means a definitive guide on any RPMsg implementation (eg Linux, OpenAMP, RPMsgLite, etc) and for a deeper understanding, it is encouraged to go through the respective project's dedicated documentation.
 
 ## RPMsg Working
 We now consider one of our DSP offerings as an example: the [ADSP-SC598](https://www.analog.com/en/products/adsp-sc598.html). This board contains 2 SHARC+ processing cores and 1 Arm Cortex A55, where the Arm processor is used to run Linux and is isolated, via software, from both the SHARC+ cores. All processors however share the memory provided to the system (L2 and L3). 
@@ -54,5 +54,13 @@ Once the MCAPI interface has been populated and metadata exchanged, the RPMsg dr
 
 # Testing
 
-Testing can be conducted via following the RPMsg guides listed in the [rpmsg-utils](???) and [rpmsg-echo-examples](???) repositories.
+Testing can be conducted via following methods:
+1. Include relevant packages in your Yocto distribution
+2. Build from scratch using the RPMsg guides listed in the [rpmsg-utils](https://github.com/analogdevicesinc/rpmsg-utils) and [rpmsg-examples](https://github.com/analogdevicesinc/rpmsg-examples) repositories.
+
+Since this is an introductory guide, the former approach will be followed in the following steps.
+
+## RPMsg with yocto
+1. In your local.conf file, append the following: `INSTALL_IMAGE:append = " rpmsg-utils"`
+> NOTE: Make sure `DISTRO_FEATURES:append = " linux_only_audio "` is present in your local.conf
 
