@@ -2,7 +2,7 @@
 # What is RPMsg?
 RPMsg is a communication protocol for heterogeneous inter-processor communication. These processors are often on the same SoC but isolated from each other via software (for instance, a board may boot up Linux with an arm processor while additional microcontrollers (remote processors) run an RTOS or some bare-metal application). 
 
-This page aims to establish a how-to guide for enabling and testing RPMsg while elaborating on software concepts in use to provide a deeper understanding of its inner workings. Please note that this is by no means a definitive guide on any RPMsg implementation (eg Linux, OpenAMP, RPMsgLite, etc) and for a deeper understanding, it is encouraged to go through the respective project's dedicated documentation.
+This page aims to establish an introduction to the inner workings of RPMsg and how [rpmsg-utils](???) relates to it. Please note that this is by no means a definitive guide on any RPMsg implementation (eg Linux, OpenAMP, RPMsgLite, etc) and for a deeper understanding, it is encouraged to go through the respective project's dedicated documentation.
 
 ## RPMsg Working
 We now consider one of our DSP offerings as an example: the [ADSP-SC598](https://www.analog.com/en/products/adsp-sc598.html). This board contains 2 SHARC+ processing cores and 1 Arm Cortex A55, where the Arm processor is used to run Linux and is isolated, via software, from both the SHARC+ cores. All processors however share the memory provided to the system (L2 and L3). 
@@ -24,7 +24,7 @@ We now assume that the role of the main processor was assumed by the arm chip. N
 
 It should be noted that a channel is a software concept and hence, a single device can have multiple channels. Each channel is tied to endpoints, which are then tied to particular function callbacks. 
 
-![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/e9c59e52-b855-42d0-80d3-f102c25ec146)
+![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/9e08142a-147c-4aed-8c1f-48e48a80a461)
 
 When the ARM processor wants to communicate via the abovementioned channel, it populates the shared memory region associated with the channel and triggers and interrupt on the SHARC core via the TRU, notifying it about the change made. The SHARC+ core can now update its values and process the new changes accordingly. The inverse is also true when a SHARC core wants to communicate to the arm processor.
 
@@ -45,7 +45,14 @@ After this point, there are two paths that the user can take:
 2. Load the firmware for the SHARC core and run it
 > This will enable the MCAPI region to be populated by the SHARC core and will allow it to assume the role of "main"
 
+![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/91878af4-f654-4d0d-bfb3-92e94b6763f8)
+
+
 NOTE: In both cases, the SHARC core is initialized by sending a binary to it and running it.
 
 Once the MCAPI interface has been populated and metadata exchanged, the RPMsg driver initializes similarly to the previous section. For security purposes, Linux creates RPMsg devices for each RPMsg channel. These are dynamically created.
+
+# Testing
+
+Testing can be conducted via following the RPMsg guides listed in the [rpmsg-utils](???) and [rpmsg-echo-examples](???) repositories.
 
