@@ -44,7 +44,7 @@ After this point, there are two paths that the user can take:
 2. Parse and Load the firmware for the SHARC core and run it
 > This will enable the MCAPI region to be populated by the SHARC core and will allow it to assume the role of "main"
 
-<img src=https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/91878af4-f654-4d0d-bfb3-92e94b6763f8 width="800">
+<img src=https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/ddbfcefe-d151-4151-9201-e31f464c488b width="800">
 
 
 NOTE: In both cases, the SHARC core is initialized by sending a binary to it and running it.
