@@ -15,17 +15,37 @@ Although RPMsg-based communication is possible between any combination of proces
 
 ### Fundamental workings
  
-The communication takes place via shared memory, and hence, these processors share and know certain regions in the common memory space to search for the relevant data structures. Depending on which processor gets access to the memory first, it will assume the role of the "main" processor, while the other assumes the role of the "sub" processor. The main processor populates the MCAPI region with relevant data structures indicating its presence as well as establishes the memory regions to be used for the inter-processor communication. Once the "sub" boots up, it discovers the MCAPI region has already been populated, parses the data structures and sets a flag in the region to indicate that it is ready to establish communication.
+The communication takes place via shared memory, and hence, these processors share and know certain regions in the common memory space to search for the relevant data structures. Depending on which processor gets access to the memory first, it will assume the role of the "main" processor, while the other assumes the role of the "sub" processor. The main processor populates the MCAPI region with relevant data structures indicating its presence as well as determines the memory regions to be used for the inter-processor communication. Once the "sub" boots up, it discovers the MCAPI region has already been populated, parses the data structures and sets a flag in the region to indicate that it is ready to establish communication.
 
 We now assume that the role of the main processor was assumed by the arm chip. Now, when the arm processor needs to communicate to the SHARC core, it will  have to go through the following steps and establish a channel:
-- Establish an RPMsg endpoint
-- Announce its presence to the remote processor (sends the source address and endpoint name)
-- Remote processor then establishes its own endpoint and a channel using the metadata obtained from the announcement
+* Establish an RPMsg endpoint
+* Announce its presence to the remote processor (sends the source address and endpoint name)
+* Remote processor then establishes its own endpoint and a channel using the metadata obtained from the announcement
+
 It should be noted that a channel is a software concept and hence, a single device can have multiple channels. Each channel is tied to endpoints, which are then tied to particular function callbacks. 
 
 ![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/e9c59e52-b855-42d0-80d3-f102c25ec146)
 
-When the ARM processor wants to communicate via the abovementioned channel, it populates the shared memory region associated with the channel and triggers and interrupt on the SHARC+ core via the TRU, notifying it about the change made. The SHARC+ core can now update its values and process the new changes accordingly.
+When the ARM processor wants to communicate via the abovementioned channel, it populates the shared memory region associated with the channel and triggers and interrupt on the SHARC core via the TRU, notifying it about the change made. The SHARC+ core can now update its values and process the new changes accordingly. The inverse is also true when a SHARC core wants to communicate to the arm processor.
 
-### RPMsg and Linux
- 
+### RPMsg and Linux 
+
+Before discussing the RPMsg interaction between a SHARC core running a baremetal application and an arm core running linux, it is essential that the boot process of the machine in focus is discussed since it also provides a couple of options to the user, allowing changing the "main" and "sub" processors. 
+
+## Boot process
+When a board is powered up, the following takes place:
+* The processors reads the bootrom and runs some pre-requisite tasks before each boot
+* The processor then loads the first stage bootloader(SPL) from a fixed memory address
+* SPL then passes the control to the second stage bootloader, or the full version of uboot in this case
+![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/5343408e-6fd5-4c8c-b539-116dd58dde1b)
+
+After this point, there are two paths that the user can take:
+1. Let linux boot as normal
+> During initialization of the remoteproc driver, MCAPI region is populated, and the SHARC processor is initialized, forcing it to take the role of "sub"
+2. Load the firmware for the SHARC core and run it
+> This will enable the MCAPI region to be populated by the SHARC core and will allow it to assume the role of "main"
+
+NOTE: In both cases, the SHARC core is initialized by sending a binary to it and running it.
+
+Once the MCAPI interface has been populated and metadata exchanged, the RPMsg driver initializes similarly to the previous section. For security purposes, Linux creates RPMsg devices for each RPMsg channel. These are dynamically created.
+
