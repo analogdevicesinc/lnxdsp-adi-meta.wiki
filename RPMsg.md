@@ -58,7 +58,7 @@ Testing can be conducted via following methods:
 1. Include relevant packages in your Yocto distribution
 2. Build from scratch using the RPMsg guides listed in the [rpmsg-utils](https://github.com/analogdevicesinc/rpmsg-utils) and [rpmsg-examples](https://github.com/analogdevicesinc/rpmsg-examples) repositories.
 
-Since this is an introductory guide, the former approach will be followed in the following steps.
+Since this is an introductory guide, it will only document the former approach. For a more in-depth usage, it is encouraged for the user to refer to the abovementioned repositories.
 
 ## RPMsg with yocto
 1. In your local.conf file, append the following: `INSTALL_IMAGE:append = " rpmsg-utils"`
