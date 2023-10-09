@@ -23,7 +23,7 @@ We now assume that the role of the main processor was assumed by the arm chip. N
 
 It should be noted that a channel is a software concept and hence, a single device can have multiple channels. Each channel is tied to endpoints, which are then tied to particular function callbacks. 
 
-![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/9e08142a-147c-4aed-8c1f-48e48a80a461)
+<img src=https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/9e08142a-147c-4aed-8c1f-48e48a80a461 width="400">
 
 When the ARM processor wants to communicate via the abovementioned channel, it populates the shared memory region associated with the channel and triggers and interrupt on the SHARC core via the TRU, notifying it about the change made. The SHARC core can now update its values and process the new changes accordingly. The inverse is also true when a SHARC core wants to communicate to the arm processor.
 
@@ -36,7 +36,7 @@ When a board is powered up, the following takes place:
 * The processors reads the bootrom and runs some pre-requisite tasks before each boot
 * The processor then loads the first stage bootloader(SPL) from a fixed memory address
 * SPL then passes the control to the second stage bootloader, or the full version of uboot in this case
-![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/5343408e-6fd5-4c8c-b539-116dd58dde1b)
+<img src=https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/5343408e-6fd5-4c8c-b539-116dd58dde1b width="400">
 
 After this point, there are two paths that the user can take:
 1. Let linux boot as normal
@@ -44,7 +44,7 @@ After this point, there are two paths that the user can take:
 2. Parse and Load the firmware for the SHARC core and run it
 > This will enable the MCAPI region to be populated by the SHARC core and will allow it to assume the role of "main"
 
-![image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/91878af4-f654-4d0d-bfb3-92e94b6763f8)
+<img src=https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/91878af4-f654-4d0d-bfb3-92e94b6763f8 width="800">
 
 
 NOTE: In both cases, the SHARC core is initialized by sending a binary to it and running it.
