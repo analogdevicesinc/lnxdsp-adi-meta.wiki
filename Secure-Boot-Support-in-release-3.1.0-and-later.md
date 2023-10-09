@@ -52,3 +52,10 @@ UBOOT_SIGN_KEYDIR = "/opt/adi-testkeys/"
 UBOOT_SIGN_KEYNAME = "dev"
 UBOOT_MKIMAGE_DTCOPTS = "-I dts -O dtb -p 2000"
 ```
+
+* Start building the Linux image
+
+```shell
+bitbake adsp-sc5xx-minimal 
+```
+
