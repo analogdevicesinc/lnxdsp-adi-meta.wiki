@@ -5,6 +5,7 @@
   * [3.0.0 Landing Page (wiki.analog.com)][3.0.0 landing page]
   * [3.1.0 Landing Page][3.1.0 landing page]
 * Documentation
+  * [RPMsg][rpmsg]
   * [RPMsg-Lite][rpmsg-lite]
   * [Configuring System Memory][system-memory-config]
 * [Examples][examples]
@@ -12,6 +13,7 @@
 
 [home]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki
 [examples]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Examples
+[rpmsg]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg
 [rpmsg-lite]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg%E2%80%90Lite
 [system-memory-config]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Configuring-System-Memory-When-Using-Linux-and-SHARC-Applications
 [faq]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Frequently-Asked-Questions
