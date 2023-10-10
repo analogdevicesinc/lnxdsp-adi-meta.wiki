@@ -40,9 +40,12 @@ When a board is powered up, the following takes place:
 
 After this point, there are two paths that the user can take:
 1. Let linux boot as normal
-> During initialization of the remoteproc driver, MCAPI region is populated, and the SHARC processor is initialized, forcing it to take the role of "sub"
+
+During initialization of the remoteproc driver, MCAPI region is populated, and the SHARC processor is initialized, forcing it to take the role of "sub"
+
 2. Parse and Load the firmware for the SHARC core and run it
-> This will enable the MCAPI region to be populated by the SHARC core and will allow it to assume the role of "main"
+
+This will enable the MCAPI region to be populated by the SHARC core and will allow it to assume the role of "main"
 
 <img src=https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/141642367/ddbfcefe-d151-4151-9201-e31f464c488b width="800">
 
