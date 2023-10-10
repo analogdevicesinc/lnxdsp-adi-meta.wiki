@@ -63,7 +63,9 @@ Since this is an introductory guide, it will only document the former approach. 
 
 ## RPMsg with yocto
 1. In your local.conf file, append the following: `INSTALL_IMAGE:append = " rpmsg-utils "`
-> NOTE: Make sure `DISTRO_FEATURES:append = " linux_only_audio "` is present in your local.conf
+
+| :memo:        | Make sure `DISTRO_FEATURES:append = " linux_only_audio "` is present in your local.conf       |
+|---------------|:------------------------|
 2. Booting into Linux, the following messages should be visible in the kernel boot log:<br>
 
 ```console
@@ -79,7 +81,9 @@ Since this is an introductory guide, it will only document the former approach. 
 [    2.220244] remoteproc remoteproc1: powering up core2-rproc
 [    2.228828] remoteproc remoteproc1: Booting fw image adi_adsp_core2_fw.ldr, size 3222
 ```
-> NOTE: As it can be seen, the first boot method (as documented above) is utilized here, where remoteproc is responsible for populating the MCAPI region, load and execute the required firmware into the SHARC cores.
+
+| :memo:        | As it can be seen, the first boot method (as documented above) is utilized here, where remoteproc is responsible for populating the MCAPI region, load and execute the required firmware into the SHARC cores.       |
+|---------------|:------------------------|
 
 ```console
 [    2.246718] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
@@ -93,7 +97,9 @@ Since this is an introductory guide, it will only document the former approach. 
 [    2.298370] remoteproc remoteproc0: remote processor core1-rproc is now up
 [    2.305218] remoteproc remoteproc1: remote processor core2-rproc is now up
 ```
-> NOTE: These messages indicate that RPMsg has now created channels dynamically with the SHARC cores using the virtio framework (establishing shared memory communication).
+
+| :memo:        | These messages indicate that RPMsg has now created channels dynamically with the SHARC cores using the virtio framework (establishing shared memory communication).       |
+|---------------|:------------------------|
 
 3. Run the following commands to bind an RPMsg device to the rpmsg-char driver:
 
@@ -110,7 +116,7 @@ root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 62
 
 4. Test the mechanism with an echo example
 
-```console
+```Shell
 root@adsp-sc598-som-ezkit:~# echo hello | rpmsg-xmit -n 5 /dev/rpmsg0
 hello => echo from Core1
 root@adsp-sc598-som-ezkit:~# echo hello | rpmsg-xmit -n 5 /dev/rpmsg1
