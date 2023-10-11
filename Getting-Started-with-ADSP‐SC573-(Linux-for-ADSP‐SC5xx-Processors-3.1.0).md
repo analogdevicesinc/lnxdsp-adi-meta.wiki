@@ -383,59 +383,6 @@ root@adsp-sc573-ezkit:~#
 
 ## Booting Linux Using SD Card
 
-### Setting up U-boot to boot from SD Card
-
-Setup Yocto for changes in U-boot
-
-```Shell
-devtool modify u-boot-adi
-```
-
-Edit ``workspace/source/u-boot-adi/arch/arm/dts/sc573.dtsi``
-
-```Shell
---- a/arch/arm/dts/sc573.dtsi
-+++ b/arch/arm/dts/sc573.dtsi
-@@ -60,8 +60,11 @@
- 			pinctrl-0 = <&mmc_defaults>;
- 			clocks = <&emmcclk>;
- 			clock-names = "core";
--			max-frequency = <50000000>;
--			bus-width = <8>;
-+			//max-frequency = <50000000>;
-+			max-frequency = <44000000>;
-+			no-1-8-v;
-+			//bus-width = <8>;
-+			bus-width = <4>;
- 			u-boot,dm-pre-reloc;
- 		};
- 	};
-@@ -203,7 +206,7 @@
- 		emmc {
- 			gpio-hog;
- 			gpios = <8 GPIO_ACTIVE_HIGH>;
--			output-low;
-+			output-high;
- 			line-name = "emmc-en";
- 			u-boot,dm-pre-reloc;
- 		};
-@@ -211,7 +214,7 @@
- 		emmc-som-en {
- 			gpio-hog;
- 			gpios = <9 GPIO_ACTIVE_HIGH>;
--			output-high;
-+			output-low;
- 			line-name = "emmc-som-en";
- 			u-boot,dm-pre-reloc;
- 		};
-```
-
-Rebuild U-boot in Yocto
-
-```Shell
-devtool build u-boot-adi
-```
-
 ### Formatting the SD Card
 In order to use an SD Card with Linux we need to prepare it by formatting it in the correct format. 
 This section of instructions requires you to correctly identify the SD Card and format the card. If you select the wrong drive you may cause irreversible damage to you Host PC. 
@@ -483,8 +430,8 @@ Set U-boot environment variables
 
 ```Shell
 => setenv mmcargs=setenv bootargs root=/dev/mmcblk0 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200
-=> setenv mmcboot=mmc rescan; run mmcload; bootm ${loadaddr} ${initramaddr};
-=> setenv mmcload 'ext4load mmc 0:1 ${initramaddr} /boot/${initramfile};ext4load mmc 0:1  ${loadaddr} /boot/${imagefile};'
+=> setenv mmcboot=mmc rescan; run mmcload; bootm ${loadaddr};
+=> setenv mmcload 'ext4load mmc 0:1  ${loadaddr} /boot/${imagefile};'
 => saveenv
 ```
 
@@ -496,53 +443,7 @@ run mmcboot
 
 The linux kernel will then boot up using the file system stored in SD card.
 
-### Booting rootfs from SD card
 
-Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
-
-```Shell
-devtool modify linux-adi
-```
-
-Modify build/workspace/source/linux-adi/arch/arm64/boot/dts/adi/sc573.dtsi 
-
-```Shell
-@@ -297,14 +297,14 @@ uart0-flow-en {
-                emmc {
-                        gpio-hog;
-                        gpios = <8 0x0>;
--                       output-low;
-+                       output-high;
-                        line-name = "emmc-en";
-                };
- 
-                emmc-som-en {
-                        gpio-hog;
-                        gpios = <9 0x0>;
--                       output-high;
-+                       output-low;
-                        line-name = "emmc-som-en";
-                };
-        };
-@@ -313,8 +313,9 @@ emmc-som-en {
- &mmc0{
-        pinctrl-names = "default";
-        pinctrl-0 = <&mmc0_8bgrp>;
--       bus-width = <8>;
--       max-frequency = <50000000>;
-+       bus-width = <4>;
-+       no-1-8-v;
-+       max-frequency = <44000000>;
-        non-removable;
-        status = "okay";
- };
-```
-Rebuild the Linux kernel
-```Shell
-devtool build linux-adi
-```
-
-Copy the new generated fitImage to boot folder on SD card. 
 
 ## Booting from SPI Flash
 
