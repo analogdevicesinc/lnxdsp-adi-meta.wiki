@@ -471,3 +471,140 @@ OK
 => 
 ```
 
+
+The U-Boot image, root filesystem and Linux kernel are now stored in QSPI. Adjust the BOOT MODE selector to **position 1** and press the RESET button, the board should boot into Linux.
+
+
+
+```Shell
+U-Boot SPL 2023.04 (Sep 21 2023 - 13:39:40 +0000)
+ADI Boot Mode: 0x1 (QSPI Master)
+Trying to boot from BOOTROM
+NOTICE:  BL31: v2.6(release):v2.6-7-g85b6e2a3a-dirty
+NOTICE:  BL31: Built : 03:30:41, Sep 15 2023
+
+
+U-Boot 2023.04 (Sep 21 2023 - 13:39:40 +0000)
+
+CPU:   ADSP ADSP-SC598-0.0 (spi slave boot)
+Model: ADI sc598-som-ezkit
+DRAM:  224 MiB
+Core:  142 devices, 22 uclasses, devicetree: embed
+MMC:   mmc@310C7000: 0
+Loading Environment from SPIFlash... SF: Detected is25lp512 with page size 256 Bytes, erase size 4 KiB, total 64 MiB
+OK
+In:    serial@0x31003000
+Out:   serial@0x31003000
+Err:   serial@0x31003000
+Net:   eth0: eth0
+Hit any key to stop autoboot:  0 
+SF: Detected is25lp512 with page size 256 Bytes, erase size 4 KiB, total 64 MiB
+device 0 offset 0x1a0000, size 0x85f28a
+SF: 8778378 bytes @ 0x1a0000 Read: OK
+## Loading kernel from FIT Image at 90000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... sha1,rsa2048:dev+ OK
+   Trying 'kernel-1' kernel subimage
+     Description:  Linux kernel
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x900000e0
+     Data Size:    6016729 Bytes = 5.7 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x9a200000
+     Entry Point:  0x9a200000
+     Hash algo:    sha1
+     Hash value:   5b3fd40ac12092c35dcbc719f2100a656d41b711
+     Sign algo:    sha1,rsa2048:dev
+     Sign value:   41d9bdc4f562f1d07ab91820ea8e67641caecc3de50ac2e2dcff1e9ea9bb21a4c95a0adfe001d1ca12ab2b59f5d3d0ac6af4c42b1a4971ffc98ab527d98a4c43b1b20678045480b3447f647fbef37e1f8f17db8cde9ce798ab372d8374
+   Verifying Hash Integrity ... sha1+ sha1,rsa2048:dev+ OK
+## Loading ramdisk from FIT Image at 90000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... sha1,rsa2048:dev+ OK
+   Trying 'ramdisk-3' ramdisk subimage
+     Description:  Initial Ram File System
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0x905c456c
+     Data Size:    2728254 Bytes = 2.6 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x9c000000
+     Entry Point:  0x9c000000
+     Hash algo:    sha1
+     Hash value:   c4497b927c79bb1e83721e65b5c8d3ff303e3fdb
+     Sign algo:    sha1,rsa2048:dev
+     Sign value:   58f64965beca3df7497ad756f18fd78a13fedd9e971286ad5c7fb9d6695c176ce4f75343d5388b667800f26be43765a5d5a580837d0aa808a53a238fb291a5f5c544771964847c73edf8c496324f06f170a800cb7db86628c37f18d621
+   Verifying Hash Integrity ... sha1+ sha1,rsa2048:dev+ OK
+   Loading ramdisk from 0x905c456c to 0x9c000000
+## Loading fdt from FIT Image at 90000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... sha1,rsa2048:dev+ OK
+   Trying 'fdt-2' fdt subimage
+     Description:  Flattened Device Tree Blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x905bd238
+     Data Size:    28890 Bytes = 28.2 KiB
+     Architecture: AArch64
+     Load Address: 0x99000000
+     Hash algo:    sha1
+     Hash value:   fcc1a1eb9d09961853352904131e04e9dfabe459
+     Sign algo:    sha1,rsa2048:dev
+     Sign value:   21072cdfe9076f2f8377557c19cfa62c821a7f7abb38f359935fdd05ed0e1098005edef4ba9a54283aa09937332d52313e43ef6b2907781002f6f0487f62de474a90dac68e428efcd7a92d5915c28f82347373a96585fe3673d4bd1119
+   Verifying Hash Integrity ... sha1+ sha1,rsa2048:dev+ OK
+   Loading fdt from 0x905bd238 to 0x99000000
+   Booting using the fdt blob at 0x99000000
+Working FDT set to 99000000
+   Uncompressing Kernel Image
+   Using Device Tree in place at 0000000099000000, end 000000009900a0d9
+Working FDT set to 99000000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 5.15.78-yocto-standard (oe-user@oe-host) (aarch64-adi_glibc-linux-gcc (GCC) 11.2.0, GNU ld (GNU Binutils) 2.38.20220313) #1 SMP PREEMPT Mon Oct 9 13:08:42 UTC 2023
+[    0.000000] Machine model: ADI 64-bit SC598 SOM EZ Kit
+
+...
+
+[  OK  ] Finished Record Runlevel Change in UTMP.
+
+
+     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@     
+     @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@            @@@@@@@@@@@@@@@@@@@
+     @@@@@@@@               @@@@@@@@@@@@@@@@
+     @@@@@@@@                   @@@@@@@@@@@@
+     @@@@@@@@                     @@@@@@@@@@
+     @@@@@@@@                        @@@@@@@
+     @@@@@@@@                     @@@@@@@@@@
+     @@@@@@@@                   @@@@@@@@@@@@
+     @@@@@@@@               @@@@@@@@@@@@@@@@
+     @@@@@@@@            @@@@@@@@@@@@@@@@@@@
+     @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+        Analog Devices Yocto Distribution
+                 www.analog.com
+              www.yoctoproject.org
+     
+     ***************************************
+     ************* PLEASE NOTE *************
+     ***************************************
+     * This is an evaluation system with   *
+     * default username/password           *
+     ***************************************
+     ******* NOT FIT FOR PRODUCTION ********
+     ***************************************
+
+adsp-sc598-som-ezkit login: 
+```
+The username is **root** and the password is **adi**.
+
+
