@@ -607,4 +607,84 @@ adsp-sc598-som-ezkit login:
 ```
 The username is **root** and the password is **adi**.
 
+## Program the secure boot key
 
+### Extract the Public key and copy it into the target
+
+* Dump the Key Pair to verify the content
+
+```shell
+openssl asn1parse -in testkey.der -inform der -dump         
+    0:d=0  hl=2 l= 119 cons: SEQUENCE          
+    2:d=1  hl=2 l=   1 prim: INTEGER           :01
+    5:d=1  hl=2 l=  32 prim: OCTET STRING      
+      0000 - 87 e8 15 3c a6 7a bf 82-2a 21 1f 27 6f 81 1a ae   ...<.z..*!.'o...
+      0010 - b2 cd e6 7d 03 a7 ab 1e-39 26 c0 57 97 b3 e2 54   ...}....9&.W...T
+   39:d=1  hl=2 l=  10 cons: cont [ 0 ]        
+   41:d=2  hl=2 l=   8 prim: OBJECT            :prime256v1
+   51:d=1  hl=2 l=  68 cons: cont [ 1 ]        
+   53:d=2  hl=2 l=  66 prim: BIT STRING        
+      0000 - 00 04 5a 06 5d 03 19 19-fe b5 ee 87 ed 47 6b 4e   ..Z.]........GkN
+      0010 - e6 c9 59 21 6f d0 11 fa-77 ae 6b 99 51 45 49 b9   ..Y!o...w.k.QEI.
+      0020 - ec 15 91 9c c0 0e 2e 3b-9f 44 c1 4f f6 a8 f8 0e   .......;.D.O....
+      0030 - a0 7d 6a d5 72 b4 5f 37-59 31 ef e8 bf 21 fd 76   .}j.r._7Y1...!.v
+      0040 - 47 47                                             GG 
+``` 
+
+* Extract the public key from the DER file `with dd`
+
+```shell
+dd if=testkey.der bs=1 count=64 skip=57 | xxd 
+00000000: 5a06 5d03 1919 feb5 ee87 ed47 6b4e e6c9  Z.]........GkN..
+00000010: 5921 6fd0 11fa 77ae 6b99 5145 49b9 ec15  Y!o...w.k.QEI...
+00000020: 919c c00e 2e3b 9f44 c14f f6a8 f80e a07d  .....;.D.O.....}
+64+0 records in
+64+0 records out
+00000030: 6ad5 72b4 5f37 5931 efe8 bf21 fd76 4747  j.r._7Y1...!.vGG
+64 bytes copied, 0.000160752 s, 398 kB/s
+```
+
+* Save the public key into a file
+
+```shell
+dd if=testkey.der bs=1 count=64 skip=57 > testkey_pub.bin 
+64+0 records in
+64+0 records out
+64 bytes copied, 0.000347221 s, 184 kB/s
+```
+
+* Copy `testkey_pub.bin` file to the target `with scp`, then flash it `with adiotp-cli`
+
+```shell
+scp testkey_pub.bin root@TARGET_IP:/tmp/testkey_pub.bin
+```
+
+### Program the key into the OTP flash memory
+
+``Terminal1: minicom``
+
+```shell
+cd /tmp
+cat testkey_pub.bin | adiotp-cli -s 12
+```
+
+* Print the key `with adiotp-cli` to verify it was programmed successfully 
+
+```shell
+adiotp-cli 12 | xxd
+00000000: 5a06 5d03 1919 feb5 ee87 ed47 6b4e e6c9  Z.]........GkN..
+00000010: 5921 6fd0 11fa 77ae 6b99 5145 49b9 ec15  Y!o...w.k.QEI...
+00000020: 919c c00e 2e3b 9f44 c14f f6a8 f80e a07d  .....;.D.O.....}
+00000030: 6ad5 72b4 5f37 5931 efe8 bf21 fd76 4747  j.r._7Y1...!.vGG
+root@adsp-sc598-som-ezkit:~#
+```
+
+* Another method to verify key programmation successfully
+
+```shell
+adiotp-cli 12 | sha256sum - /tmp/testkey_pub.bin 
+7c4888b77901b12b8fdd3f69e0124727286fcdc14a85214befc1fb181f273c59  -
+7c4888b77901b12b8fdd3f69e0124727286fcdc14a85214befc1fb181f273c59  /tmp/testkey_pub.bin
+```
+
+Bravo, You have successfully programmed the secure boot key. 
