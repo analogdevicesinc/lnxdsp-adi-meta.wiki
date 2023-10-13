@@ -525,12 +525,12 @@ Next, on the target, from u-boot, run the following command:
 => run nfsboot
 ......
 ......
-         Starting Update UTMP about System Runlevel Changes...
-[  OK  ] Started Update UTMP about System Runlevel Changes.
+         Starting Record Runlevel Change in UTMP...
+[  OK  ] Finished Record Runlevel Change in UTMP.
 
 
      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     @@@@@@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@     
      @@@@@@@@     @@@@@@@@@@@@@@@@@@@@@@@@@@
      @@@@@@@@        @@@@@@@@@@@@@@@@@@@@@@@
      @@@@@@@@            @@@@@@@@@@@@@@@@@@@
@@ -550,10 +550,19 @@ Next, on the target, from u-boot, run the following command:
         Analog Devices Yocto Distribution
                  www.analog.com
               www.yoctoproject.org
+     
+     ***************************************
+     ************* PLEASE NOTE *************
+     ***************************************
+     * This is an evaluation system with   *
+     * default username/password           *
+     ***************************************
+     ******* NOT FIT FOR PRODUCTION ********
+     ***************************************
 
-adsp-sc598-som-ezkit login: root
-Password: adi
-root@adsp-sc598-som-ezkit:~# 
+adsp-sc594-som-ezkit login: root
+Password: 
+root@adsp-sc594-som-ezkit:~#
 ```
 
 ## Booting Linux Using SD Card
