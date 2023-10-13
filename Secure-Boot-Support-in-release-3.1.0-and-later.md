@@ -252,7 +252,7 @@ Hit any key to stop autoboot:  0
 
 In the U-Boot console, set the IP address of the Linux PC that hosts the U-Boot loader files (``stage1-boot.ldr``, ``stage1-boot-unsigned.ldr``, ``stage2-boot.ldr``, ``stage2-boot-unsigned.ldr``) on TFTP.
 
-***Note:** We are going to use **stage1-boot-unsigned.ldr** and **stage2-boot-unsigned.ldr** to burn the secure boot key.
+**Note:** We are going to use **stage1-boot-unsigned.ldr** and **stage2-boot-unsigned.ldr** to boot the device then burn the secure boot key. This is needed only for the first time secure boot key burning. For the next flash you should use **stage1-boot.ldr** and **stage2-boot.ldr**
 
 ``Terminal1: minicom``
 
