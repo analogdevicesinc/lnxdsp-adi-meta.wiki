@@ -688,3 +688,53 @@ adiotp-cli 12 | sha256sum - /tmp/testkey_pub.bin
 ```
 
 Bravo, You have successfully programmed the secure boot key. 
+
+## Running OP-TEE applications
+
+* Reboot your device then run `xtest` (**TEE sanity test suite**)
+
+First of all, let's check the status of the `tee-supplicant` systemd service, then run the `xtest`. 
+
+```shell
+root@adsp-sc598-som-ezkit:~# systemctl status tee-supplicant
+* tee-supplicant.service - TEE Supplicant
+     Loaded: loaded (8;;file://adsp-sc598-som-ezkit/lib/systemd/system/tee-supplicant.service/lib/systemd/system/tee-supplicant.service8;;; enabled; vendor preset: enabled)
+     Active: active (running) since Sat 2023-10-14 11:39:35 UTC; 15min ago
+   Main PID: 258 (tee-supplicant)
+      Tasks: 1 (limit: 239)
+     Memory: 272.0K
+     CGroup: /system.slice/tee-supplicant.service
+             `-258 /usr/sbin/tee-supplicant
+
+Oct 14 11:39:35 adsp-sc598-som-ezkit systemd[1]: Started TEE Supplicant.
+root@adsp-sc598-som-ezkit:~# 
+```
+
+```shell
+root@adsp-sc598-som-ezkit:~# xtest
+Run test suite with level=0
+
+TEE test application started over default TEE instance
+######################################################
+#
+# regression
+#
+######################################################
+ 
+* regression_1001 Core self tests
+E/LD:  init_elf:439 sys_open_ta_bin(d96a5b40-c3e5-21e3-8794-1002a5d5c61b)
+E/TC:? 0 ldelf_init_with_ldelf:130 ldelf failed with res: 0xffff0008
+ - 1001 -   skip test, pseudo TA not found
+  regression_1001 OK
+
+...
+
+regression_8102 OK
+regression_8103 OK
++-----------------------------------------------------
+26175 subtests of which 0 failed
+93 test cases of which 0 failed
+0 test cases were skipped
+TEE test application done!
+root@adsp-sc598-som-ezkit:~# 
+```
