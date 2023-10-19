@@ -738,3 +738,42 @@ regression_8103 OK
 TEE test application done!
 root@adsp-sc598-som-ezkit:~# 
 ```
+
+## Load SHARC images from Linux
+
+### SHARC images signing 
+
+```shell
+/opt/analog/cces/2.11.1/adi_signtool -proc ADSP-SC598 sign -type BLp -algo ecdsa256 -infile adi_adsp_core1_fw.ldr -outfile adi_adsp_core1_fw_signed.ldr -prikey /opt/adi-testkeys/testkey.der
+/opt/analog/cces/2.11.1/adi_signtool -proc ADSP-SC598 sign -type BLp -algo ecdsa256 -infile adi_adsp_core2_fw.ldr -outfile adi_adsp_core2_fw_signed.ldr -prikey /opt/adi-testkeys/testkey.der
+``` 
+
+### Load SHARC images from Linux
+
+```shell
+root@adsp-sc598-som-ezkit:~# sharc-cli -z 0
+root@adsp-sc598-som-ezkit:~# sharc-cli -z 1
+root@adsp-sc598-som-ezkit:~# rmmod adi_rpmsg
+root@adsp-sc598-som-ezkit:~# sharc-cli -l ./adi_adsp_core1_fw_signed.ldr 0
+root@adsp-sc598-som-ezkit:~# sharc-cli -l ./adi_adsp_core2_fw_signed.ldr 1
+root@adsp-sc598-som-ezkit:~# sharc-cli -g 0
+root@adsp-sc598-som-ezkit:~# sharc-cli -g 1
+root@adsp-sc598-som-ezkit:~# modprobe adi_rpmsg
+[ 3086.967203] adi-rpmsg scb:core0-rpmsg@0x28240000: table TAG: AD-RESOURCE-TBL, Expected: AD-RESOURCE-TBL 
+[ 3086.976656] adi-rpmsg scb:core0-rpmsg@0x28240000: table VERSION: 1, Expedted: 1 
+[ 3086.989211] adi-rpmsg scb:core0-rpmsg@0x28240000: vrings in vdev-vring reserved-memory.
+[ 3086.999120] adi-rpmsg scb:core0-rpmsg@0x28240000: assigned reserved memory node vdev0buffer@20084000
+[ 3087.010222] adi-rpmsg scb:core0-rpmsg@0x28240000: msg buffers in memory-region.
+[ 3087.027271] adi-rpmsg scb:core1-rpmsg@0x28a40000: table TAG: AD-RESOURCE-TBL, Expected: AD-RESOURCE-TBL 
+[ 3087.044951] adi-rpmsg scb:core1-rpmsg@0x28a40000: table VERSION: 1, Expedted: 1 
+[ 3087.063102] adi-rpmsg scb:core1-rpmsg@0x28a40000: vrings in vdev-vring reserved-memory.
+[ 3087.080646] adi-rpmsg scb:core1-rpmsg@0x28a40000: assigned reserved memory node vdev0buffer@200A8000
+[ 3087.093916] adi-rpmsg scb:core1-rpmsg@0x28a40000: msg buffers in memory-region.
+[ 3087.119066] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
+[ 3087.126098] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0xa1
+[ 3087.135121] virtio_rpmsg_bus virtio1: creating channel sharc-echo addr 0x98
+[ 3087.142135] virtio_rpmsg_bus virtio1: creating channel sharc-echo-cap addr 0xa2
+[ 3087.149522] virtio_rpmsg_bus virtio1: rpmsg host is online
+[ 3087.159091] virtio_rpmsg_bus virtio0: rpmsg host is online
+root@adsp-sc598-som-ezkit:~# 
+```
