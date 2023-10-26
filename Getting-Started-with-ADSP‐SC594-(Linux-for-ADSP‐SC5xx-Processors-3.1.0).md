@@ -504,6 +504,12 @@ root@adsp-sc594-som-ezkit:~#
 
 The username is **root** and the password is **adi**.
 
+## Booting the minimal image from OSPI
+Repeat the steps to boot from QSPI, but do
+
+```Shell
+=> run update_ospi
+```
 
 ## Network Booting
 
