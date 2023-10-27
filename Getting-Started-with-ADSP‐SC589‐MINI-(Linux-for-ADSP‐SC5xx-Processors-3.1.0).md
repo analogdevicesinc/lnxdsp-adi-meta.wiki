@@ -593,7 +593,7 @@ mkdir ~/mnt
 sudo mount -t ext4 /dev/sdb1 ~/mnt
 sudo mkdir ~/mnt/boot
 sudo cp tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-ramdisk-adsp-sc589-mini.cpio.xz.u-boot ~/mnt/boot/ramdisk.cpio.xz.u-boot
-sudo cp tmp/deploy/images/adsp-sc589-mini/sc594-mini.dtb ~/mnt/boot/
+sudo cp tmp/deploy/images/adsp-sc589-mini/sc589-mini.dtb ~/mnt/boot/
 sudo cp tmp/deploy/images/adsp-sc589-mini/fitImage ~/mnt/boot/
 sudo tar -xf tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-minimal-adsp-sc589-mini.tar.xz -C ~/mnt
 sudo umount ~/mnt
