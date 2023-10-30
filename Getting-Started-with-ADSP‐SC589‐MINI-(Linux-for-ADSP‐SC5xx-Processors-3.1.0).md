@@ -608,8 +608,8 @@ sudo umount ~/mnt
 To boot from ADSP-SC589-MINI run in u-boot
 
 ```Shell
-=> setenv usbload 'ext4load usb 0 ${initramaddr} /boot/${initramfile}; ext4load usb 0 ${loadaddr} /boot/${imagefile};'
-=> setenv usbboot 'usb start; run usbload; run ramargs; bootm ${loadaddr} ${initramaddr};'
+=> setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
+=> setenv usbboot 'usb start; run usbload; run ramargs; bootm ${loadaddr};'
 => run usbboot
 ```
 
@@ -618,7 +618,7 @@ To boot from ADSP-SC589-MINI run in u-boot
 Follow the step how to setup USB stick in chapter above. Set environment variables in U-boot
 
 ```Shell
-=> setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
+=> setenv usbargs 'setenv bootargs root=/dev/sda rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
 => setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
 => setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
 ```
