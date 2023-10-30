@@ -567,10 +567,6 @@ run mmcboot
 
 The linux kernel will then boot up using the file system stored in SD card.
 
-### Booting rootfs from SD card
-
-Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
-
 ## Booting Linux from USB Mass Storage
 
 ### Formatting USB stick
