@@ -280,7 +280,7 @@ If your network **does NOT support** DHCP, run:
 
 Where ``<ADDR>`` is the IP address you want to assign.
 
-| :memo:        | If flashing a board that had been previously programmed, it's good to erase the whole flash before as sometimes previous U-Boot installations might leave remnants. You can do that by typing ``=> sf probe ${sfdev}; sf erase 0 0x4000000`` on the U-Boot prompt before proceeding to the following instructions |
+| :memo:        | If flashing a board that had been previously programmed, it's good to erase the whole flash before as sometimes previous U-Boot installations might leave remnants. You can do that by typing ``=> run erase_spi`` on the U-Boot prompt before proceeding to the following instructions |
 |---------------|:------------------------|
 
 Next, run the U-Boot update command to copy the U-Boot loader files from the host PC to the target board, and write it into flash:
