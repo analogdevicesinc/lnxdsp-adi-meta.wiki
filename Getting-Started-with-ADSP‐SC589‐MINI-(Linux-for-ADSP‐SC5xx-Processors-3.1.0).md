@@ -348,7 +348,7 @@ If your network **supports** DHCP, run:
 ```
 <details closed>
   <summary>If your network does NOT support DHCP</summary>
-in the U-Boot console configure the board IP address you want the board to be assigned with (`<IPADDR>`) and remove "`dhcp;`" from the "`init_ethernet`" command.
+in the U-Boot console configure the board IP address you want the board to be assigned with (IPADDR) and remove "dhcp;" from the "init_ethernet" command.
 
 ```Shell
 => setenv ipaddr <IPADDR>
