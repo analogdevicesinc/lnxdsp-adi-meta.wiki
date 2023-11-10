@@ -416,8 +416,10 @@ sudo mkfs.ext4 /dev/sdb1
 Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
 
 ```Shell
+sudo mkdir /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
 sudo mkdir /mnt/boot
-sudo cp tmp/deploy/images/adsp-sc589-ezkit/adsp-sc5xx-ramdisk-adsp-sc589-ezkit.cpio.xz /mnt/boot/ramdisk.cpio.xz.u-boot
+sudo cp tmp/deploy/images/adsp-sc589-ezkit/adsp-sc5xx-ramdisk-adsp-sc589-ezkit.cpio.xz /mnt/boot/adsp-sc5xx-ramdisk-adsp-sc589-ezkit.cpio.xz.u-boot
 sudo cp tmp/deploy/images/adsp-sc589-ezkit/sc589-ezkit.dtb /mnt/boot/
 sudo cp tmp/deploy/images/adsp-sc589-ezkit/fitImage /mnt/boot/
 sudo tar -xf tmp/deploy/images/adsp-sc589-ezkit/adsp-sc5xx-minimal-adsp-sc589-ezkit.tar.xz -C /mnt
@@ -449,53 +451,6 @@ The linux kernel will then boot up using the file system stored in SD card.
 | :memo:        | You can manually change the default boot method U-Boot is going to use upon the next restart and on. To do this, type `=> edit bootcmd`, erase the current boot method and type in your preferred one. E.g. `edit: run spiboot`, erase `spiboot` and type `mmcboot`, `usbboot` or another boot method command of preference, and hit 'Enter'. Save the change by typing `saveenv` and hit 'Enter'. U-Boot will now boot using the SD card if left uninterrupted when loaded upon subsequent boots |
 |---------------|:------------------------|
 
-### Booting rootfs from SD card
-
-Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
-
-```Shell
-devtool modify linux-adi
-```
-
-Modify build/workspace/source/linux-adi/arch/arm64/boot/dts/adi/sc589.dtsi 
-
-```Shell
-@@ -297,14 +297,14 @@ uart0-flow-en {
-                emmc {
-                        gpio-hog;
-                        gpios = <8 0x0>;
--                       output-low;
-+                       output-high;
-                        line-name = "emmc-en";
-                };
- 
-                emmc-som-en {
-                        gpio-hog;
-                        gpios = <9 0x0>;
--                       output-high;
-+                       output-low;
-                        line-name = "emmc-som-en";
-                };
-        };
-@@ -313,8 +313,9 @@ emmc-som-en {
- &mmc0{
-        pinctrl-names = "default";
-        pinctrl-0 = <&mmc0_8bgrp>;
--       bus-width = <8>;
--       max-frequency = <50000000>;
-+       bus-width = <4>;
-+       no-1-8-v;
-+       max-frequency = <44000000>;
-        non-removable;
-        status = "okay";
- };
-```
-Rebuild the Linux kernel
-```Shell
-devtool build linux-adi
-```
-
-Copy the new generated fitImage to boot folder on SD card. 
 
 ## Booting Linux from USB Mass Storage
 
