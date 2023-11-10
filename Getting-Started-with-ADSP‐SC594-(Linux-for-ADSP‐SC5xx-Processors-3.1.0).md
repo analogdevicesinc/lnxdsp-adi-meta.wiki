@@ -357,13 +357,16 @@ If your network **supports** DHCP, run:
 ```
 <details closed>
   <summary>If your network does NOT support DHCP</summary>
-in the U-Boot console configure the board IP address and remove "run init_ethernet;" from the "start_update_spi" command.
+in the U-Boot console configure the board IP address you want the board to be assigned with (`<IPADDR>`) and remove "`dhcp;`" from the "`init_ethernet`" command.
 
 ```Shell
 => setenv ipaddr <IPADDR>
-=> edit start_update_spi
-=> edit: <remove "run init_ethernet;" from here> sf probe ${sfdev}; sf erase 0 ${sfsize}; run update_spi_uboot; run update_spi_fit; run update_spi_rfs; sleep 3; saveenv
+=> edit init_ethernet
+=> edit: mii info; <remove "dhcp;" from here>; setenv serverip ${tftpserverip};
+=> saveenv
 ```
+
+i.e. `init_ethernet` should now be `init_ethernet=mii info; setenv serverip ${tftpserverip};`, where prior to this change it was `init_ethernet=mii info; dhcp; setenv serverip ${tftpserverip};`
 
 After editing ``start_update_spi``, proceed to running as ``update_spi``, as above.
 </details>
