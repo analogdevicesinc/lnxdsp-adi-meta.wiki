@@ -386,60 +386,6 @@ root@adsp-sc584-ezkit:~#
 ```
 
 ## Booting Linux Using SD Card
-
-### Setting up U-boot to boot from SD Card
-
-Setup Yocto for changes in U-boot
-
-```Shell
-devtool modify u-boot-adi
-```
-
-Edit ``workspace/source/u-boot-adi/arch/arm/dts/sc584.dtsi``
-
-```Shell
---- a/arch/arm/dts/sc584.dtsi
-+++ b/arch/arm/dts/sc584.dtsi
-@@ -60,8 +60,11 @@
- 			pinctrl-0 = <&mmc_defaults>;
- 			clocks = <&emmcclk>;
- 			clock-names = "core";
--			max-frequency = <50000000>;
--			bus-width = <8>;
-+			//max-frequency = <50000000>;
-+			max-frequency = <44000000>;
-+			no-1-8-v;
-+			//bus-width = <8>;
-+			bus-width = <4>;
- 			u-boot,dm-pre-reloc;
- 		};
- 	};
-@@ -203,7 +206,7 @@
- 		emmc {
- 			gpio-hog;
- 			gpios = <8 GPIO_ACTIVE_HIGH>;
--			output-low;
-+			output-high;
- 			line-name = "emmc-en";
- 			u-boot,dm-pre-reloc;
- 		};
-@@ -211,7 +214,7 @@
- 		emmc-som-en {
- 			gpio-hog;
- 			gpios = <9 GPIO_ACTIVE_HIGH>;
--			output-high;
-+			output-low;
- 			line-name = "emmc-som-en";
- 			u-boot,dm-pre-reloc;
- 		};
-```
-
-Rebuild U-boot in Yocto
-
-```Shell
-devtool build u-boot-adi
-```
-
 ### Formatting the SD Card
 In order to use an SD Card with Linux we need to prepare it by formatting it in the correct format. 
 This section of instructions requires you to correctly identify the SD Card and format the card. If you select the wrong drive you may cause irreversible damage to you Host PC. 
@@ -469,14 +415,15 @@ sudo mkfs.ext4 /dev/sdb1
 Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
 
 ```Shell
-mkdir ~/mnt
-sudo mount -t ext4 /dev/sdb1 ~/mnt
-sudo mkdir ~/mnt/boot
-sudo cp tmp/deploy/images/adsp-sc584-ezkit/adsp-sc5xx-ramdisk-adsp-sc584-ezkit.cpio.xz.u-boot ~/mnt/boot/ramdisk.cpio.xz.u-boot
-sudo cp tmp/deploy/images/adsp-sc584-ezkit/sc594-ezkit.dtb ~/mnt/boot/
-sudo cp tmp/deploy/images/adsp-sc584-ezkit/fitImage ~/mnt/boot/
-sudo tar -xf tmp/deploy/images/adsp-sc584-ezkit/adsp-sc5xx-minimal-adsp-sc584-ezkit.tar.xz -C ~/mnt
-sudo umount ~/mnt
+sudo mkdir /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
+sudo mkdir /mnt/boot
+sudo cp tmp/deploy/images/adsp-sc584-ezkit/adsp-sc5xx-ramdisk-adsp-sc584-ezkit.cpio.xz /mnt/boot/adsp-sc5xx-ramdisk-adsp-sc584-ezkit.cpio.xz.u-boot
+sudo cp tmp/deploy/images/adsp-sc584-ezkit/sc584-ezkit.dtb /mnt/boot/
+sudo cp tmp/deploy/images/adsp-sc584-ezkit/fitImage /mnt/boot/
+sudo tar -xf tmp/deploy/images/adsp-sc584-ezkit/adsp-sc5xx-minimal-adsp-sc584-ezkit.tar.xz -C /mnt
+sudo umount /mnt
+
 ```
 
 The file system and kernel image are now installed on to the SD Card. The SD Card can now be safely removed from the Host PC.
@@ -486,9 +433,9 @@ The file system and kernel image are now installed on to the SD Card. The SD Car
 Set U-boot environment variables
 
 ```Shell
-=> setenv mmcargs=setenv bootargs root=/dev/mmcblk0 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200
-=> setenv mmcboot=mmc rescan; run mmcload; bootm ${loadaddr} ${initramaddr};
-=> setenv mmcload 'ext4load mmc 0:1 ${initramaddr} /boot/${initramfile};ext4load mmc 0:1  ${loadaddr} /boot/${imagefile};'
+=> setenv mmcargs 'setenv bootargs root=/dev/mmcblk0p1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
+=> setenv mmcboot 'mmc rescan; run mmcload; run mmcargs; bootm ${loadaddr};'
+=> setenv mmcload 'ext4load mmc 0:1 ${loadaddr} /boot/${imagefile};'
 => saveenv
 ```
 
