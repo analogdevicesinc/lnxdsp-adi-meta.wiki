@@ -632,10 +632,13 @@ To boot from ADSP-SC594-EZKIT run in u-boot
 => setenv usbload 'ext4load usb 0:1 ${loadaddr} /boot/${imagefile};'
 => setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
 ```
-
+Added 'edit bootcmd' bubble
 And type to boot
 ```Shell
 => run usbboot
 ```
 
 Now the rootfs is set to your USB stick and amount of space equals of size of partition on USB stick. 
+
+| :memo:        | You can manually change the default boot method U-Boot is going to use upon the next restart and on. To do this, type `=> edit bootcmd`, erase the current boot method and type in your preferred one. E.g. `edit: run spiboot`, erase `spiboot` and type `usbboot` or another boot method command of preference, and hit 'Enter'. Save the change by typing `saveenv` and hit 'Enter'. U-Boot will now boot using USB Mass Storage if left uninterrupted when loaded upon subsequent boots |
+|---------------|:------------------------|
