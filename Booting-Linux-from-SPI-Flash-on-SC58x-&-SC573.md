@@ -231,12 +231,16 @@ If your network **supports** DHCP, run:
 => dhcp
 ```
 
-If your network **does NOT support** DHCP, run:
+If your network **does NOT support** DHCP, in the U-Boot console configure the board IP address you want the board to be assigned with (`<IPADDR>`) and remove "`dhcp;`" from the "`init_ethernet`" command: 
+
 ```Shell
-=> set ipaddr <ADDR>
+=> setenv ipaddr <IPADDR>
+=> edit init_ethernet
+=> edit: mii info; <remove "dhcp;" from here>; setenv serverip ${tftpserverip};
+=> saveenv
 ```
 
-Where ``<ADDR>`` is the IP address you want to assign.
+i.e. `init_ethernet` should now be `init_ethernet=mii info; setenv serverip ${tftpserverip};`, where prior to this change it was `init_ethernet=mii info; dhcp; setenv serverip ${tftpserverip};`
 
 | :memo:        | If flashing a board that had been previously programmed, it's good to erase the whole flash before as sometimes previous U-Boot installations might leave remnants. You can do that by typing ``=> sf probe ${sfdev}; sf erase 0 0x4000000`` on the U-Boot prompt before proceeding to the following instructions |
 |---------------|:------------------------|
