@@ -496,6 +496,9 @@ run mmcboot
 
 The linux kernel will then boot up using the file system stored in SD card.
 
+| :memo:        | You can manually change the default boot method U-Boot is going to use upon the next restart and on. To do this, type `=> edit bootcmd`, erase the current boot method and type in your preferred one. E.g. `edit: run spiboot`, erase `spiboot` and type `mmcboot`, `usbboot` or another boot method command of preference, and hit 'Enter'. Save the change by typing `saveenv` and hit 'Enter'. U-Boot will now boot using the SD card if left uninterrupted when loaded upon subsequent boots |
+|---------------|:------------------------|
+
 ### Booting rootfs from SD card
 
 Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
