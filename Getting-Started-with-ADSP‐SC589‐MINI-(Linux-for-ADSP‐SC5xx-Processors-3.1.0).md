@@ -543,14 +543,14 @@ sudo mkfs.ext4 /dev/sdb1
 Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
 
 ```Shell
-mkdir ~/mnt
-sudo mount -t ext4 /dev/sdb1 ~/mnt
-sudo mkdir ~/mnt/boot
-sudo cp tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-ramdisk-adsp-sc589-mini.cpio.xz ~/mnt/boot/ramdisk.cpio.xz.u-boot
-sudo cp tmp/deploy/images/adsp-sc589-mini/sc589-mini.dtb ~/mnt/boot/
-sudo cp tmp/deploy/images/adsp-sc589-mini/fitImage ~/mnt/boot/
-sudo tar -xf tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-minimal-adsp-sc589-mini.tar.xz -C ~/mnt
-sudo umount ~/mnt
+mkdir /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
+sudo mkdir /mnt/boot
+sudo cp tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-ramdisk-adsp-sc589-mini.cpio.xz /mnt/boot/ramdisk.cpio.xz.u-boot
+sudo cp tmp/deploy/images/adsp-sc589-mini/sc589-mini.dtb /mnt/boot/
+sudo cp tmp/deploy/images/adsp-sc589-mini/fitImage /mnt/boot/
+sudo tar -xf tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-minimal-adsp-sc589-mini.tar.xz -C /mnt
+sudo umount /mnt
 ```
 
 The file system and kernel image are now installed on to the SD Card. The SD Card can now be safely removed from the Host PC.
