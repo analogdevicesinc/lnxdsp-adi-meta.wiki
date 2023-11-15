@@ -623,8 +623,8 @@ sudo mkfs.ext4 -F /dev/sda1
 mkdir /tmp/usb
 sudo mount -t ext4 /dev/sda1 /tmp/usb
 sudo mkdir /tmp/usb/boot
-sudo cp -v ./tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tmp/usb/boot
-sudo tar -C /tmp/usb/ -xf ./tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz 
+sudo cp -v ./tmp/deploy/images/adsp-sc594-som-ezkit/fitImage /tmp/usb/boot
+sudo tar -C /tmp/usb/ -xf ./tmp/deploy/images/adsp-sc594-som-ezkit/adsp-sc5xx-minimal-adsp-sc594-som-ezkit.tar.xz 
 sync
 sudo umount /tmp/usb
 ```
@@ -636,7 +636,7 @@ To boot from ADSP-SC594-EZKIT run in u-boot
 
 ```Shell
 => setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200 vmalloc=512M'
-=> setenv usbload 'ext4load usb 0:1 ${loadaddr} /boot/${imagefile};'
+=> setenv usbload 'ext4load usb 0:0 ${loadaddr} /boot/${imagefile};'
 => setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
 ```
 Added 'edit bootcmd' bubble
