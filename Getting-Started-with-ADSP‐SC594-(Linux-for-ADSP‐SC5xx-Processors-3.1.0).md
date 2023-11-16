@@ -636,7 +636,7 @@ To boot from ADSP-SC594-EZKIT run in u-boot
 
 ```Shell
 => setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200 vmalloc=512M'
-=> setenv usbload 'ext4load usb 0:0 ${loadaddr} /boot/${imagefile};'
+=> setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
 => setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
 ```
 Added 'edit bootcmd' bubble
