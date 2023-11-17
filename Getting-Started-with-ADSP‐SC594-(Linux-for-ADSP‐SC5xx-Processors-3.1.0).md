@@ -629,7 +629,7 @@ sudo umount /mnt
 Now, on U-Boot, set the following environment variablesL
 
 ```Shell
-=> setenv usbargs 'setenv bootargs root=/dev/sda rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
+=> setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
 => setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
 => setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
 ```
