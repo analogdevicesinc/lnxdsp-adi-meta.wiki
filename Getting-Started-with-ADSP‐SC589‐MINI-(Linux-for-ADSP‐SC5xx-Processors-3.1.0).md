@@ -560,9 +560,9 @@ The file system and kernel image are now installed on to the SD Card. The SD Car
 Set U-boot environment variables
 
 ```Shell
-=> setenv mmcargs 'setenv bootargs root=/dev/mmcblk0 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
+=> setenv mmcargs 'setenv bootargs root=/dev/mmcblk0p1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
 => setenv mmcboot 'mmc rescan; run mmcload; run mmcargs; bootm ${loadaddr};'
-=> setenv mmcload 'ext4load mmc 0:0 ${loadaddr} /boot/${imagefile};'
+=> setenv mmcload 'ext4load mmc 0:1 ${loadaddr} /boot/${imagefile};'
 => saveenv
 ```
 
@@ -627,7 +627,7 @@ To boot from ADSP-SC589-MINI run in u-boot
 Follow the step how to setup USB stick in chapter above. Set environment variables in U-boot
 
 ```Shell
-=> setenv usbargs 'setenv bootargs root=/dev/sda rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
+=> setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
 => setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
 => setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
 ```
