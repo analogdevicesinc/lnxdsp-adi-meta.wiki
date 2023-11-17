@@ -447,6 +447,67 @@ run mmcboot
 
 The linux kernel will then boot up using the file system stored in SD card.
 
+## Booting Linux from USB Mass Storage
+
+### Formatting the USB storage device
+The first step is to format the USB stick to a format that U-Boot supports. 
+
+To do this, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device.
+
+| :memo:        | You can use ``sudo fdisk -l`` to list the available devices and partitions, in order to locate the USB device.  |
+|---------------|:------------------------|
+
+```Shell
+sudo fdisk /dev/sdb
+/* Create primary partition 1, 256M size*/
+Command (m for help): n
+Select (default p): p
+Partition number (1-4, default 1): 1
+First sector (2048-3887103, default 2048): PRESS ENTER
+Last sector, +sectors or +size{K,M,G} (2048-3887103, default 3887103): PRESS ENTER
+
+/* Save partition */
+Command (m for help): w
+```
+
+Now that the storage device is partitioned, you need to format it to ext4:
+
+```Shell
+sudo mkfs.ext4 /dev/sdb1
+```
+
+### Writing the Kernel and rootFS to the USB storage device
+
+Mount the device to a directory of your liking in your host machine (in the example, ``/mnt``), and run the following commands which will uncompress the root file system and then store the kernel image under ``/boot`` inside it.
+
+```Shell
+sudo mkdir /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
+sudo mkdir /mnt/boot
+sudo tar -xf tmp/deploy/images/adsp-sc573-ezkit/adsp-sc5xx-minimal-adsp-sc573-ezkit.tar.xz -C /mnt
+sudo cp tmp/deploy/images/adsp-sc573-ezkit/fitImage /mnt/boot/
+sudo umount /mnt
+```
+
+
+### Booting from the USB storage device
+
+Now, on U-Boot, set the following environment variablesL
+
+```Shell
+=> setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
+=> setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
+=> setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
+```
+
+And type to boot
+```Shell
+=> run usbboot
+```
+
+Now the rootfs is set to be your USB storage device, and the amount of space is the size of the partition created earlier on the device. 
+
+
 | :memo:        | You can manually change the default boot method U-Boot is going to use upon the next restart and on. To do this, type `=> edit bootcmd`, erase the current boot method and type in your preferred one. E.g. `edit: run spiboot`, erase `spiboot` and type `mmcboot` or another boot method command of preference, and hit 'Enter'. Save the change by typing `saveenv` and hit 'Enter'. U-Boot will now boot using the SD card if left uninterrupted when loaded upon subsequent boots |
 |---------------|:------------------------|
 
