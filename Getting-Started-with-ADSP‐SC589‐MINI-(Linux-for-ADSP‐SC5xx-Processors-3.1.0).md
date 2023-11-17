@@ -579,10 +579,13 @@ The linux kernel will then boot up using the file system stored in SD card.
 
 ## Booting Linux from USB Mass Storage
 
-### Formatting USB stick
-First step is to format USB stick to U-Boot supported formats. 
+### Formatting the USB storage device
+The first step is to format the USB stick to a format that U-Boot supports. 
 
-To format the USB stick, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device. 
+To do this, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device.
+
+| :memo:        | You can use ``sudo fdisk -l`` to list the available devices and partitions, in order to locate the USB device.  |
+|---------------|:------------------------|
 
 ```Shell
 sudo fdisk /dev/sdb
@@ -597,34 +600,29 @@ Last sector, +sectors or +size{K,M,G} (2048-3887103, default 3887103): PRESS ENT
 Command (m for help): w
 ```
 
-Format the USB stick to EXT4 filesystem
+Now that the storage device is partitioned, you need to format it to ext4:
+
 ```Shell
 sudo mkfs.ext4 /dev/sdb1
 ```
-### Writing kernel and rootfs image to USB Mass Storage
+
+### Writing the Kernel and rootFS to the USB storage device
+
+Mount the device to a directory of your liking in your host machine (in the example, ``/mnt``), and run the following commands which will uncompress the root file system and then store the kernel image under ``/boot`` inside it.
 
 ```Shell
-mkdir ~/mnt
-sudo mount -t ext4 /dev/sdb1 ~/mnt
-sudo mkdir ~/mnt/boot
-sudo tar -xf tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-minimal-adsp-sc589-mini.tar.xz -C ~/mnt
-sudo cp tmp/deploy/images/adsp-sc589-mini/fitImage ~/mnt/boot/
-sudo umount ~/mnt
+sudo mkdir /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
+sudo mkdir /mnt/boot
+sudo tar -xf tmp/deploy/images/adsp-sc589-mini/adsp-sc5xx-minimal-adsp-sc589-mini.tar.xz -C /mnt
+sudo cp tmp/deploy/images/adsp-sc589-mini/fitImage /mnt/boot/
+sudo umount /mnt
 ```
 
-### Booting Linux from the USB Mass Storage device
 
-To boot from ADSP-SC589-MINI run in u-boot
+### Booting from the USB storage device
 
-```Shell
-=> setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
-=> setenv usbboot 'usb start; run usbload; run ramargs; bootm ${loadaddr};'
-=> run usbboot
-```
-
-### Booting rootfs from USB Mass Storage
-
-Follow the step how to setup USB stick in chapter above. Set environment variables in U-boot
+Now, on U-Boot, set the following environment variablesL
 
 ```Shell
 => setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
@@ -637,4 +635,4 @@ And type to boot
 => run usbboot
 ```
 
-Now the rootfs is set to your USB stick and amount of space equals of size of partition on USB stick.
+Now the rootfs is set to be your USB storage device, and the amount of space is the size of the partition created earlier on the device.
