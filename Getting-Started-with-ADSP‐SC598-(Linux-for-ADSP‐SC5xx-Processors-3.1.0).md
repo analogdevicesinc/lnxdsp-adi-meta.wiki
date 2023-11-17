@@ -670,60 +670,54 @@ The Linux kernel will then boot up using the file system stored in SD card.
 
 ## Booting Linux from USB Mass Storage
 
-### Formatting USB stick
-First step is to format USB stick to U-Boot supported formats. 
+### Formatting the USB storage device
+The first step is to format the USB stick to a format that U-Boot supports. 
 
-To format the USB stick, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sda``. Ensure that you change these commands to use your device. 
+To do this, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device.
+
+| :memo:        | You can use ``sudo fdisk -l`` to list the available devices and partitions, in order to locate the USB device.  |
+|---------------|:------------------------|
 
 ```Shell
-sudo parted /dev/sda 
-GNU Parted 3.3
-Using /dev/sda
-Welcome to GNU Parted! Type 'help' to view a list of commands.
-(parted) mklabel msdos                                                    
-Warning: The existing disk label on /dev/sda will be destroyed and all data on this disk will be lost. Do you want to continue?
-Yes/No? Yes                                                               
-(parted) mkpart primary ext4 0 16000MB                                    
-Warning: The resulting partition is not properly aligned for best performance: 1s % 2048s != 0s
-Ignore/Cancel? Ignore                                                     
-(parted) print                                                            
-Model: Kingston DataTraveler 3.0 (scsi)
-Disk /dev/sda: 30.9GB
-Sector size (logical/physical): 512B/512B
-Partition Table: msdos
-Disk Flags: 
+sudo fdisk /dev/sdb
+/* Create primary partition 1, 256M size*/
+Command (m for help): n
+Select (default p): p
+Partition number (1-4, default 1): 1
+First sector (2048-3887103, default 2048): PRESS ENTER
+Last sector, +sectors or +size{K,M,G} (2048-3887103, default 3887103): PRESS ENTER
 
-Number  Start  End     Size    Type     File system  Flags
- 1      512B   16.0GB  16.0GB  primary  ext4         lba
-
-(parted) q                                                                
-Information: You may need to update /etc/fstab.
+/* Save partition */
+Command (m for help): w
 ```
 
-Format the USB stick to EXT4 filesystem
-```Shell
-sudo mkfs.ext4 -F /dev/sda1
-```
-### Writing fitImage and rootfs image to USB Mass Storage
+Now that the storage device is partitioned, you need to format it to ext4:
 
 ```Shell
-mkdir /tmp/usb
-sudo mount -t ext4 /dev/sda1 /tmp/usb
-sudo mkdir /tmp/usb/boot
-sudo cp -v ./tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tmp/usb/boot
-sudo tar -C /tmp/usb/ -xf ./tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz
-sync
-sudo umount /tmp/usb
+sudo mkfs.ext4 /dev/sdb1
+```
+
+### Writing the Kernel and rootFS to the USB storage device
+
+Mount the device to a directory of your liking in your host machine (in the example, ``/mnt``), and run the following commands which will uncompress the root file system and then store the kernel image under ``/boot`` inside it.
+
+```Shell
+sudo mkdir /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
+sudo mkdir /mnt/boot
+sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz -C /mnt
+sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /mnt/boot/
+sudo umount /mnt
 ```
 
 
-### Booting Linux from the USB Mass Storage device
+### Booting from the USB storage device
 
- Set environment variables in U-boot
+Now, on U-Boot, set the following environment variablesL
 
 ```Shell
-=> setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200 vmalloc=512M'
-=> setenv usbload 'ext4load usb 0:1 ${loadaddr} /boot/${imagefile};'
+=> setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
+=> setenv usbload 'ext4load usb 0 ${loadaddr} /boot/${imagefile};'
 => setenv usbboot 'usb start; run usbload; run usbargs; bootm ${loadaddr};'
 ```
 
@@ -732,4 +726,4 @@ And type to boot
 => run usbboot
 ```
 
-Now the rootfs is set to your USB stick and amount of space equals of size of partition on USB stick. 
+Now the rootfs is set to be your USB storage device, and the amount of space is the size of the partition created earlier on the device. 
