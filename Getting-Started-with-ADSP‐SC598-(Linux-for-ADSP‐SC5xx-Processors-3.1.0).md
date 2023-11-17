@@ -595,75 +595,65 @@ bitbake adsp-sc5xx-minimal -c cleanall && bitbake adsp-sc5xx-minimal -f
 
 ### Formatting the SD Card
 In order to use an SD Card with Linux we need to prepare it by formatting it in the correct format. 
-This section of instructions requires you to correctly identify the SD Card and format the card. If you select the wrong drive you may cause irreversible damage to you Host PC. 
-To format the SD Card, follow the commands below. The example code in this section assumes that the SD Card device is reported to be /dev/sdb. Ensure that you change these commands to use your device.
+To do this, follow the commands below. The example code in this section assumes that the SD Card is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device.
+
+| :memo:        | You can use ``sudo fdisk -l`` to list the available devices and partitions, in order to locate the USB device.  |
+|---------------|:------------------------|
 
 ```Shell
-sudo parted /dev/sda  
-GNU Parted 3.3
-Using /dev/sda
-Welcome to GNU Parted! Type 'help' to view a list of commands.
-(parted) mklabel msdos                                                    
-Warning: The existing disk label on /dev/sda will be destroyed and all data on this disk will be lost.
-Do you want to continue?
-Yes/No? Yes                                                               
-(parted) mkpart primary ext4 0 16000MB                                    
-Warning: The resulting partition is not properly aligned for best performance: 1s % 2048s != 0s
-Ignore/Cancel? Ignore                                                     
-(parted) print                                                            
-Model: Generic STORAGE DEVICE (scsi)
-Disk /dev/sda: 31.9GB
-Sector size (logical/physical): 512B/512B
-Partition Table: msdos
-Disk Flags: 
+sudo fdisk /dev/sdb
+/* Create primary partition 1, 256M size*/
+Command (m for help): n
+Select (default p): p
+Partition number (1-4, default 1): 1
+First sector (2048-3887103, default 2048): PRESS ENTER
+Last sector, +sectors or +size{K,M,G} (2048-3887103, default 3887103): PRESS ENTER
 
-Number  Start  End     Size    Type     File system  Flags
- 1      512B   16.0GB  16.0GB  primary  ext4         lba
-
-(parted) q                                                                
-Information: You may need to update /etc/fstab.
+/* Save partition */
+Command (m for help): w
 ```
 
-Format the SD card to ext4 file system
+Now that the storage device is partitioned, you need to format it to ext4:
 
 ```Shell
-sudo mkfs.ext4 -F /dev/sda1
+sudo mkfs.ext4 /dev/sdb1
 ```
 
-### Writing the fitImage and file system to the SD Card
+### Writing the Kernel and rootFS to the SD Card
 
-Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
+Mount the device to a directory of your liking in your host machine (in the example, ``/mnt``), and run the following commands which will uncompress the root file system and then store the kernel image under ``/boot`` inside it.
 
 ```Shell
-mkdir /tmp/sdcard
-sudo mount -t ext4 /dev/sda1 /tmp/sdcard
-sudo mkdir /tmp/sdcard/boot
-sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /tmp/sdcard/boot
-sudo tar -C /tmp/sdcard -xf ./tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz
-sync
-sudo umount /tmp/sdcard
+sudo mkdir /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
+sudo mkdir /mnt/boot
+sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-ramdisk-adsp-sc598-som-ezkit.cpio.xz /mnt/boot/adsp-sc5xx-ramdisk-adsp-sc598-som-ezkit.cpio.xz.u-boot
+sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/sc598-som-ezkit.dtb /mnt/boot/
+sudo cp tmp/deploy/images/adsp-sc598-som-ezkit/fitImage /mnt/boot/
+sudo tar -xf tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-minimal-adsp-sc598-som-ezkit.tar.xz -C /mnt
+sudo umount /mnt
+
 ```
 
-The file system and kernel image are now installed on to the SD Card. The SD Card can now be safely removed from the Host PC.
+The file system and kernel image are now installed on to the SD card. The SD card can now be safely removed from the Host PC.
 
 ### Booting Linux from the SD card
 
-Set U-boot environment variables
+Now, on U-Boot, set the following environment variables:
 
 ```Shell
 => setenv mmcargs 'setenv bootargs root=/dev/mmcblk0p1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
 => setenv mmcboot 'mmc rescan; run mmcload; run mmcargs; bootm ${loadaddr};'
 => setenv mmcload 'ext4load mmc 0:1 ${loadaddr} /boot/${imagefile};'
-=> saveenv
 ```
 
-Run Linux from SD card
 
+And type to boot
 ```Shell
 run mmcboot
 ```
 
-The Linux kernel will then boot up using the file system stored in SD card.
+The linux kernel will then boot up using the file system stored in the SD card.
 
 | :memo:        | You can manually change the default boot method U-Boot is going to use upon the next restart and on. To do this, type `=> edit bootcmd`, erase the current boot method and type in your preferred one. E.g. `edit: run spiboot`, erase `spiboot` and type `mmcboot`, `usbboot` or another boot method command of preference, and hit 'Enter'. Save the change by typing `saveenv` and hit 'Enter'. U-Boot will now boot using the SD card if left uninterrupted when loaded upon subsequent boots |
 |---------------|:------------------------|
