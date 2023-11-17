@@ -385,11 +385,15 @@ Password: adi
 root@adsp-sc584-ezkit:~# 
 ```
 
-## Booting Linux Using SD Card
-### Formatting the SD Card
-In order to use an SD Card with Linux we need to prepare it by formatting it in the correct format. 
-This section of instructions requires you to correctly identify the SD Card and format the card. If you select the wrong drive you may cause irreversible damage to you Host PC. 
-To format the SD Card, follow the commands below. The example code in this section assumes that the SD Card device is reported to be /dev/sdb. Ensure that you change these commands to use your device.
+## Booting Linux from USB Mass Storage
+
+### Formatting the USB storage device
+The first step is to format the USB stick to a format that U-Boot supports. 
+
+To do this, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device.
+
+| :memo:        | You can use ``sudo fdisk -l`` to list the available devices and partitions, in order to locate the USB device.  |
+|---------------|:------------------------|
 
 ```Shell
 sudo fdisk /dev/sdb
@@ -404,149 +408,29 @@ Last sector, +sectors or +size{K,M,G} (2048-3887103, default 3887103): PRESS ENT
 Command (m for help): w
 ```
 
-Format the SD card to EXT filesystem
+Now that the storage device is partitioned, you need to format it to ext4:
 
 ```Shell
 sudo mkfs.ext4 /dev/sdb1
 ```
 
-### Writing the kernel and file system to the SD Card
+### Writing the Kernel and rootFS to the USB storage device
 
-Next, we need to copy the Linux file system and kernel image to the SD Card. We install this on to the SD Card by mounting the file system on to the local Host PC and copying the contents on to the SD Card.  To allow the choice of booting using ramboot and sdcard boot we copy the ramboot image to the SD card as well as extract the minimal image to the SD card.
+Mount the device to a directory of your liking in your host machine (in the example, ``/mnt``), and run the following commands which will uncompress the root file system and then store the kernel image under ``/boot`` inside it.
 
 ```Shell
 sudo mkdir /mnt
 sudo mount -t ext4 /dev/sdb1 /mnt
 sudo mkdir /mnt/boot
-sudo cp tmp/deploy/images/adsp-sc584-ezkit/adsp-sc5xx-ramdisk-adsp-sc584-ezkit.cpio.xz /mnt/boot/adsp-sc5xx-ramdisk-adsp-sc584-ezkit.cpio.xz.u-boot
-sudo cp tmp/deploy/images/adsp-sc584-ezkit/sc584-ezkit.dtb /mnt/boot/
-sudo cp tmp/deploy/images/adsp-sc584-ezkit/fitImage /mnt/boot/
 sudo tar -xf tmp/deploy/images/adsp-sc584-ezkit/adsp-sc5xx-minimal-adsp-sc584-ezkit.tar.xz -C /mnt
+sudo cp tmp/deploy/images/adsp-sc584-ezkit/fitImage /mnt/boot/
 sudo umount /mnt
-
-```
-
-The file system and kernel image are now installed on to the SD Card. The SD Card can now be safely removed from the Host PC.
-
-### Booting Linux from the SD card
-
-Set U-boot environment variables
-
-```Shell
-=> setenv mmcargs 'setenv bootargs root=/dev/mmcblk0p1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
-=> setenv mmcboot 'mmc rescan; run mmcload; run mmcargs; bootm ${loadaddr};'
-=> setenv mmcload 'ext4load mmc 0:1 ${loadaddr} /boot/${imagefile};'
-=> saveenv
-```
-
-Run Linux from SD card
-
-```Shell
-run mmcboot
-```
-
-The linux kernel will then boot up using the file system stored in SD card.
-
-| :memo:        | You can manually change the default boot method U-Boot is going to use upon the next restart and on. To do this, type `=> edit bootcmd`, erase the current boot method and type in your preferred one. E.g. `edit: run spiboot`, erase `spiboot` and type `mmcboot`, `usbboot` or another boot method command of preference, and hit 'Enter'. Save the change by typing `saveenv` and hit 'Enter'. U-Boot will now boot using the SD card if left uninterrupted when loaded upon subsequent boots |
-|---------------|:------------------------|
-
-### Booting rootfs from SD card
-
-Follow the steps to enable SD card boot. This step include enabling emmc peripheral in Linux Kernel.
-
-```Shell
-devtool modify linux-adi
-```
-
-Modify build/workspace/source/linux-adi/arch/arm64/boot/dts/adi/sc584.dtsi 
-
-```Shell
-@@ -297,14 +297,14 @@ uart0-flow-en {
-                emmc {
-                        gpio-hog;
-                        gpios = <8 0x0>;
--                       output-low;
-+                       output-high;
-                        line-name = "emmc-en";
-                };
- 
-                emmc-som-en {
-                        gpio-hog;
-                        gpios = <9 0x0>;
--                       output-high;
-+                       output-low;
-                        line-name = "emmc-som-en";
-                };
-        };
-@@ -313,8 +313,9 @@ emmc-som-en {
- &mmc0{
-        pinctrl-names = "default";
-        pinctrl-0 = <&mmc0_8bgrp>;
--       bus-width = <8>;
--       max-frequency = <50000000>;
-+       bus-width = <4>;
-+       no-1-8-v;
-+       max-frequency = <44000000>;
-        non-removable;
-        status = "okay";
- };
-```
-Rebuild the Linux kernel
-```Shell
-devtool build linux-adi
-```
-
-Copy the new generated fitImage to boot folder on SD card. 
-
-## Booting Linux from USB Mass Storage
-
-### Formatting USB stick
-First step is to format USB stick to U-Boot supported formats. 
-
-To format the USB stick, follow the commands below. The example code in this section assumes that the USB device is reported to be ``/dev/sdb``. Ensure that you change these commands to use your device. 
-
-```Shell
-sudo fdisk /dev/sdb
-/* Create primary partition 1, 256M size*/
-Command (m for help): n
-Select (default p): p
-Partition number (1-4, default 1): 1
-First sector (2048-3887103, default 2048): PRESS ENTER
-Last sector, +sectors or +size{K,M,G} (2048-3887103, default 3887103): PRESS ENTER
-
-/* Save partition */
-Command (m for help): w
-```
-
-Format the USB stick to EXT4 filesystem
-```Shell
-sudo mkfs.ext4 /dev/sdb1
-```
-### Writing kernel and rootfs image to USB Mass Storage
-
-```Shell
-mkdir ~/mnt
-sudo mount -t ext4 /dev/sdb1 ~/mnt
-sudo mkdir ~/mnt/boot
-sudo tar -xf tmp/deploy/images/adsp-sc584-ezkit/adsp-sc5xx-minimal-adsp-sc584-ezkit.tar.xz -C ~/mnt
-sudo cp tmp/deploy/images/adsp-sc584-ezkit/fitImage ~/mnt/boot/
-sudo umount ~/mnt
 ```
 
 
-### Booting Linux from the USB Mass Storage device
+### Booting from the USB storage device
 
-To boot from ADSP-SC584-EZKIT run in u-boot
-
-```Shell
-=> setenv usbload 'ext4load usb 0 ${initramaddr} /boot/${initramfile}; ext4load usb 0 ${loadaddr} /boot/${imagefile};'
-=> setenv usbboot 'usb start; run usbload; run ramargs; bootm ${loadaddr} ${initramaddr};'
-=> run usbboot
-```
-
-### Booting rootfs from USB Mass Storage
-
-Follow the step how to setup USB stick in chapter above. Set environment variables in U-boot
+Now, on U-Boot, set the following environment variablesL
 
 ```Shell
 => setenv usbargs 'setenv bootargs root=/dev/sda1 rw rootfstype=ext4 rootwait earlycon=adi_uart,0x31003000 console=ttySC0,115200'
@@ -559,7 +443,7 @@ And type to boot
 => run usbboot
 ```
 
-Now the rootfs is set to your USB stick and amount of space equals of size of partition on USB stick. 
+Now the rootfs is set to be your USB storage device, and the amount of space is the size of the partition created earlier on the device.
 
 ## Booting from SPI Flash
 
