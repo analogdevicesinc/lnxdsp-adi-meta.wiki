@@ -1,5 +1,5 @@
 | Testing Component                      | SC598-SOM-EZKIT | SC594-SOM-EZKIT | SC589-EZKIT | SC589-MINI | SC584-EZKIT | SC573-EZKIT |
-| ----------------- |:------------------------------------:| ---------------:| ----------- |:----------:| -----------:|------------:|
+| ----------------- |:------------------------------------:| :---------------:| :-----------: |:----------:| :-----------:|:------------:|
 | **SRU** _DAI routing configuration_    |                 |                 |             |            |             |             |
 | **SPORT** _sending I2S data to CODECs_ |                 |                 |             |            |             |             |
 | **ADAU1761** _Audio In Driver_         |                 |                 |             |            |             |             |
@@ -23,13 +23,13 @@
 | **Pin Control Driver**                 |                 |                 |             |            |             |             |
 | **RCU driver/system reset**            |                 |                 |             |            |             |             |
 | **SPI**                                |                 |                 |             |            |             |             |
-| **QSPI Boot**                          |                 |                 |             |            |             |             |
+| **QSPI Boot**                          |✅|✅|✅|✅|✅|✅|
 | **eMMC** _dev/mmcblk0_                 |                 |                 |             |            |             |             |
 | **eMMC Boot**<sup>3</sup>              |                 |                 |             |            |             |             |
 | **SD** _dev/mmcblk0_                   |                 |                 |             |            |             |             |
-| **SD Boot**                            |                 |                 |             |            |             |             |
+| **SD Boot**                            |✅|N/A|✅|✅|N/A|✅|
 | **OSPI**<sup>4</sup>                   |                 |                 |             |            |             |             |
-| **uart0**                              |                 |                 |             |            |             |             |
+| **uart0**                              |✅|✅|✅|✅|✅|✅|
 | **USB: Host**                          |                 |                 |             |            |             |             |
 | **USB: Device**                        |                 |                 |             |            |             |             |
 | **Watchdog**                           |                 |                 |             |            |             |             |
