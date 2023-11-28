@@ -7,31 +7,31 @@
 | **ADAU1979** _Audio In Driver_         |                 |                 |             |            |             |             |
 | **ICAP**                               |                 |                 |             |            |             |             |
 | **SHARC ALSA**                         |                 |                 |             |            |             |             |
-| **remoteproc**                         |                 |                 |             |            |             |             |
-| **virtio rpmsg**                       |                 |                 |             |            |             |             |
-| **Common Clock Framework**             |                 |                 |             |            |             |             |
-| **CRC Check Using Crypto Framework**   |                 |                 |             |            |             |             |
-| **DMA Peripheral** _Implicitly tested as it's used by SPI, OSPI, and UART drivers_|                 |                 |             |            |             |             |
-| **MDMA** _Implicitly tested as it's used only by remoteproc to load data to SHARC shared memory_|                 |                 |             |            |             |             |
-| **EMAC0 (eth0)**                       |                 |                 |             |            |             |             |
+| **remoteproc**                         |✅|✅|             |✅|             |             |
+| **virtio rpmsg**                       |✅|✅|             |✅|             |             |
+| **Common Clock Framework**             |✅|✅|             |            |✅|             |
+| **CRC Check Using Crypto Framework**   |✅|❌|N/A|N/A|N/A|N/A|
+| **DMA Peripheral** _Implicitly tested as it's used by SPI, OSPI, and UART drivers_|✅|✅|             |✅|             |             |
+| **MDMA** _Implicitly tested as it's used only by remoteproc to load data to SHARC shared memory_|✅|✅|             |✅|             |             |
+| **EMAC0 (eth0)**                       |✅|✅|✅|✅|✅|✅|
 | **EMAC0 (AVB)**                        |                 |                 |             |            |             |             |
-| **EMAC1**<sup>1</sup>                  |                 |                 |             |            |             |             |
+| **EMAC1**<sup>1</sup>                  |❌|❌|❌|❌|❌|❌|
 | **GPIO Control**                       |                 |                 |             |            |             |             |
-| **GPTimers**                           |                 |                 |             |            |             |             |
-| **I2C**                                |                 |                 |             |            |             |             |
-| **SRAM/L2 alloc**                      |                 |                 |             |            |             |             |
+| **GPTimers**                           |✅|✅|             |✅|             |             |
+| **I2C**                                |✅|✅|             |✅|             |             |
+| **SRAM/L2 alloc**                      |✅|✅|             |✅|             |             |
 | **Pin Control Driver**                 |                 |                 |             |            |             |             |
 | **RCU driver/system reset**            |                 |                 |             |            |             |             |
-| **SPI**                                |                 |                 |             |            |             |             |
+| **SPI**                                |✅|✅|✅|✅|✅|✅|
 | **QSPI Boot**                          |✅|✅|✅|✅|✅|✅|
-| **eMMC** _dev/mmcblk0_                 |                 |                 |             |            |             |             |
-| **eMMC Boot**<sup>3</sup>              |                 |                 |             |            |             |             |
-| **SD** _dev/mmcblk0_                   |                 |                 |             |            |             |             |
+| **eMMC** _dev/mmcblk0_                 |❌|❌|❌|❌|❌|❌|
+| **eMMC Boot**<sup>3</sup>              |❌|❌|❌|❌|❌|❌|
+| **SD** _dev/mmcblk0_                   |✅|N/A|✅|✅|N/A|✅|
 | **SD Boot**                            |✅|N/A|✅|✅|N/A|✅|
-| **OSPI**<sup>4</sup>                   |                 |                 |             |            |             |             |
+| **OSPI**<sup>4</sup>                   |N/A|✅|N/A|N/A|N/A|N/A|
 | **uart0**                              |✅|✅|✅|✅|✅|✅|
-| **USB: Host**                          |                 |                 |             |            |             |             |
-| **USB: Device**                        |                 |                 |             |            |             |             |
+| **USB: Host**                          |✅|✅|✅|✅|✅|✅|
+| **USB: Device**                        |✅|✅|✅|✅|✅|✅|
 | **Watchdog**                           |                 |                 |             |            |             |             |
 
 <sup>✅ PASS</sup>
