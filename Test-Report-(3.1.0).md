@@ -9,8 +9,8 @@
 | **SHARC ALSA**                         |                 |                 |             |            |             |             |
 | **remoteproc**                         |✅|✅|             |✅|             |             |
 | **virtio rpmsg**                       |✅|✅|             |✅|             |             |
-| **Common Clock Framework**             |✅|✅|✅|            |✅|             |
-| **CRC Check Using Crypto Framework**   |✅|❌|N/A|N/A|N/A|N/A|
+| **Common Clock Framework**             |✅|✅|✅|            |✅|✅|
+| **CRC Check Using Crypto Framework**   |❌|❌|N/A|N/A|N/A|N/A|
 | **DMA Peripheral** _Implicitly tested as it's used by SPI, OSPI, and UART drivers_|✅|✅|             |✅|             |             |
 | **MDMA** _Implicitly tested as it's used only by remoteproc to load data to SHARC shared memory_|✅|✅|             |✅|             |             |
 | **EMAC0 (eth0)**                       |✅|✅|✅|✅|✅|✅|
