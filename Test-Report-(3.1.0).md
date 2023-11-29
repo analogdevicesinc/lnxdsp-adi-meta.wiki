@@ -24,8 +24,8 @@
 | **RCU driver/system reset**            |                 |                 |             |            |             |             |
 | **SPI**                                |✅|✅|✅|✅|✅|✅|
 | **QSPI Boot**                          |✅|✅|✅|✅|✅|✅|
-| **eMMC** _dev/mmcblk0_                 |➖ |➖ |➖ |➖ |➖ |➖ |
-| **eMMC Boot**<sup>3</sup>              |➖ |➖ |➖ |➖ |➖ |➖ |
+| **eMMC** _dev/mmcblk0_                 |➖ |__N/A__ |__N/A__|__N/A__|__N/A__|__N/A__|
+| **eMMC Boot**<sup>3</sup>              |➖ |__N/A__ |__N/A__|__N/A__|__N/A__|__N/A__|
 | **SD** _dev/mmcblk0_                   |✅|__N/A__|✅|✅|__N/A__|✅|
 | **SD Boot**                            |✅|__N/A__|✅|✅|__N/A__|✅|
 | **OSPI**<sup>4</sup>                   |__N/A__|✅|__N/A__|__N/A__|__N/A__|__N/A__|
