@@ -6,6 +6,7 @@
 | **ADAU1962** _Audio Out Driver_        |✅|✅|✅|✅|             |✅|
 | **ADAU1979** _Audio In Driver_         |                 |                 |             |            |             |             |
 | **ICAP**                               |                 |                 |             |            |             |             |
+| **USB Gadget Audio**                   |✅|✅|             |            |             |             |
 | **SHARC ALSA**                         |                 |                 |             |            |             |             |
 | **remoteproc**                         |✅|✅|             |✅|             |             |
 | **virtio rpmsg**                       |✅|✅|             |✅|             |             |
