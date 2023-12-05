@@ -199,4 +199,11 @@ rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 496
 
 3. Moving Vring  to DDR reduces the performance by approximately 10-20%
 
-### Benchmark Plots
+# Benchmark Plots
+## Single Channel Performance
+Bandwidth per channel for different number of total channels
+![image-2023-9-12_15-4-3-1](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/d432a42b-484d-4f7c-b984-aa0ddca149a0)
+
+## Total Bandwidth
+Total bandwidth for different number of total channels
+![image-2023-9-12_15-14-9-1](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/11f72b73-7b00-42ac-ab4e-6b98eeed5195)
