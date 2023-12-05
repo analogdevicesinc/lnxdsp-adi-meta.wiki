@@ -189,3 +189,14 @@ rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 496
 |             |    100000        |      6907303      |    215853              |
 |             |    1000000        |      6170902      |   192841               |
 |             |    10000000        |      6076338      |      189886            |
+
+#### Notes
+1. For channels=1 & packet size=1, it's easy to observer that the maximum number of packets per second is 12-15k, and the bandwidth linearly follows the increase to the maximum 496 bytes. All other (multi-channel) benchmark numbers seem to follow the same pattern, i.e. the total bandwidth stays similar, and the bandwidth per channel drops as channels are added. 
+
+2. No changes were made to tune RPMsg-lite 
+
+
+
+3. Moving Vring  to DDR reduces the performance by approximately 10-20%
+
+### Benchmark Plots
