@@ -9,6 +9,7 @@
   * [RPMsg][rpmsg]
   * [RPMsg-Lite][rpmsg-lite]
   * [Configuring System Memory][system-memory-config]
+  * [Benchmarking][benchmarking]
 * [Examples][examples]
 * [FAQ][faq]
 
@@ -18,6 +19,7 @@
 [rpmsg]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg
 [rpmsg-lite]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg%E2%80%90Lite
 [system-memory-config]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Configuring-System-Memory-When-Using-Linux-and-SHARC-Applications
+[benchmarking]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Benchmarking
 [faq]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Frequently-Asked-Questions
 
 [releases]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki#releases
