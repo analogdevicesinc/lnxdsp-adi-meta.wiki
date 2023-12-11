@@ -32,28 +32,28 @@ PA_12 | SPI1_MOSI | 8 | 12 |   |   | Used by linux for spi2_quad, Free to use 
 ## ADSP-SC598
 PIN | Start | Stop | Time | Note
 -- | -- | -- | -- | --
-PA12 | Start board initialisiation | Board initialisation | 0.35sec |  
-PA10 | Start uncompressing kernel | Stop uncompressing kernel |   | SC598 kernel us uncompressed uboot stage, not aligned to SC594
-PA11 | Jump to Linux | Linux initializes peripherals | 11sec | No falcon boot 3 seconds waiting for command prompt
-PA12 | Systemd triggers GPIO in sysfs |   | 31sec |  
+PA12 | Start board initialisiation | Board initialisation | **0.35 sec** |  
+PA10 | Start uncompressing kernel | Stop uncompressing kernel |   | SC598 kernel is uncompressed uboot stage, not aligned to SC594
+PA11 | Jump to Linux | Linux initializes peripherals | **11 sec** | No falcon boot 3 seconds waiting for command prompt
+PA12 | Systemd triggers GPIO in sysfs |   | **31 sec** |  
 
 ## ADSP-SC594
 PIN | Start | Stop | Time | Note
 -- | -- | -- | -- | --
-PA12 | Start loading SPI fitImage | Stop loading SPI fitImage | 0.010sec |  
-PA10 | Start uncompressing kernel | Stop uncompressing kernel | 4 sec |  
-PA11 | Jump to Linux | Linux initializes peripherals | 2.6 sec |  
-PA12 | Systemd triggers GPIO in sysfs |   | 23sec |  
+PA12 | Start loading SPI fitImage | Stop loading SPI fitImage | **0.010 sec** |  
+PA10 | Start uncompressing kernel | Stop uncompressing kernel | **4 sec** |  
+PA11 | Jump to Linux | Linux initializes peripherals | **2.6 sec** |  
+PA12 | Systemd triggers GPIO in sysfs |   | **23 sec** |  
 
 
 ## ADSP-SC594 (falcon mode)
 Kernel start uncompressing 4 seconds eaerlier
 PIN | Start | Stop | Time | Note
 -- | -- | -- | -- | --
-PA12 | Start loading SPI fitImage | Stop loading SPI fitImage | 0.010sec |  
-PA10 | Start uncompressing kernel | Stop uncompressing kernel | ~ sec | Cant see on the logic analyzer, maybe taking different code path
-PA11 | Jump to Linux | Linux initializes peripherals | 2.5 sec |  
-PA12 | Systemd triggers GPIO in sysfs |   | 23sec | 23 sec after kernel configures peripherals
+PA12 | Start loading SPI fitImage | Stop loading SPI fitImage | **0.010 sec** |  
+PA10 | Start uncompressing kernel | Stop uncompressing kernel | **~1 sec** | Cant see on the logic analyzer, maybe taking different code path
+PA11 | Jump to Linux | Linux initializes peripherals | **2.5 sec** |  
+PA12 | Systemd triggers GPIO in sysfs |   | **23 sec** | 23 sec after kernel configures peripherals
 
 
 
