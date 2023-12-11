@@ -48,9 +48,12 @@ PA12 | Systemd triggers GPIO in sysfs |   | 23sec |  
 
 ## ADSP-SC594 (falcon mode)
 Kernel start uncompressing 4 seconds eaerlier
-PA12 | Start loading SPI fitImage | Stop loading SPI fitImage | 0.010sec |  
+PIN | Start | Stop | Time | Note
 -- | -- | -- | -- | --
-PA12 | Systemd triggers GPIO in sysfs |   | 23sec | 23 sec after kernel configures peripherals
-PA11 | Jump to Linux | Linux initializes peripherals | 2.5 sec |  
+PA12 | Start loading SPI fitImage | Stop loading SPI fitImage | 0.010sec |  
 PA10 | Start uncompressing kernel | Stop uncompressing kernel | ~ sec | Cant see on the logic analyzer, maybe taking different code path
+PA11 | Jump to Linux | Linux initializes peripherals | 2.5 sec |  
+PA12 | Systemd triggers GPIO in sysfs |   | 23sec | 23 sec after kernel configures peripherals
+
+
 
