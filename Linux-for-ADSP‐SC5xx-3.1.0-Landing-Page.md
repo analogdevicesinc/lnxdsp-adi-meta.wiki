@@ -1,9 +1,5 @@
 # Linux for ADSP-SC5xx Processors 3.1.0
 
-| :warning: WARNING          |
-|:---------------------------|
-| This version is currently under development      |
-
 Welcome to version 3.1.0 of Linux for ADSP-SC5xx.
 This collection of pages contains all you need to know in order to download, build, develop and install Linux, running on the ARM core of the ADSP-SC5xx family of processors.
 
