@@ -22,5 +22,5 @@ If you are new to Linux development we strongly recommend using a host PC with t
 If you are confident in resolving variant specific problems feel free to use your [favourite distro](https://www.techradar.com/uk/best/best-linux-distros).
 
 ## Release Notes
-Release Notes for the 3.1.0 release will be available in due course, as it's currently under development.
+Release Notes for the 3.1.0 release can be found [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/3.1.0-rel).
 The test report for this page can be found in [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Test-Report-(3.1.0)).
