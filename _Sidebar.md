@@ -4,6 +4,7 @@
   * [2.1.0 Landing Page (wiki.analog.com)][2.1.0 landing page]
   * [3.0.0 Landing Page (wiki.analog.com)][3.0.0 landing page]
   * [3.1.0 Landing Page][3.1.0 landing page]
+  * [3.1.1 Landing Page][3.1.0 landing page]
 * Documentation
   * [Secure Boot][secure-boot]
   * [RPMsg][rpmsg]
@@ -26,3 +27,4 @@
 [2.1.0 landing page]: https://wiki.analog.com/resources/tools-software/linuxdsp/releaselandingpages/2.1.0
 [3.0.0 landing page]: https://wiki.analog.com/resources/tools-software/linuxdsp/releaselandingpages/3.0.0
 [3.1.0 landing page]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Linux-for-ADSP%E2%80%90SC5xx-3.1.0-Landing-Page
+[3.1.1 landing page]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Linux-for-ADSP%E2%80%90SC5xx-3.1.1-Landing-Page
