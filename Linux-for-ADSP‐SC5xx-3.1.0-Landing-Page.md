@@ -1,6 +1,6 @@
-# Linux for ADSP-SC5xx Processors 3.1.1
+# Linux for ADSP-SC5xx Processors 3.1.0
 
-Welcome to version 3.1.1 of Linux for ADSP-SC5xx.
+Welcome to version 3.1.0 of Linux for ADSP-SC5xx.
 This collection of pages contains all you need to know in order to download, build, develop and install Linux, running on the ARM core of the ADSP-SC5xx family of processors.
 
 ## Release Status
@@ -8,12 +8,12 @@ The following boards are supported on this release.
 
 | Development Board | Board Revision |  Getting Started Guide |
 |-------------------|:--------------:|:----------------------:|
-| [ADSP-SC598 SOM](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EV-SC598-EZKIT.html) and [EV-SOMCRR-EZKIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ev-somcrr-ezkit.html) carrier board |  1.0 or later | [Getting Started with ADSP-SC598](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC598-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.1)) |
-| [ADSP-SC594 SOM](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EV-SC594-SOM.html) and [EV-SOMCRR-EZKIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ev-somcrr-ezkit.html) carrier board |    1.0 Rev B or later   |   [Getting Started with ADSP-SC594](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC594-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.1)) |
-| [ADSP-SC589-MINI](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/sharc-audio-module.html) | 1.5 or later |    [Getting Started with ADSP-SC589 MINI](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC589%E2%80%90MINI-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.1)) |
-| [ADSP-SC589 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC589.html) | 1.5 or later |    [Getting Started with ADSP-SC589 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC589%E2%80%90EZ%E2%80%90KIT-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.1)) |
-| [ADSP-SC584 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC584.html) | 1.5 or later |    [Getting Started with ADSP-SC584 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC584-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.1)) |
-| [ADSP-SC573 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC573.html) | 1.5 or later |    [Getting Started with ADSP-SC573 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC573-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.1)) |
+| [ADSP-SC598 SOM](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EV-SC598-EZKIT.html) and [EV-SOMCRR-EZKIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ev-somcrr-ezkit.html) carrier board |  1.0 or later | [Getting Started with ADSP-SC598](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC598-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
+| [ADSP-SC594 SOM](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EV-SC594-SOM.html) and [EV-SOMCRR-EZKIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ev-somcrr-ezkit.html) carrier board |    1.0 Rev B or later   |   [Getting Started with ADSP-SC594](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC594-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
+| [ADSP-SC589-MINI](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/sharc-audio-module.html) | 1.5 or later |    [Getting Started with ADSP-SC589 MINI](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC589%E2%80%90MINI-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
+| [ADSP-SC589 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC589.html) | 1.5 or later |    [Getting Started with ADSP-SC589 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC589%E2%80%90EZ%E2%80%90KIT-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
+| [ADSP-SC584 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC584.html) | 1.5 or later |    [Getting Started with ADSP-SC584 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC584-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
+| [ADSP-SC573 EZ-KIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADSP-SC573.html) | 1.5 or later |    [Getting Started with ADSP-SC573 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC573-(Linux-for-ADSP%E2%80%90SC5xx-Processors-3.1.0)) |
 
 
 Building of the Linux software requires a host PC running a recent flavour Linux.
@@ -22,5 +22,5 @@ If you are new to Linux development we strongly recommend using a host PC with t
 If you are confident in resolving variant specific problems feel free to use your [favourite distro](https://www.techradar.com/uk/best/best-linux-distros).
 
 ## Release Notes
-Release Notes for the 3.1.1 release can be found [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/3.1.1-rel).
+Release Notes for the 3.1.0 release can be found [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/3.1.0-rel).
 The test report for this page can be found in [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Test-Report-(3.1.0)).
