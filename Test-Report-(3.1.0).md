@@ -1,3 +1,6 @@
+| :memo:        | This test reports applies to versions 3.1.x. Any regressions specific to a .x release will be explicitly noted|
+|---------------|:------------------------|
+
 | Testing Component                      | SC598-SOM-EZKIT | SC594-SOM-EZKIT | SC589-EZKIT | SC589-MINI | SC584-EZKIT | SC573-EZKIT |
 | ----------------- |:------------------------------------:| :---------------:| :-----------: |:----------:| :-----------:|:------------:|
 | **SRU** _DAI routing configuration_    |                 |                 |             |            |             |             |
