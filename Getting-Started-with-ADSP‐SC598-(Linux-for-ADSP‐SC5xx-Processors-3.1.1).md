@@ -60,6 +60,9 @@ or for the adsp-sc5xx-full image
 bitbake adsp-sc5xx-full -c populate_sdk
 ```
 
+> [!NOTE]
+> Set `SDKMACHINE ??= "aarch64"` in `conf/local.conf` or other architecture as needed to target another non-x86 host to run these tools
+
 When the build has completed you will find a set of files in the ``<BUILD_DIR>/tmp/deploy/sdk`` directory. For example, the minimal image on SC598:
 ```Shell
 ls tmp/deploy/sdk
