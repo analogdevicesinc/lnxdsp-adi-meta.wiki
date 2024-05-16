@@ -8,7 +8,6 @@ $ sudo apt-get update
 $ sudo apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm u-boot-tools openssl curl tftpd-hpa python zstd liblz4-tool
 ```
 
-
 # Configure Minicom
 In order to communicate with the U-Boot bootloader, a UART connection must be made between the host PC and the development board. It is recommended that you use minicom to do this. Minicom must be configured to connect to U-Boot correctly.
 
@@ -76,7 +75,6 @@ First, create a directory to store the file system for the target:
 ```Shell
 $ sudo mkdir /romfs/
 $ sudo chmod 777 /romfs/
-$ sudo systemctl start nfs-kernel-server
 ```
 Then, install the required package:
 
@@ -89,7 +87,12 @@ Add the following line:
 ```Shell
 /romfs *(rw,sync,no_root_squash,no_subtree_check)
 ```
-We can verify that the NFS service is running by executing
+Start the NFS server:
+
+```Shell
+$ sudo systemctl start nfs-kernel-server
+```
+We can verify that the NFS service is running by executing:
 
 ```Shell
 $ sudo systemctl status nfs-kernel-server
@@ -112,3 +115,25 @@ Sep 06 14:38:31 $YOUR_HOSTNAME systemd[1]: Finished NFS server and services.
 ```
 
 If it's reported as inactive, wait a few moments and check the status again.
+
+# Configuring USB permissions for ICE debugger
+In order to allow OpenOCD to use the ICE debugger, we need to provide the user appropriate access via udev. 
+
+On the host PC create a group called ```adiusb``` and add the user which will be accessing the ICE debugger to it. In this case we will be adding whichever user is currently logged into the session. 
+
+```Shell
+$ sudo groupadd adiusb
+$ sudo useradd adiusb $USER
+``` 
+
+We notify udev about permissions to provide this usergroup by adding a rule to it.
+```Shell
+$ sudo vi /etc/udev/rules.d/adi.rules 
+```
+Add the following content to the file
+```
+ATTRS{idVendor}=="064b", GROUP="adiusb"
+ATTRS{idVendor}=="0d28", ATTRS{idProduct}=="0204", GROUP="adiusb"
+ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="6124", GROUP="adiusb"
+```
+Save and restart the system.
