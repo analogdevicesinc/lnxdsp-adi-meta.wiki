@@ -5,17 +5,37 @@ On the [Setup](#Setup) section, there's examples on how to set up the benchmark 
 
 On the [Benchmarks](#Benchmarks) section, the results table is present for a number of different configurations.
 
+# Source code
+
+Source code for rpmsg-examples located at [https://github.com/analogdevicesinc/rpmsg-examples](https://github.com/analogdevicesinc/rpmsg-examples), examples are compiled with CCES studio on Windows and copied over to 
+the ADSP-SC598 board. 
+
 # Setup
 ## Setting up the endpoints
 ### Load firmware to SHARC(s)
+
+Generated file names of ldr files are:
+```commandline
+rpmsg_echo_example_Core1.ldr
+rpmsg_echo_example_Core2.ldr
+```
+
+Load Core 1 firmware for benchmarking
+
 ```Shell
 cd /lib/firmware
 echo stop > /sys/class/remoteproc/remoteproc0/state
-echo adi_adsp_core1_fw.ldr > /sys/class/remoteproc/remoteproc0/firmware
+echo rpmsg_echo_example_Core1.ldr > /sys/class/remoteproc/remoteproc0/firmware
 echo start > /sys/class/remoteproc/remoteproc0/state
 ```
 
 ### Bind channels
+
+After firmware loaded and starter, there will be created endpoints under the:
+```
+/sys/bus/rpmsg/devices
+```
+
 Bind 1 channel
 ```Shell
 rpmsg-bind-chardev -p virtio0.sharc-echo.-1. -n 1 -e 288 -s 100
@@ -35,48 +55,48 @@ rpmsg-bind-chardev -p virtio0.sharc-echo.-1. -n 32 -e 288 -s 100
 
 Run 1 channel
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 1000000
+rpmsg-xmit-p /dev/rpmsg -n 1 -e 0 -t 1000000
 ```
 
 Run 8 channels
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 8 -e 0 -t 1000000
+rpmsg-xmit-p /dev/rpmsg -n 8 -e 0 -t 1000000
 ```
 Run 32 channels
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 32 -e 0 -t 1000000
+rpmsg-xmit-p /dev/rpmsg -n 32 -e 0 -t 1000000
 ```
 
 ### Test different transfer sizes
 Run 10k transfers
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 10000
+rpmsg-xmit-p /dev/rpmsg -n 1 -e 0 -t 10000
 ```
 
 Run 100k transfers
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 100000
+rpmsg-xmit-p /dev/rpmsg -n 1 -e 0 -t 100000
 ```
 
 Run 1M transfers
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 1000000
+rpmsg-xmit-p /dev/rpmsg -n 1 -e 0 -t 1000000
 ```
 
 ### Test different packet sizes
 Set packet size 1
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 1
+rpmsg-xmit-p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 1
 ```
 
 Set packet size 32
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 32
+rpmsg-xmit-p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 32
 ```
 
 Set packet size 496
 ```Shell
-rpmsg-xmit -p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 496
+rpmsg-xmit-p /dev/rpmsg -n 1 -e 0 -t 1000000 -s 496
 ```
 
 ## Benchmarks
