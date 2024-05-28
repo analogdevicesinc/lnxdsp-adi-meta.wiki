@@ -107,14 +107,10 @@ Since this is an introductory guide, it will only document the former approach. 
 3. Run the following commands to bind an RPMsg device to the rpmsg-char driver:
 
 ```console
-root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo.-1.151))
-root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 50
-root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo-cap.-1.161))
-root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 61
-root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo.-1.152))
-root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 51
-root@adsp-sc598-som-ezkit:~# RPMSG_EP=$(basename $(ls -d /sys/bus/rpmsg/devices/*.sharc-echo-cap.-1.162))
-root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -d ${RPMSG_EP} -a 62
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -p virtio0.sharc-echo.-1. -n 1 -e 151 -s 100
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -p virtio0.sharc-echo-cap.-1. -n 1 -e 161 -s 101
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -p virtio1.sharc-echo.-1. -n 1 -e 152 -s 102
+root@adsp-sc598-som-ezkit:~# rpmsg-bind-chardev -p virtio1.sharc-echo-cap.-1. -n 1 -e 162 -s 103
 ```
 
 4. Test the mechanism with an echo example
