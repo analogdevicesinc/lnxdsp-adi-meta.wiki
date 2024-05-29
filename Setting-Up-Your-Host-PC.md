@@ -123,7 +123,7 @@ On the host PC create a group called ```adiusb``` and add the user which will be
 
 ```Shell
 sudo groupadd adiusb
-sudo useradd adiusb $USER
+sudo usermod -a -G adiusb $USER
 ``` 
 
 We notify udev about permissions to provide this usergroup by adding a rule to it.
