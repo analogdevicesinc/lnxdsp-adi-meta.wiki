@@ -4,8 +4,8 @@ The build system is currently supported on host PCs running **Ubuntu 20.04 LTS 6
 In order to build and deploy Linux to your ADSP-SC598-EZKIT development board you will need to install the following packages on your host PC. 
 
 ```Shell
-$ sudo apt-get update
-$ sudo apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm u-boot-tools openssl curl tftpd-hpa python3 zstd liblz4-tool
+sudo apt-get update
+sudo apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm u-boot-tools openssl curl tftpd-hpa python3 zstd liblz4-tool
 ```
 
 # Configure Minicom
@@ -50,7 +50,7 @@ A TFTP server on the host is used to transfer images to the development board.
 Install and configure.
 
 ```Shell
-$ sudo vi /etc/default/tftpd-hpa
+sudo vi /etc/default/tftpd-hpa
 
 #Replace the existing file with the following
 TFTP_USERNAME="tftp"
@@ -61,9 +61,9 @@ TFTP_OPTIONS="--secure"
 ```
 
 ```Shell
-$ sudo mkdir /tftpboot
-$ sudo chmod 777 /tftpboot
-$ sudo systemctl restart tftpd-hpa
+sudo mkdir /tftpboot
+sudo chmod 777 /tftpboot
+sudo systemctl restart tftpd-hpa
 ```
 
 # Configure NFS Server
@@ -73,14 +73,14 @@ For NFS boot we use the Network File System which is stored in local Ubuntu Host
 First, create a directory to store the file system for the target:
 
 ```Shell
-$ sudo mkdir /romfs/
-$ sudo chmod 777 /romfs/
+sudo mkdir /romfs/
+sudo chmod 777 /romfs/
 ```
 Then, install the required package:
 
 ```Shell
-$ sudo apt-get install nfs-kernel-server
-$ sudo vi /etc/exports
+sudo apt-get install nfs-kernel-server
+sudo vi /etc/exports
 ```
 
 Add the following line:
@@ -90,12 +90,12 @@ Add the following line:
 Start the NFS server:
 
 ```Shell
-$ sudo systemctl start nfs-kernel-server
+sudo systemctl start nfs-kernel-server
 ```
 We can verify that the NFS service is running by executing:
 
 ```Shell
-$ sudo systemctl status nfs-kernel-server
+sudo systemctl status nfs-kernel-server
 ```
 The output will indicate that the server is active, i.e.
 
@@ -122,13 +122,13 @@ In order to allow OpenOCD to use the ICE debugger, we need to provide the user a
 On the host PC create a group called ```adiusb``` and add the user which will be accessing the ICE debugger to it. In this case we will be adding whichever user is currently logged into the session. 
 
 ```Shell
-$ sudo groupadd adiusb
-$ sudo useradd adiusb $USER
+sudo groupadd adiusb
+sudo useradd adiusb $USER
 ``` 
 
 We notify udev about permissions to provide this usergroup by adding a rule to it.
 ```Shell
-$ sudo vi /etc/udev/rules.d/adi.rules 
+sudo vi /etc/udev/rules.d/adi.rules 
 ```
 Add the following content to the file
 ```
