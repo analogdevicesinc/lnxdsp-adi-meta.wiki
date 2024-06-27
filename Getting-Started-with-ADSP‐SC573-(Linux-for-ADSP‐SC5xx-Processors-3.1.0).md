@@ -97,7 +97,7 @@ Before installing the software on to the development board, ensure that the foll
 
 <img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/5ecd55a3-4572-4c77-97e5-8f4db302464f" width="400">
 
-  * Board connected to network via ethernet cable using J13 connector.
+  * Board connected to network via ethernet cable using J4 connector.
   * Board connected to host PC using USB micro cable, connected to USB/UART port on the development board
   * Board connected to the ICE 1000 or ICE 2000 via the DEBUG port on the board
   * ICE is also connected to host PC via USB mini cable
