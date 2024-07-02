@@ -2,7 +2,7 @@
 
 This page provides a guide on how to use the USB Gadget Audio on ADSP-SC5XX boards. It provides the capability for the board to be used (and appear to Host PCs) as an audio card.
 
-| :memo:        | The USB Gadget Audio feature can be enabled when following the Getting Started Guides (version 3.0.0 or later). You need to change the final line in the ``conf/local.conf`` file from ``DISTRO_FEATURES:append = “ linux_only_audio”`` to ``DISTRO_FEATURES:append = “ adi_usb_gadget_audio”`` before building the image. |
+| :memo:        | The USB Gadget Audio feature can be enabled when following the Getting Started Guides (version 3.0.0 or later). You need to append the following line to the ``conf/local.conf`` file - ``DISTRO_FEATURES:append = “ adi_usb_gadget_audio”`` - before building the image. |
 |---------------|:------------------------|
 
 # Hardware Configuration
