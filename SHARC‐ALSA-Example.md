@@ -53,7 +53,13 @@ When executing the ``echo start`` command you will notice the LEDs on the SOMCRR
 
 ## Using U-Boot (rproc)
 
-An example SHARC image is present in the ``/lib/firmware`` folder on the target. The SHARC can be programmed with this image via U-Boot. You need to store ``icap-sharc-alsa_Core1.ldr`` & ``icap-sharc-alsa_Core2.ldr`` (or your own image/images) in the TFTP server as demonstrated in [Setting Up Your Host PC: Configure TFTP Service](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-tftp-service). With these stored in the TFTP server, you need to input the following at the U-Boot prompt:
+An example SHARC image is present within this repository. The SHARC can be programmed with this image via U-Boot. You need to store ``icap-sharc-alsa_Core1.ldr`` & ``icap-sharc-alsa_Core2.ldr`` (or your own image/images) in the TFTP server as demonstrated in [Setting Up Your Host PC: Configure TFTP Service](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-tftp-service). Copy these using the following command, executed from your build folder:
+
+```Shell
+$ cp ../sources/meta-adi/meta-adi-adsp-sc5xx/recipes-icc/sharc-audio/files/icap-sharc-alsa_Core{1,2}.ldr /tftpboot/
+```
+
+With these stored in the TFTP server, you need to input the following at the U-Boot prompt:
 
 ```Shell
 => rproc init
