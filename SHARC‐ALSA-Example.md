@@ -5,7 +5,7 @@
 |:---------------------------|
 | For releases **prior** to 3.0.0, follow [SHARC-ALSA example (legacy) (wiki.analog.com)](https://wiki.analog.com/resources/tools-software/linuxdsp/docs/quickstartguide/sharc-alsa-example_legacy)|
 
-| :memo:        | SHARC-ALSA is not enabled by default when following the Getting Started guides within the release pages (3.0.0 or higher). You need to change the final line in the ``conf/local.conf`` file from ``DISTRO_FEATURES:append = “ linux_only_audio”`` to ``DISTRO_FEATURES:append = “ adi_sharc_alsa_audio”`` before building the image. |
+| :memo:        | SHARC-ALSA is not enabled by default when following the Getting Started guides within the release pages (3.0.0 or higher). You need to change the final line in the ``conf/local.conf`` file from ``DISTRO_FEATURES:append = “ linux_only_audio”`` to ``DISTRO_FEATURES:append = “ adi_sharc_alsa_audio”`` before building the image. <br /> It is also neccessary to uncomment `IMAGE_INSTALL:append = " linux-firmware-sharc-alsa alsa-utils alsa-lib"` - this ensures the necessary SHARC firmware is copied to the new root file system. |
 |---------------|:------------------------|
 
 # Introduction
