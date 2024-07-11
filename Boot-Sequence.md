@@ -12,7 +12,7 @@ The Boot ROM will then boot the system according to the Boot Mode - set by a rot
 |-|-|-|-|-|
 | 0 | 0 | 0 | No Boot | The processor does not boot. Rather the boot kernel executes some of the preboot operations then enters an endless WFI/IDLE state. Used generally when there is no other boot source available, e.g. during first setup or if the usual boot source is corrupted, or in debugging. JTAG or another debugging connection can then be used to boot the system. |
 | 1 | 1 | 1 | SPI Controller Boot | Boot from the onboard SPI Flash memory. The most commonly used mode to boot U-Boot and Linux. |
-| 2 | 2 | 2 | SPI Target Boot | Boot from the onboard SPI Flash memory, configured as a target. |
+| 2 | 2 | 2 | SPI Target Boot | Boot from the SPI interface, configured as a target. |
 | 3 | 7 | 3 | UART Boot | Boot through the UART interface, configured as a target. |
 | 4 | 6 | 4 | LINKPORT Boot | Boot through the LINKPORT peripheral, configured as a target. Only available on some systems. |
 | - | - | 5 | OSPI Controller Boot | Boot from the onboard Octal SPI Flash memory. Only available on systems with OSPI. |
