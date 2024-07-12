@@ -37,10 +37,23 @@ U-Boot does not perform any intialisation during boot - instead, when the `rproc
 
 ## Linux
 
+### Overview
+
 After the system has booted the kernel and mounted the initramfs, the remoteproc driver is initialised. It first probes the cores, before loading default firmware (located in `/lib/firmware`, both in the initramfs and in the normal root filesystem), normally `adi_adsp_core<n>_fw.ldr`.
 
 The rpmsg interface is then brought online to enable communication with the cores, creating a communication channel for each core.
 
 The firmware of the cores can be controlled from within Linux using the remoteproc interface, under `/sys/class/remoteproc/remoteproc<core n>/`. For example usage, see ["Using Linux (remoteproc)"](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/SHARC%E2%80%90ALSA-Example#using-linux-remoteproc) in the SHARC-ALSA example.
 
-*todo: add more detail*
+### In More Detail
+
+*Available [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/core1bootlog.md) is an excerpt of Linux's output at boot, showing the startup of SHARC Core1*
+
+- Initial bring-up occurs within the probe function of the ADI remoteproc driver - [`adi_remoteproc_probe`](https://github.com/analogdevicesinc/lnxdsp-linux/blob/c4403f406eff867723e10acf414afdfe8132102f/drivers/remoteproc/adi_remoteproc.c#L809). This makes a number of calls to the core Linux remoteproc driver:
+    - `rproc_alloc` to allocate a remoteproc handle
+    - `rproc_add` to register the device, which also calls `rproc_validate` to ensure the device can be started by the driver.
+        - e.g. if the device is offline and has no start function, `rproc_validate` will fail.
+        - If this succeeds, `<device name> is available` is printed.
+        - Finally, `rproc_boot` is triggered, and the core is powered up.
+
+After `rproc_boot`, firmware loading begins. `adi_adsp_core<core n>_fw.ldw` is loaded from the initramfs by `request_firmware`, then `rproc_start` is called, passing the loaded firmware. The firmware is then loaded onto the core over DMA, using `ldr_load`, as well as the resource table (which was loaded during probing). Finally, the core is reset and started, and begins running the default firmware.
