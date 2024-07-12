@@ -16,7 +16,7 @@ The Boot ROM will then boot the system according to the Boot Mode - set by a rot
 | 3 | 7 | 3 | 3 |UART Boot | Boot through the UART interface, configured as a target. |
 | 4 | 6 | 4 | 4 |LINKPORT Boot | Boot through the LINKPORT peripheral, configured as a target. Only available on some systems. |
 | - | - | 5 | 5 | OSPI Controller Boot | Boot from the onboard Octal SPI Flash memory. Only available on systems with OSPI. |
-| - | - | - | 6 | eMMC Controller Boot | Boot from an eMMC card. |
+| - | - | - | 6 | eMMC Controller Boot | Boot from an eMMC chip or card. |
 | 5,6,7 | 3,4,5 | 6,7 | 7 | Reserved | - |
 
 Note, there are _Controller_ and _Target_ boot modes. In _Target_ boot modes, the processor functions as a target to a host device. In these modes, the host device usually applies the reset sequence and waits until the processor is ready to boot, depending on the peripheral in use, and transmits the boot stream data to the processor. In _Controller_ boot modes, the processor controls the peripheral and requests data via the peripheral as and when required.
