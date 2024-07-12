@@ -24,3 +24,23 @@ Note, there are _Controller_ and _Target_ boot modes. In _Target_ boot modes, th
 Below is a flowchart that gives an overview of the U-Boot/Linux boot process in some of these modes.
 
 ![Boot Order Overview Flowchart](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/173894371/de9af2f6-ea88-46a1-bfe6-3a6602a3bba5)
+
+# SHARC Core initialisation
+
+There are two main ways the SHARC cores can be brought online, both of which use the [remoteproc framework](https://docs.kernel.org/staging/remoteproc.html):
+- In U-Boot, using the `rproc` command, leaving communication with the Linux Kernel to the rpmsg framework.
+- Within Linux, using the Linux remoteproc driver.
+
+## U-Boot
+
+U-Boot does not perform any intialisation during boot - instead, when the `rproc init` command is run, U-Boot will probe any available SHARC cores and initialise them. They can then be brought online by loading firmware with `rproc load ...` and `rproc start <n>`.
+
+## Linux
+
+After the system has booted the kernel and mounted the initramfs, the remoteproc driver is initialised. It first probes the cores, before loading default firmware (located in `/lib/firmware`, both in the initramfs and in the normal root filesystem), normally `adi_adsp_core<n>_fw.ldr`.
+
+The rpmsg interface is then brought online to enable communication with the cores, creating a communication channel for each core.
+
+The firmware of the cores can be controlled from within Linux using the remoteproc interface, under `/sys/class/remoteproc/remoteproc<core n>/`. For example usage, see ["Using Linux (remoteproc)"](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/SHARC%E2%80%90ALSA-Example#using-linux-remoteproc) in the SHARC-ALSA example.
+
+*todo: add more detail*
