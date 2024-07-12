@@ -47,7 +47,7 @@ The firmware of the cores can be controlled from within Linux using the remotepr
 
 ### In More Detail
 
-*Available [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/core1bootlog.md) is an excerpt of Linux's output at boot, showing the startup of SHARC Core1*
+*Available [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/core1bootlog) is an excerpt of Linux's output at boot, showing the startup of SHARC Core1*
 
 - Initial bring-up occurs within the probe function of the ADI remoteproc driver - [`adi_remoteproc_probe`](https://github.com/analogdevicesinc/lnxdsp-linux/blob/c4403f406eff867723e10acf414afdfe8132102f/drivers/remoteproc/adi_remoteproc.c#L809). This makes a number of calls to the core Linux remoteproc driver:
     - `rproc_alloc` to allocate a remoteproc handle
