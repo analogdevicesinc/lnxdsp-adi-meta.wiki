@@ -19,7 +19,7 @@
 [home]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki
 [examples]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Examples
 [boot-sequence]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Boot-Sequence
-[environment]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/U%u2010Boot-Environment
+[environment]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/U%E2%80%90Boot-Environment
 [secure-boot]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Secure-Boot-Support-in-release-3.1.0-and-later
 [rpmsg]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg
 [rpmsg-lite]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg%E2%80%90Lite
