@@ -8,7 +8,7 @@ The Boot ROM is responsible for initial start up - when the board powers on, the
 
 The Boot ROM will then boot the system according to the Boot Mode - set by a rotary switch on the carrier boards, or 3 pins on the SoC more generally. Boot modes 0 through 6 are available, with 7 reserved. They are defined in the HRM of the relevant SoC (Table 47-15 for the SC598, for example) as follows:
 
-| Number (SC57x) | Number (SC58x) | Number (SC591/2/4) | Number (SC596/8) | Boot Source | Description |
+| Number (SC57x) [(HRM)](https://www.analog.com/media/en/dsp-documentation/processor-manuals/adsp-sc57x-2157x_hwr.pdf#page=2696) | Number (SC58x) [(HRM)](https://www.analog.com/media/en/dsp-documentation/processor-manuals/SC58x-2158x-hrm.pdf#page=3440) | Number (SC591/2/4) [(HRM)](https://www.analog.com/media/en/dsp-documentation/processor-manuals/adsp-2159x-sc591-592-594-hrm.pdf#page=2951) | Number (SC596/8) [(HRM)](https://www.analog.com/media/en/dsp-documentation/processor-manuals/adsp-sc595-sc596-sc598-hrm.pdf#page=3501) | Boot Source | Description |
 |-|-|-|-|-|-|
 | 0 | 0 | 0 | 0 | No Boot | The processor does not boot. Rather the boot kernel executes some of the preboot operations then enters an endless WFI/IDLE state. Used generally when there is no other boot source available, e.g. during first setup or if the usual boot source is corrupted, or in debugging. JTAG or another debugging connection can then be used to boot the system. |
 | 1 | 1 | 1 | 1 | SPI Controller Boot | Boot from the onboard SPI Flash memory. The most commonly used mode to boot U-Boot and Linux. |
