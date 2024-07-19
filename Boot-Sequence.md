@@ -23,7 +23,7 @@ Note, there are _Controller_ and _Target_ boot modes. In _Target_ boot modes, th
 
 Below is a flowchart that gives an overview of the U-Boot/Linux boot process in some of these modes.
 
-![Boot Order Overview Flowchart](https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/173894371/de9af2f6-ea88-46a1-bfe6-3a6602a3bba5)
+![Boot Order Overview Flowchart](https://github.com/user-attachments/assets/e16d6c26-9f5b-429f-9f43-d78f8f6edb3e)
 
 # SHARC Core initialisation
 
