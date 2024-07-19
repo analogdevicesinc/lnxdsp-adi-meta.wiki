@@ -44,13 +44,15 @@ There are two main ways to use environment variables:
 
 # The Persistent Environment
 
-By default, the environment is stored on the SPI Flash on ADSP boards. The location at which it is stored is controlled by the config option `CONFIG_ENV_OFFSET`, usually set in the defconfig file for the relevant board (e.g. `configs/sc598-som-ezkit-spl_defconfig` for the SC598, running without Falcon enabled). The default location varies by board:
+By default, the environment is stored on the SPI Flash on ADSP boards. The default location varies by board:
 
 | Boards | Location |
 |-|-:|
 | SC573, SC584, SC589 | `0xD0000` |
 | SC594, SC598-ezlite | `0x100000` |
 | SC598-ezkit | `0x180000` |
+
+This is controlled by the config option `CONFIG_ENV_OFFSET`, usually set in the defconfig file for the relevant board (e.g. `configs/sc598-som-ezkit-spl_defconfig` for the SC598, running without Falcon enabled). Modifying the `CONFIG_ENV_OFFSET=...` line in the relevant file will change where it is stored.
 
 **BEWARE** - the persistent environment is not updated when flashing U-Boot. Any changes previously made to the environment, either manually or by a U-Boot configuration option, may persist after updating U-Boot and cause unexpected behaviour. It is therefore recommended to reset the environment to the default after changing U-Boot configuration options, using:
 
