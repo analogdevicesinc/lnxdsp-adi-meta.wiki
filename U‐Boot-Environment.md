@@ -60,3 +60,11 @@ This is controlled by the config option `CONFIG_ENV_OFFSET`, usually set in the 
 => env default -f -a
 => env save
 ```
+
+# The Default Environment
+
+As previously described, when U-Boot is unable to load a valid environment from the persistent storage, it will load the default environment. This is defined by a number of configuration options, within the `include/configs` directory in U-Boot's source. 
+
+Some common values are defined under `CFG_EXTRA_ENV_SETTINGS` in [sc_adi_common.h](https://github.com/analogdevicesinc/lnxdsp-u-boot/blob/main/include/configs/sc_adi_common.h#L201), with board specific options being defined with `ADI_ENV_SETTINGS` in the relevant board file - for example, for SC598, in [sc598-som.h](https://github.com/analogdevicesinc/lnxdsp-u-boot/blob/main/include/configs/sc598-som.h#L141).
+
+The default environment can also be manually loaded using the `env default` command, described in [`env` command](#env-command).
