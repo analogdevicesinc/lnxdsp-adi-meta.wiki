@@ -33,7 +33,33 @@ There are two main ways the SHARC cores can be brought online, both of which use
 
 ## U-Boot
 
-U-Boot does not perform any intialisation during boot - instead, when the `rproc init` command is run, U-Boot will probe any available SHARC cores and initialise them. They can then be brought online by loading firmware with `rproc load ...` and `rproc start <n>`.
+U-Boot does not perform any intialisation during boot - instead, the `rproc` command is used after booting into the U-Boot shell. When the `rproc init` command is run, U-Boot will probe any available SHARC cores and initialise them. They can then be brought online by loading firmware with `rproc load ...` and `rproc start <n>`.
+
+Currently, only `init`, `list`, `start` and `load` are supported by U-Boot for ADSP-SC5xx. No documentation for these commands exists online, but the following is the help information from the U-Boot shell for these commands:
+
+```
+rproc - Control operation of remote processors in an SoC
+
+Usage:
+rproc  [init|list|load|start|stop|reset|is_running|ping]
+                 Where:
+                [addr] is a memory address
+                <id> is a numerical identifier for the remote processor
+                     provided by 'list' command.
+                Note: Remote processors must be initalized prior to usage
+                Note: Services are dependent on the driver capability
+                      'list' command shows the capability of each device
+
+        Subcommands:
+        init <id> - Enumerate and initalize the remote processor.
+                          if id is not passed, initialize all the remote prcessors
+        list   - list available remote processors
+        load <id> [addr] [size]- Load the remote processor with binary
+                          image stored at address [addr] in memory
+        start <id>      - Start the remote processor(must be loaded)
+```
+
+[Technical information on U-Boot's remoteproc support](https://docs.u-boot.org/en/latest/develop/driver-model/remoteproc-framework.html) is available in the U-Boot developer documentation.
 
 ## Linux
 
