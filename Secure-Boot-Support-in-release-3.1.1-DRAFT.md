@@ -690,6 +690,8 @@ scp testkey_pub.bin root@<TARGET_IP>:/tmp/testkey_pub.bin
 
 ### Program the key into the OTP flash memory
 
+**Note:** This is a one-time, irreversible operation - the OTP (One-Time Programmable) Flash cannot be erased or rewritten.
+
 ``Terminal1: minicom``
 
 ```shell
