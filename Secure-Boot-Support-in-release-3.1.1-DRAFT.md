@@ -720,6 +720,8 @@ adiotp-cli 12 | sha256sum - /tmp/testkey_pub.bin
 
 Bravo, You have successfully programmed the secure boot key.
 
+# Using the System
+
 ## Running OP-TEE applications
 
 * Reboot your device then run `xtest` (**TEE sanity test suite**)
@@ -770,43 +772,80 @@ TEE test application done!
 root@adsp-sc598-som-ezkit:~#
 ```
 
-## Load SHARC images from Linux
+## Using the SHARC Cores
 
-*// TODO: document what all these commands actually do, instead of just presenting a long list of commands with no explaination*
+### Signing the SHARC firmware
 
-### SHARC images signing
+First, copy the firmware files from `/lib/firmware` on the target system, to the host. Then, the following commands can be used to sign the firmware. Finally, transfer the signed files back to the target and place in `/lib/firmware` next to the original firmware.
 
 ```shell
 /opt/analog/cces/2.12.1/adi_signtool -proc ADSP-SC598 sign -type BLp -algo ecdsa256 -infile adi_adsp_core1_fw.ldr -outfile adi_adsp_core1_fw_signed.ldr -prikey /opt/adi-testkeys/testkey.der
 /opt/analog/cces/2.12.1/adi_signtool -proc ADSP-SC598 sign -type BLp -algo ecdsa256 -infile adi_adsp_core2_fw.ldr -outfile adi_adsp_core2_fw_signed.ldr -prikey /opt/adi-testkeys/testkey.der
 ```
 
-### Load SHARC images from Linux
+### Using the Signed Firmware
+
+The following commands can then be used to load the signed firmware images.
 
 ```shell
-root@adsp-sc598-som-ezkit:~# sharc-cli -z 0
-root@adsp-sc598-som-ezkit:~# sharc-cli -z 1
-root@adsp-sc598-som-ezkit:~# rmmod adi_rpmsg
-root@adsp-sc598-som-ezkit:~# sharc-cli -l ./adi_adsp_core1_fw_signed.ldr 0
-root@adsp-sc598-som-ezkit:~# sharc-cli -l ./adi_adsp_core2_fw_signed.ldr 1
-root@adsp-sc598-som-ezkit:~# sharc-cli -g 0
-root@adsp-sc598-som-ezkit:~# sharc-cli -g 1
-root@adsp-sc598-som-ezkit:~# modprobe adi_rpmsg
-[ 3086.967203] adi-rpmsg scb:core0-rpmsg@0x28240000: table TAG: AD-RESOURCE-TBL, Expected: AD-RESOURCE-TBL
-[ 3086.976656] adi-rpmsg scb:core0-rpmsg@0x28240000: table VERSION: 1, Expedted: 1
-[ 3086.989211] adi-rpmsg scb:core0-rpmsg@0x28240000: vrings in vdev-vring reserved-memory.
-[ 3086.999120] adi-rpmsg scb:core0-rpmsg@0x28240000: assigned reserved memory node vdev0buffer@20084000
-[ 3087.010222] adi-rpmsg scb:core0-rpmsg@0x28240000: msg buffers in memory-region.
-[ 3087.027271] adi-rpmsg scb:core1-rpmsg@0x28a40000: table TAG: AD-RESOURCE-TBL, Expected: AD-RESOURCE-TBL
-[ 3087.044951] adi-rpmsg scb:core1-rpmsg@0x28a40000: table VERSION: 1, Expedted: 1
-[ 3087.063102] adi-rpmsg scb:core1-rpmsg@0x28a40000: vrings in vdev-vring reserved-memory.
-[ 3087.080646] adi-rpmsg scb:core1-rpmsg@0x28a40000: assigned reserved memory node vdev0buffer@200A8000
-[ 3087.093916] adi-rpmsg scb:core1-rpmsg@0x28a40000: msg buffers in memory-region.
-[ 3087.119066] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
-[ 3087.126098] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0xa1
-[ 3087.135121] virtio_rpmsg_bus virtio1: creating channel sharc-echo addr 0x98
-[ 3087.142135] virtio_rpmsg_bus virtio1: creating channel sharc-echo-cap addr 0xa2
-[ 3087.149522] virtio_rpmsg_bus virtio1: rpmsg host is online
-[ 3087.159091] virtio_rpmsg_bus virtio0: rpmsg host is online
-root@adsp-sc598-som-ezkit:~#
+# Stop the SHARC cores
+sharc-cli -z 0
+sharc-cli -z 1
+
+# Halt the RPMsg driver
+rmmod adi_rpmsg
+
+# Load the firmware
+sharc-cli -l /lib/firmware/adi_adsp_core1_fw_signed.ldr 0
+sharc-cli -l /lib/firmware/adi_adsp_core2_fw_signed.ldr 1
+
+# Re-start the SHARC cores
+sharc-cli -g 0
+sharc-cli -g 1
+
+# Re-load the RPMsg driver
+modprobe adi_rpmsg
+```
+
+After running the `modprobe` command, you should see output similar to below:
+
+```
+[   77.043231] adi-rpmsg scb:core0-rpmsg@0x28240000: vrings in vdev-vring reserved-memory.
+[   77.059071] adi-rpmsg scb:core0-rpmsg@0x28240000: assigned reserved memory node vdev0buffer@20084000
+[   77.079176] adi-rpmsg scb:core0-rpmsg@0x28240000: msg buffers in memory-region.
+[   77.104359] adi-rpmsg scb:core1-rpmsg@0x28a40000: vrings in vdev-vring reserved-memory.
+[   77.125730] adi-rpmsg scb:core1-rpmsg@0x28a40000: assigned reserved memory node vdev0buffer@200A8000
+[   77.155792] adi-rpmsg scb:core1-rpmsg@0x28a40000: msg buffers in memory-region.
+[   77.183193] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
+[   77.190225] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0xa1
+[   77.199660] virtio_rpmsg_bus virtio0: rpmsg host is online
+[   77.207199] virtio_rpmsg_bus virtio1: creating channel sharc-echo addr 0x98
+[   77.214204] virtio_rpmsg_bus virtio1: creating channel sharc-echo-cap addr 0xa2
+[   77.221576] virtio_rpmsg_bus virtio1: rpmsg host is online
+```
+
+The SHARC cores are now up, and running the signed firmware images.
+
+In order to communicate with the cores, we must first bind some RPMsg endpoints:
+
+```shell
+rpmsg-bind-chardev -p virtio0.sharc-echo.-1. -n 1 -e 151 -s 50
+rpmsg-bind-chardev -p virtio0.sharc-echo-cap.-1. -n 1 -e 161 -s 61
+rpmsg-bind-chardev -p virtio1.sharc-echo.-1. -n 1 -e 152 -s 51
+rpmsg-bind-chardev -p virtio1.sharc-echo-cap.-1. -n 1 -e 162 -s 62
+```
+
+### Communicating with the SHARC Cores
+
+Finally, we can  communicate with the SHARC cores. For example:
+
+```shell
+$ echo hello | rpmsg-xmit -n 5 /dev/rpmsg0
+hello => echo from Core1
+$ echo hello | rpmsg-xmit -n 5 /dev/rpmsg1
+HELLO => capitalized echo from Core1
+$ echo hello | rpmsg-xmit -n 5 /dev/rpmsg2
+hello => echo from Core2
+$ echo hello | rpmsg-xmit -n 5 /dev/rpmsg3
+HELLO => capitalized echo from Core2
 ```
