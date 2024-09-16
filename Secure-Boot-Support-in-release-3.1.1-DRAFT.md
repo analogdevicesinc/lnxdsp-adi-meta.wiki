@@ -35,6 +35,9 @@ chmod a+x ./bin/repo
 
 ```shell
 sudo mkdir /opt/adi-testkeys
+
+# ensures the normal user can read/write the directory
+sudo chown $(whoami):$(whoami) /opt/adi-testkeys
 ```
 
 * Generate key Pair for LDR images signing using `adi_signtool`
