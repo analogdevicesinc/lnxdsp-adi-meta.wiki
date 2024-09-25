@@ -2,6 +2,8 @@
 
 This guide will detail building and booting the security-focused distribution of Linux for ADSP.
 
+When following these instructions, OP-TEE, ARM Trusted-Firmware-A and MBed-TLS will be built into the produced U-Boot/Linux images, and the system will boot through these.
+
 # Getting started
 
 ## Prerequisites
