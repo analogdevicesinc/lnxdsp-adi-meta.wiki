@@ -24,7 +24,7 @@ curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/rep
 chmod a+x ./bin/repo
 ./bin/repo init \
    -u https://github.com/analogdevicesinc/lnxdsp-repo-manifest.git \
-   -b main \
+   -b develop/3.1.1-security \
    -m release-3.1.1.xml
 ./bin/repo sync
 ```
