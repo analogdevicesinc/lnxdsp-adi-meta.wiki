@@ -20,7 +20,7 @@
 [examples]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Examples
 [boot-sequence]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Boot-Sequence
 [environment]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/U%E2%80%90Boot-Environment
-[secure-boot]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Secure-Boot-Support-in-release-3.1.0-and-later
+[secure-boot]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Secure-Boot-Support
 [rpmsg]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg
 [rpmsg-lite]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/RPMsg%E2%80%90Lite
 [system-memory-config]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Configuring-System-Memory-When-Using-Linux-and-SHARC-Applications
