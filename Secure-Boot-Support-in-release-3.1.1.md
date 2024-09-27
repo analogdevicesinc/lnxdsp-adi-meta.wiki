@@ -853,3 +853,47 @@ hello => echo from Core2
 $ echo hello | rpmsg-xmit -n 5 /dev/rpmsg3
 HELLO => capitalized echo from Core2
 ```
+
+## Mbed-TLS test suite
+
+Mbed-TLS provides a test suite for Yocto's `ptest`.
+
+Install ptest by adding the following to `conf/local.conf`:
+
+```
+# Test Suite
+DISTRO_FEATURES:append = " ptest "
+IMAGE_INSTALL:append = " ptest-runner mbedtls-ptest "
+```
+
+This will build `ptest` and `ptest-runner` (used to run `ptest` test suites from the host system), and Mbed-TLS's test suite, `mbedtls-ptest`.
+
+To run the test suite, run the following from the target system:
+
+```shell
+ptest-runner
+```
+
+You should see output similar to the following:
+```
+root@adsp-sc598-som-ezkit:/usr/lib/mbedtls/ptest/tests# ptest-runner
+START: ptest-runner
+2024-09-17T12:44
+BEGIN: /usr/lib/mbedtls/ptest
+PASS: test_suite_aes.cbc
+PASS: test_suite_aes.cfb
+PASS: test_suite_aes.ctr
+PASS: test_suite_aes.ecb
+PASS: test_suite_aes.ofb
+PASS: test_suite_aes.rest
+PASS: test_suite_aes.xts
+PASS: test_suite_alignment
+...
+PASS: test_suite_x509parse
+PASS: test_suite_x509write
+DURATION: 556
+END: /usr/lib/mbedtls/ptest
+2024-09-17T12:53
+STOP: ptest-runner
+TOTAL: 1 FAIL: 0
+```
