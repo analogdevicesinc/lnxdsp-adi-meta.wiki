@@ -3,6 +3,7 @@
 * [Releases][releases]
   * [3.1.0 Landing Page][3.1.0 landing page]
   * [3.1.1 Landing Page][3.1.1 landing page]
+  * [3.1.2 Landing Page][3.1.2 landing page]
 * Documentation
   * [Boot Sequence][boot-sequence]
   * [U-Boot Environment][environment]
@@ -26,7 +27,6 @@
 [faq]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Frequently-Asked-Questions
 
 [releases]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki#releases
-[2.1.0 landing page]: https://wiki.analog.com/resources/tools-software/linuxdsp/releaselandingpages/2.1.0
-[3.0.0 landing page]: https://wiki.analog.com/resources/tools-software/linuxdsp/releaselandingpages/3.0.0
 [3.1.0 landing page]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Linux-for-ADSP%E2%80%90SC5xx-3.1.0-Landing-Page
 [3.1.1 landing page]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Linux-for-ADSP%E2%80%90SC5xx-3.1.1-Landing-Page
+[3.1.2 landing page]: https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Linux-for-ADSP%E2%80%90SC5xx-3.1.2-Landing-Page
