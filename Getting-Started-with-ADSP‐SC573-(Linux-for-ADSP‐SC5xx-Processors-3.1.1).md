@@ -18,6 +18,9 @@ chmod a+x ./bin/repo
    -m release-3.1.1.xml
 ./bin/repo sync
 ```
+## Booting from SPI Flash
+
+The ADSP-SC584 EZ-KIT comes equipped with 16 MiB of SPI Flash. There's the option of building the ``adsp-sc5xx-tiny image``, after changing the Libc implementation from the default GNU to musl, to further reduce the image's size. Follow the guide in [Boot from SPI Flash on the SC58x & SC573](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Booting-Linux-from-SPI-Flash-on-SC58x-&-SC573)
 
 # Building the Image
 ## Preparing the buildtool
@@ -507,7 +510,3 @@ Now the rootfs is set to be your USB storage device, and the amount of space is 
 
 | :memo:        | You can manually change the default boot method U-Boot is going to use upon the next restart and on. To do this, type `=> edit bootcmd`, erase the current boot method and type in your preferred one. E.g. `edit: run spiboot`, erase `spiboot` and type `mmcboot` or another boot method command of preference, and hit 'Enter'. Save the change by typing `saveenv` and hit 'Enter'. U-Boot will now boot using the SD card if left uninterrupted when loaded upon subsequent boots |
 |---------------|:------------------------|
-
-## Booting from SPI Flash
-
-The ADSP-SC584 EZ-KIT comes equipped with 16 MiB of SPI Flash. There's the option of building the ``adsp-sc5xx-tiny image``, after changing the Libc implementation from the default GNU to musl, to further reduce the image's size. Follow the guide in [Boot from SPI Flash on the SC58x & SC573](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Booting-Linux-from-SPI-Flash-on-SC58x-&-SC573)
