@@ -20,7 +20,7 @@ chmod a+x ./bin/repo
 ```
 ## Booting from SPI Flash
 
-The ADSP-SC584 EZ-KIT comes equipped with 16 MiB of SPI Flash. There's the option of building the ``adsp-sc5xx-tiny image``, after changing the Libc implementation from the default GNU to musl, to further reduce the image's size. Follow the guide in [Boot from SPI Flash on the SC58x & SC573](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Booting-Linux-from-SPI-Flash-on-SC58x-&-SC573)
+The ADSP-SC573 EZ-KIT comes equipped with 16 MiB of SPI Flash. There's the option of building the ``adsp-sc5xx-tiny image``, after changing the Libc implementation from the default GNU to musl, to further reduce the image's size. Follow the guide in [Boot from SPI Flash on the SC58x & SC573](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Booting-Linux-from-SPI-Flash-on-SC58x-&-SC573)
 
 # Building the Image
 ## Preparing the buildtool
