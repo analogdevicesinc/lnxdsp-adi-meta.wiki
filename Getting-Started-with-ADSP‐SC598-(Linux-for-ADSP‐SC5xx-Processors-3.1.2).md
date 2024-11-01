@@ -21,8 +21,6 @@ chmod a+x ./bin/repo
 
 # Building the Image
 
-## Check and select the appropriate revision
-WIP
 ## Preparing the buildtool
 Yocto requires the environment to be configured before building is possible.  A setup-environment script in the gxp2 folder contains all the required environment settings for your build target.
 Source the setup script for your board:
@@ -35,6 +33,16 @@ Sourcing the script will configure your build environment and create a build fol
 | :memo:        | Note that the build environment needs to be sourced once only before building.  If later working in a different terminal, the `setup-environment` script should be sourced again.  If sourcing the `setup-environment` script is done without specifying the machine, Yocto will reuse the previous configuration settings and retain any changes made to the files in the `conf` folder       |
 |---------------|:------------------------|
 
+
+## Check and select the appropriate revision
+
+Append the following to your local configuration file (conf/local.conf) generated under the current build directory:
+
+```Shell
+SOM_REV = "<SOM revision>"
+CRR_REV = "<Carrier Revision>"
+```
+The default configuration is valid for SOM Rev A/B/C/D with an EZkit Carrier rev D.
 
 ## Building the example
 You can build two different versions of the root file system; minimal and full.
