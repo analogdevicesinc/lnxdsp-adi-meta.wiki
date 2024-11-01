@@ -42,7 +42,7 @@ Append the following to your local configuration file (conf/local.conf) generate
 SOM_REV = "<SOM revision>"
 CRR_REV = "<Carrier Revision>"
 ```
-The default configuration is valid for SOM Rev A/B/C/D with an EZkit Carrier rev D.
+The default configuration is valid for SOM Rev A/B/C/D with an EZkit Carrier rev D. [Guide to identify SOM and EZKit Carrier revision numbers](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Identifying-ADSP%E2%80%90SC594-and-ADSP%E2%80%90SC598-SOM-and-Carrier-board-revisions)
 
 ## Building the example
 You can build two different versions of the root file system; minimal and full.
