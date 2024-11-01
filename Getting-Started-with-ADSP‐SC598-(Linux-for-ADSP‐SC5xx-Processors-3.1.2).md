@@ -20,6 +20,9 @@ chmod a+x ./bin/repo
 ```
 
 # Building the Image
+
+## Check and select the appropriate revision
+WIP
 ## Preparing the buildtool
 Yocto requires the environment to be configured before building is possible.  A setup-environment script in the gxp2 folder contains all the required environment settings for your build target.
 Source the setup script for your board:
