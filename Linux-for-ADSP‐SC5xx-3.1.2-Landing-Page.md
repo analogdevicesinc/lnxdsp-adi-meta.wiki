@@ -15,7 +15,7 @@ The following boards are supported on this release.
 
 
 Building of the Linux software requires a host PC running a recent flavour Linux.
-Analog Devices uses [64-bit Ubuntu 20.04 LTS](https://wiki.ubuntu.com/BionicBeaver/ReleaseNotes) for its building and testing of Linux for ADSP-SC5xx.
+Analog Devices uses [64-bit Ubuntu 22.04 LTS](https://discourse.ubuntu.com/t/jammy-jellyfish-release-notes/24668) for its building and testing of Linux for ADSP-SC5xx.
 If you are new to Linux development we strongly recommend using a host PC with this installation of Linux.
 If you are confident in resolving variant specific problems feel free to use your [favourite distro](https://www.techradar.com/uk/best/best-linux-distros).
 
