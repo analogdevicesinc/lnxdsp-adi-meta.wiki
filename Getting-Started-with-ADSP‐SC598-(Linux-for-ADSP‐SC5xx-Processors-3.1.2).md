@@ -36,7 +36,7 @@ Sourcing the script will configure your build environment and create a build fol
 
 ## Check and select the appropriate revision
 
-Append the following to your local configuration file (conf/local.conf) generated under the current build directory:
+Append the following to your machine configuration file in the meta layer(this is usually outside your build directory, under sources/meta-adi/meta-adi-adsp-sc5xx) conf/machine/adsp-sc598-som-ezkit.conf:
 
 ```Shell
 SOM_REV = "<SOM revision>"
