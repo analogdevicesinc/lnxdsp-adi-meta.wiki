@@ -1,4 +1,4 @@
-The build system is currently supported on host PCs running **Ubuntu 20.04 LTS 64-bit**.
+The build system is currently supported on host PCs running **Ubuntu 22.04 LTS 64-bit**.
 
 # Installing Required Packages
 In order to build and deploy Linux to your ADSP-SC598-EZKIT development board you will need to install the following packages on your host PC. 
