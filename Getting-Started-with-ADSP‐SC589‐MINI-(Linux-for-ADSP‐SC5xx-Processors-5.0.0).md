@@ -7,8 +7,8 @@ The source is fully contained in the [Analog Devices Linux for ADSP repositories
 To install the sources: 
 
 ```Shell
-mkdir ~/sc589-mini
-cd ~/sc589-mini
+mkdir ~/adsp-sc589-mini-yocto-build
+cd ~/adsp-sc589-mini-yocto-build
 mkdir bin
 curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/repo
 chmod a+x ./bin/repo
@@ -21,7 +21,7 @@ chmod a+x ./bin/repo
 
 # Building the Image
 ## Preparing the buildtool
-Yocto requires the environment to be configured before building is possible.  A setup-environment script in the sc589-mini folder contains all the required environment settings for your build target.
+Yocto requires the environment to be configured before building is possible.  A setup-environment script in the adsp-sc589-mini-yocto-build folder contains all the required environment settings for your build target.
 Source the setup script for your board:
 ```Shell
 source setup-environment -m adsp-sc589-mini
