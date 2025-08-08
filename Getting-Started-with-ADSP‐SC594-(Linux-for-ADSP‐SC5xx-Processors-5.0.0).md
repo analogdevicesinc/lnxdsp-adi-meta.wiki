@@ -1,5 +1,5 @@
 # Setting Up Your Host PC
-The build system is currently supported on host PCs running Ubuntu 22.04 LTS 64-bit. For setting up your host PC, please see the [Setting Up Your Host PC](https://github.com/adi-innersource/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page.
+The build system is currently supported on host PCs running Ubuntu 22.04 LTS 64-bit. For setting up your host PC, please see the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page.
 
 # Fetching the Sources
 The source is fully contained in the [Analog Devices Linux for ADSP repositories](https://github.com/analogdevicesinc?q=lnxdsp&type=all&language=&sort=).
@@ -97,7 +97,7 @@ Your SDK is now installed.
 
 Before installing the software on to the development board, ensure that the following cables are connected:
 
-<img src="https://github.com/adi-innersource/lnxdsp-adi-meta/assets/110021710/5471efe3-9cb0-44a1-a96e-72f453e1431f" width="400">
+<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/5471efe3-9cb0-44a1-a96e-72f453e1431f" width="400">
 
   * Board connected to network via ethernet cable using J13 connector.
   * Board connected to host PC using USB micro cable, connected to USB/UART port on the development board
@@ -107,13 +107,13 @@ Before installing the software on to the development board, ensure that the foll
 
 On the carrier board is a set of micro switches labelled SW1.  These should all be set to the OFF position before continuing.
 
-<img src="https://github.com/adi-innersource/lnxdsp-adi-meta/assets/110021710/40447d52-8dce-4a0d-8cd8-5c0ec4d00537" width="400">
+<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/40447d52-8dce-4a0d-8cd8-5c0ec4d00537" width="400">
 
   * The Power jumper JP1 on the EV-SC594-SOM board should be fitted so that it shorts the two pins closest to the edge.  This will enable the routing of power from the SOMCRR-EZKIT.
 
   * The BOOT MODE selector on the EV-SC594-SOM board should be turned to "0".
 
-<img src="https://github.com/adi-innersource/lnxdsp-adi-meta/assets/110021710/b48d9b27-1c1a-4452-8936-e462d2f79cca" width="400">
+<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/b48d9b27-1c1a-4452-8936-e462d2f79cca" width="400">
 
 
 # Transfer, run and flash U-Boot on the board for the first time
@@ -518,7 +518,7 @@ Repeat the steps to boot from QSPI, but do:
 
 ## Network Booting
 
-In order to boot Linux via the network, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/adi-innersource/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
+In order to boot Linux via the network, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
 
 ```Shell
 cp tmp/deploy/images/adsp-sc594-som-ezkit/fitImage /tftpboot/
@@ -526,7 +526,7 @@ cp tmp/deploy/images/adsp-sc594-som-ezkit/fitImage /tftpboot/
 
 ### NFS Boot
 
-In order to boot Linux via NFS, the NFS server should be setup as indicated in [Setting Up Your Host PC: Configure NFS Server](https://github.com/adi-innersource/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-nfs-server).
+In order to boot Linux via NFS, the NFS server should be setup as indicated in [Setting Up Your Host PC: Configure NFS Server](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-nfs-server).
 
 The root filesystem should then be copied to ``/romfs``.
 
