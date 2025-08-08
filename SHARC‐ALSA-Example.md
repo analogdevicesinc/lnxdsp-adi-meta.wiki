@@ -3,6 +3,10 @@
 
 | :warning: WARNING          |
 |:---------------------------|
+| Currently (5.0.0-rc1) not functional. Functionality will be restored on 5.0.0-rc2 |
+
+| :warning: WARNING          |
+|:---------------------------|
 | For releases **prior** to 3.0.0, follow [SHARC-ALSA example (legacy) (wiki.analog.com)](https://wiki.analog.com/resources/tools-software/linuxdsp/docs/quickstartguide/sharc-alsa-example_legacy)|
 
 | :memo:        | SHARC-ALSA is not enabled by default when following the Getting Started guides within the release pages (3.0.0 or higher). You need to change the final line in the ``conf/local.conf`` file from ``DISTRO_FEATURES:append = “ linux_only_audio”`` to ``DISTRO_FEATURES:append = “ adi_sharc_alsa_audio”`` before building the image. <br /> It is also neccessary to uncomment `IMAGE_INSTALL:append = " linux-firmware-sharc-alsa alsa-utils alsa-lib"` - this ensures the necessary SHARC firmware is copied to the new root file system. |
@@ -53,7 +57,7 @@ When executing the ``echo start`` command you will notice the LEDs on the SOMCRR
 
 ## Using U-Boot (rproc)
 
-An example SHARC image is present within this repository. The SHARC can be programmed with this image via U-Boot. You need to store ``icap-sharc-alsa_Core1.ldr`` & ``icap-sharc-alsa_Core2.ldr`` (or your own image/images) in the TFTP server as demonstrated in [Setting Up Your Host PC: Configure TFTP Service](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-tftp-service). Copy these using the following command, executed from your build folder:
+An example SHARC image is present within this repository. The SHARC can be programmed with this image via U-Boot. You need to store ``icap-sharc-alsa_Core1.ldr`` & ``icap-sharc-alsa_Core2.ldr`` (or your own image/images) in the TFTP server as demonstrated in [Setting Up Your Host PC: Configure TFTP Service](https://github.com/adi-innersource/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-tftp-service). Copy these using the following command, executed from your build folder:
 
 ```Shell
 $ cp ../sources/meta-adi/meta-adi-adsp-sc5xx/recipes-icc/sharc-audio/files/icap-sharc-alsa_Core{1,2}.ldr /tftpboot/
@@ -81,7 +85,7 @@ You can now proceed to booting Linux as per usual. The SHARCs will be programmed
 | :memo:        | The audio from the SHARC is routed to DAC1/2. Connect a set of speakers to J17 also labelled as DAC1/2. |
 |---------------|:------------------------|
 
-<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/eab97d29-b1eb-4e40-b2ed-f9bf59d60fe6" width="400">
+<img src="https://github.com/adi-innersource/lnxdsp-adi-meta/assets/110021710/eab97d29-b1eb-4e40-b2ed-f9bf59d60fe6" width="400">
 
 Play back the audio sample file stored in ``/usr/share/sounds/alsa/``
 
