@@ -15,7 +15,7 @@ chmod a+x ./bin/repo
 ./bin/repo init \
    -u https://github.com/analogdevicesinc/lnxdsp-repo-manifest.git \
    -b main \
-   -m rc1-5.0.0.xml
+   -m release-5.0.0.xml
 ./bin/repo sync
 ```
 
