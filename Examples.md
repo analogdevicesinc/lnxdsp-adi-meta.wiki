@@ -7,3 +7,4 @@ This page summarises all the example applications that are available for the Lin
 * [Rust kernel module](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Compiling-and-running-a-Rust-kernel) : Rust kernel module compilation for new kernel
 * [Kitchen Sink Image](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/The-Kitchen-Sink): Add existing and new packages of varying complexity to Yocto, harnessing the power of open-source development
 * [RPMsg Examples](https://github.com/analogdevicesinc/rpmsg-examples/tree/yocto_5): CCES RPMsg examples for ARM-SHARC communication. 
+  * [FIR processing via RPMsg](https://github.com/analogdevicesinc/rpmsg-examples/tree/yocto_5/fir_example): This project showcases as a practical use case for RPMsg - utilizing SHARCs to access peripherals and CCES/ADI libraries unsupported in Linux. 
