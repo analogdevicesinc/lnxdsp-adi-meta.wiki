@@ -1,0 +1,25 @@
+# Linux for ADSP-SC5xx Processors 5.0.1
+
+Welcome to version 5.0.1 of Linux for ADSP-SC5xx.
+This collection of pages contains all you need to know in order to download, build, develop and install Linux, running on the ARM core of the ADSP-SC5xx family of processors.
+
+## Release Status
+The following boards are supported on this release.
+
+| Development Board | Board Revision |  Getting Started Guide |
+|-------------------|:--------------:|:----------------------:|
+| [ADSP-SC598 SOM](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EV-SC598-SOM.html) and [EV-SOMCRR-EZKIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ev-somcrr-ezkit.html) carrier board |  Rev A/B/C/D/E (DSP-SC598 SOM), Rev A/D (REV-SOMCRR-EZKIT) | [Getting Started with ADSP-SC598](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC598-(Linux-for-ADSP%E2%80%90SC5xx-Processors-5.0.1)) |
+| [ADSP-SC594 SOM](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EV-SC594-SOM.html) and [EV-SOMCRR-EZKIT](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ev-somcrr-ezkit.html) carrier board |    1.0 Rev B or later   |   [Getting Started with ADSP-SC594](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC594-(Linux-for-ADSP%E2%80%90SC5xx-Processors-5.0.1)) |
+| [ADSP-SC589-MINI](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/sharc-audio-module.html) | 1.5 or later |    [Getting Started with ADSP-SC589 MINI](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC589%E2%80%90MINI-(Linux-for-ADSP%E2%80%90SC5xx-Processors-5.0.1)) |
+| [ADSP-SC573 EZ-KIT](https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/sc573ezkit.html) | 1.5 or later |    [Getting Started with ADSP-SC573 EZ-KIT](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Getting-Started-with-ADSP%E2%80%90SC573-(Linux-for-ADSP%E2%80%90SC5xx-Processors-5.0.1)) |
+
+If you do not have an ICE-1/2000 debugger, you can use [these](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Loading-u%E2%80%90boot-without-an-ICE-debugger-(USB-Debug-Agent)) steps with the quickstart guide for boards with a usb debug agent (USB DA) port. 
+
+Building of the Linux software requires a host PC running a recent flavour Linux.
+Analog Devices uses [64-bit Ubuntu 22.04 LTS](https://discourse.ubuntu.com/t/jammy-jellyfish-release-notes/24668) for its building and testing of Linux for ADSP-SC5xx.
+If you are new to Linux development we strongly recommend using a host PC with this installation of Linux.
+If you are confident in resolving variant specific problems feel free to use your [favourite distro](https://www.techradar.com/uk/best/best-linux-distros).
+
+## Release Notes
+Release Notes for the 5.0.1 release can be found [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/5.0.1-rel).
+The test report for this page can be found in [here](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Test-Report-(5.0.1)).
