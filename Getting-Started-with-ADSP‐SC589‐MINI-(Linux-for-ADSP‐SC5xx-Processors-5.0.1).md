@@ -1,5 +1,5 @@
 # Setting Up Your Host PC
-The build system is currently supported on host PCs running Ubuntu 22.04 LTS 64-bit. For setting up your host PC, please see the [Setting Up Your Host PC](https://github.com/adi-innersource/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page.
+The build system is currently supported on host PCs running Ubuntu 22.04 LTS 64-bit. For setting up your host PC, please see the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page.
 
 # Fetching the Sources
 The source is fully contained in the [Analog Devices Linux for ADSP repositories](https://github.com/analogdevicesinc?q=lnxdsp&type=all&language=&sort=).
@@ -13,7 +13,7 @@ mkdir bin
 curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ./bin/repo
 chmod a+x ./bin/repo
 ./bin/repo init \
-   -u https://github.com/adi-innersource/lnxdsp-repo-manifest.git \
+   -u https://github.com/analogdevicesinc/lnxdsp-repo-manifest.git \
    -b main \
    -m release-5.0.1.xml
 ./bin/repo sync
@@ -95,7 +95,7 @@ Your SDK is now installed.
 
 Before installing the software on to the development board, ensure that the following cables are connected:
 
-<img src="https://github.com/adi-innersource/lnxdsp-adi-meta/assets/110021710/f57cd6de-4bbd-4693-a805-66cecf8ea3af" width="400">
+<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/f57cd6de-4bbd-4693-a805-66cecf8ea3af" width="400">
 
   * Board connected to network via ethernet cable using J13 connector.
   * Board connected to host PC using USB micro cable, connected to USB/UART port on the development board
@@ -103,7 +103,7 @@ Before installing the software on to the development board, ensure that the foll
   * ICE is also connected to host PC via USB mini cable
   * The BOOT MODE selector on the SC589 board should be turned to "0".
 
-<img src="https://github.com/adi-innersource/lnxdsp-adi-meta/assets/110021710/7ca2ad5c-d87f-43c5-8f13-b84770aa8def" width="400">
+<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/7ca2ad5c-d87f-43c5-8f13-b84770aa8def" width="400">
 
 
 # Transfer, run and flash U-Boot on the board for the first time
@@ -452,11 +452,11 @@ OK
 
 The U-Boot image, root filesystem and Linux kernel are now stored in SPI Flash. Place the BOOT MODE jumper to **position 1** and press the RESET button, the board should boot into Linux.
 
-<img src="https://github.com/adi-innersource/lnxdsp-adi-meta/assets/110021710/4b742143-5039-4a7d-af61-79e306c69aea" width="400">
+<img src="https://github.com/analogdevicesinc/lnxdsp-adi-meta/assets/110021710/4b742143-5039-4a7d-af61-79e306c69aea" width="400">
 
 ## Network Booting
 
-In order to boot Linux via the network, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/adi-innersource/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
+In order to boot Linux via the network, the TFTP server should be setup as indicated in the [Setting Up Your Host PC](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC) page, and a copy of the fitImage should be copied into the ``/tftpboot`` directory.
 
 ```Shell
 cp tmp/deploy/images/adsp-sc589-mini/fitImage /tftpboot/
@@ -464,7 +464,7 @@ cp tmp/deploy/images/adsp-sc589-mini/fitImage /tftpboot/
 
 ### NFS Boot
 
-In order to boot Linux via NFS, the NFS server should be setup as indicated in [Setting Up Your Host PC: Configure NFS Server](https://github.com/adi-innersource/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-nfs-server).
+In order to boot Linux via NFS, the NFS server should be setup as indicated in [Setting Up Your Host PC: Configure NFS Server](https://github.com/analogdevicesinc/lnxdsp-adi-meta/wiki/Setting-Up-Your-Host-PC#configure-nfs-server).
 
 The root filesystem should then be copied to ``/romfs``.
 
